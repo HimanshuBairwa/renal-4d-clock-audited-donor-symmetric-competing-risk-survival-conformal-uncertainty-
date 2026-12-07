@@ -1,0 +1,114 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "zenodo_views",
+  "results": {
+    "archive_size": 1258736229,
+    "audited_members": {
+      "README.txt": {
+        "bytes": 12519,
+        "mentions_both_serum_modes": true,
+        "sha256": "c3c6a57223d0e87e1d88c3d6d4551bb37b325f2727ee96b7f5d68dc942785eab"
+      },
+      "Sample_metadata.xlsx": {
+        "column_names": [
+          "Sample ID",
+          "Sample_type",
+          "PatientID",
+          "Group",
+          "Cohort",
+          "NominalDay"
+        ],
+        "distinct_nonmissing_by_field": {
+          "Cohort": 2,
+          "Group": 5,
+          "NominalDay": 8,
+          "PatientID": 144,
+          "Sample ID": 474,
+          "Sample_type": 2
+        },
+        "metadata_rows": 474,
+        "people_with_multiple_nominal_days_in_main_metadata": 64,
+        "sample_type_count": 2,
+        "uncompressed_member_sha256": "e0ca9161d8c8d42f4335e6d4592dbf693295cc8ab2ac22b44e8acf368934d29b",
+        "worksheet_dimension": "A1:F475"
+      },
+      "metabolomics_sample_metadata.xlsx": {
+        "column_names": [
+          "Sample ID",
+          "Group"
+        ],
+        "distinct_nonmissing_by_field": {
+          "Group": 5,
+          "Sample ID": 226
+        },
+        "exact_overlap_to_main_sample_ID_by_field": {
+          "Group": 0,
+          "Sample ID": 0
+        },
+        "metadata_rows": 226,
+        "uncompressed_member_sha256": "27ab6d10ac5514e326223088ccf3250fcb1948566f1adfcbacac6955b28105ef",
+        "worksheet_dimension": "A1:B228"
+      },
+      "serum_metabolomics_NEG_processed.xlsx": {
+        "compressed_bytes": 2265721,
+        "payload_read": true,
+        "sha256": "26017846b40b285c0840c41c6dccc5f3941b4ba673099a03642a794bd323206a",
+        "sheet_schema": {
+          "xl/worksheets/sheet1.xml": {
+            "anywhere_distinct_exact_ID_matches": 226,
+            "first_column_distinct_exact_ID_matches": 0,
+            "matched_header_sample_IDs": 226,
+            "negative_entries_under_matched_headers": 0,
+            "numeric_entries_under_matched_headers": 145092,
+            "numeric_profile_rows": 642,
+            "zero_entries_under_matched_headers": 0
+          }
+        },
+        "uncompressed_bytes": 2307187,
+        "zip_crc32": "fad10339"
+      },
+      "serum_metabolomics_POS_processed.xlsx": {
+        "compressed_bytes": 2986294,
+        "payload_read": true,
+        "sha256": "2c9bd3221496f7268ca44d636a658ea03c87cf255c3e84a7952beef12e0802ce",
+        "sheet_schema": {
+          "xl/worksheets/sheet1.xml": {
+            "anywhere_distinct_exact_ID_matches": 226,
+            "first_column_distinct_exact_ID_matches": 0,
+            "matched_header_sample_IDs": 226,
+            "negative_entries_under_matched_headers": 0,
+            "numeric_entries_under_matched_headers": 191422,
+            "numeric_profile_rows": 847,
+            "zero_entries_under_matched_headers": 0
+          }
+        },
+        "uncompressed_bytes": 3041035,
+        "zip_crc32": "cd19c415"
+      }
+    },
+    "license": "CC BY 4.0",
+    "metadata_workbooks": [
+      "Sample_metadata.xlsx",
+      "metabolomics_sample_metadata.xlsx"
+    ],
+    "provider_md5_not_recomputed_for_entire_archive": "md5:ae9f01a055202574607a4f45f9264a96",
+    "serum_assays": [
+      "serum_metabolomics_NEG_processed.xlsx",
+      "serum_metabolomics_POS_processed.xlsx"
+    ],
+    "source": "https://doi.org/10.5281/zenodo.22580950",
+    "status": "Schema/metadata only; verified selected ZIP members by CRC and SHA256. Subject-time replication requires a validated crosswalk and compatible time units and ion modes. Not urinary EVs; no trained serum result; unrelated MAG payload not requested.",
+    "zip_entries": 24
+  }
+}

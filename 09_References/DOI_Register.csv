@@ -1,0 +1,43 @@
+source_id,doi,title,identity_verification,metadata_note
+L01,10.3390/ijms25105139,Efficacy of Integrated Risk Score Using Omics-Based Biomarkers for the Prediction of Acute Rejection in Kidney Transplantation: A Randomized Prospective Pilot Study,Crossref plusEuropePMC plusoriginalmethods,2024-05-09
+L02,10.1016/j.ekir.2025.01.036,An Exosomal mRNA Urine Test for Detection and Risk Stratification of Human Kidney Transplant Rejection,Crossref plusEuropePMC plusoriginalmethods,Firstpublication2025-02-03;CrossrefissueApril2025
+L03,10.1038/s41390-026-04866-z,Detecting hidden threats: proteomic changes in urinary extracellular vesicles are associated with pediatric kidney allograft rejection,Crossref plusEuropePMC pluspublisher,Online2026-04-22;fundingupdate2026-06-22
+L04,10.1111/cts.70572,Identification of Urinary Exosomal microRNAs Associated With Subclinical Acute T-Cell-Mediated Rejection in Kidney Transplant Recipients,Crossref plusEuropePMC plusoriginalmethods,Online2026-05-01;officialE-MTAB-16238
+L05,10.1136/bmj.l4923,Prediction system for risk of allograft loss in patients receiving kidney transplants: international derivation and validation study,Crossref plusEuropePMC plusoriginalpublisher,Online2019-09-17
+L06,10.1136/bmjmed-2025-002088,Qualified prediction system for allograft failure in real world settings: extended validation study,Crossref plusoriginalpublisher,Online2026-05-11
+L07,10.1097/TP.0000000000005880,Urinary Extracellular Vesicles as a Source of Biomarkers for Kidney Allograft Rejection: A Systematic Review,Crossref plusPubMed/EuropePMC,Online2026-08-21;printNovember2026;abstract-only
+L08,10.3389/fimmu.2023.1190576,Development and validation of urinary exosomal microRNA biomarkers for the diagnosis of acute rejection in kidney transplant recipients,Originalpublisher plusBIO04verification plusGEO,108discovery260validation
+L09,10.1371/journal.pone.0204204,Novel urinary exosomal biomarkers of acute T cell-mediated rejection in kidney transplant recipients: A cross-sectional study,Originalpublisher titleandmethods,47selectedrecipients
+L10,10.3389/fmed.2014.00057,Perturbations in the Urinary Exosome in Transplant Rejection,Originalpublisher titleandmethods,Nominal2014;publisherposting2015-01-05
+L11,10.1002/prca.201100108,Application of systems biology principles to protein biomarker discovery: urinary exosomal proteome in renal transplantation,EuropePMC exact-title metadata plusoriginalPMCselectedtext,PMID22641613;firstpublication2012-06-01
+L12,10.3389/fimmu.2019.02511,Urinary Properdin and sC5b-9 Are Independently Associated With Increased Risk for Graft Failure in Renal Transplant Recipients,Originalpublisher abstractmethodsresults,Wholeurine notEV;639cohort
+L13,10.3389/fmed.2021.775280,Clinicopathologic Implications of Complement Genetic Variants in Kidney Transplantation,Originalpublisher titlemethodsresults,US76selectedTMA/C3G
+L14,10.1056/NEJMoa052825,Influence of donor C3 allotype on late renal-transplantation outcome,BIO09PubMed/Crossrefverification,Abstract-only;662pairs513subset
+L15,10.1056/NEJMoa0801861,C3 polymorphisms and allograft outcome in renal transplantation,BIO10PubMed/Crossrefverification,Abstract-only;1147pairs
+L16,10.1152/ajprenal.00300.2021,Proteinuria is accompanied by intratubular complement activation and apical membrane deposition of C3dg and C5b-9 in kidney transplant recipients,BIO07PubMed/Crossref/originalverification,Online2021;finalissueyearneedsreconciliation
+L17,10.1002/jev2.12026,The proteomic landscape of small urinary extracellular vesicles during kidney transplantation,BIO08PubMed/Crossref/originalverification,Online2020;finalissueyearneedsreconciliation
+L18,10.1002/jev2.12404,Minimal information for studies of extracellular vesicles (MISEV2023): From basic to advanced approaches,BIO06original/metadataverification,2024;separatecorrectionrecord
+L19,10.1002/jev2.12093,Urinary extracellular vesicles: A position paper by the Urine Task Force of the International Society for Extracellular Vesicles,BIO03original/metadataverification,2021guidance
+L20,10.1016/j.ajt.2023.10.016,The Banff 2022 Kidney Meeting Report: Reappraisal of microvascular inflammation and the role of biopsy-based transcript diagnostics,BIO17PubMed/Crossrefverification,Online2023;issue2024
+L21,10.1016/j.kint.2024.05.015,The role of complement in kidney disease: conclusions from a Kidney Disease: Improving Global Outcomes (KDIGO) Controversies Conference,BIO15original/metadataverification,2024guidance
+L22,10.1136/bmj-2023-078378,TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods,Crossref plusoriginalguidance,2024-04-16;reportingnotqualityassessment
+L23,10.1136/bmj-2024-082505,PROBAST+AI: an updated quality risk of bias and applicability assessment tool for prediction models using regression or artificial intelligence methods,Crossref plusoriginalguidance,2025-03-24
+L24,10.1093/ejcts/ezaf142,Statistical primer: sample size considerations for developing and validating clinical prediction models,OriginalPMCXMLarticlemetadata plusselectedtext,2025-04-25;PMID40279277
+L25,10.1136/bmj-2023-074820,Evaluation of clinical prediction models (part 2): how to undertake an external validation study,OriginalPMCXMLarticlemetadata plusselectedtext,2024-01-15;PMID38224968
+L26,10.1016/j.jclinepi.2019.02.004,A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models,Crossref plusreferencedabstractcontext,No universalclaimlogisticwins
+L28,10.1186/s12882-025-04196-y,Glycolytic control proteins in urinary extracellular vesicles are elevated during kidney transplant T cell-mediated rejection,Originalabstract viaindexedpublisher,2025-06-06;fullmethodreadingpending
+L29,10.1038/s41598-024-71279-5,Multicenter prospective observational study for urinary exosomal biomarkers of kidney allograft fibrosis,Originalpublisherabstract,2024-09-02;donorpopulation
+L30,10.3390/ijms25031911,New Insights into Pediatric Kidney Transplant Rejection Biomarkers: Tissue Plasma and Urine MicroRNAs Compared to Protocol Biopsy Histology,PubMed/PMCindexedabstract,2024-02-05
+BIO01,10.3390/cells12050791,The Complement System in Kidney Transplantation,BiologicalSourceRegister verification,2023review
+BIO02,10.1016/j.trre.2009.02.005,Mechanisms of complement activation C4d deposition and their contribution to the pathogenesis of antibody-mediated rejection,BiologicalSourceRegister verification,2009review
+BIO06C,10.1002/jev2.12451,Correction to Minimal information for studies of extracellular vesicles (MISEV2023): From basic to advanced approaches,BiologicalSourceRegister verification,2024correction
+BIO12,10.1111/j.1600-6143.2005.00841.x,Association between mannose-binding lectin levels and graft survival in kidney transplantation,BiologicalSourceRegister verification,2005original;abstractonly
+BIO13,10.3389/fmed.2022.1028085,Proteomic analysis of urinary extracellular vesicles of kidney transplant recipients with BKV viruria and viremia: A pilot study,BiologicalSourceRegister verification,2022original;abstractonly
+BIO14,10.1111/ajt.15364,Safety and efficacy of eculizumab in the prevention of antibody-mediated rejection in living-donor kidney transplant recipients requiring desensitization therapy: A randomized trial,BiologicalSourceRegister verification,2019trial;notEVguidedprescribing
+BIO16,10.1016/j.kint.2016.10.005,Atypical hemolytic uremic syndrome and C3 glomerulopathy: conclusions from a Kidney Disease: Improving Global Outcomes Controversies Conference,BiologicalSourceRegister verification,2017issue;diseasespecificguidance
+BIO19,10.3389/fendo.2018.00402,Overview of MicroRNA Biogenesis Mechanisms of Actions and Circulation,BiologicalSourceRegister verification,2018review
+BIO20,10.4049/jimmunol.1900605,Cutting Edge: Role of MASP-3 in the Physiological Activation of Factor D of the Alternative Complement Pathway,BiologicalSourceRegister verification,2019mechanistic
+REF_CTOT04,10.1056/NEJMoa1215555,Urinary-cell mRNA profile and acute cellular rejection in kidney allografts,EuropePMC DOIquery plusprimarylandmarkreferencedbyoriginalCTOTpapers,PMID23822777;2013;notEVmiRNA
+DS03,10.21430/M3OPJVGUBK,Noninvasive Monitoring in Kidney Transplantation CTOT-01,OfficialImmPortstudy,DatasetDOInotjournalarticle
+DS04,10.21430/M3YP3ROBVT,Urinary cell mRNA profiles of rejection CTOT-04,OfficialImmPortstudy,DatasetDOInotjournalarticle
+DS05,10.21430/M3Z4SLIS4Q,PROGENI-KI CTOT-08,OfficialImmPortstudy,DatasetDOInotjournalarticle

@@ -1,0 +1,2963 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "rashomon_spectral_v4",
+  "results": {
+    "RNA_source": {
+      "axis_policy": "Exact ID alignment to first deposited 60448-feature schema. Missing required or duplicate IDs are errors. Optional IDs are not imputed or screened.",
+      "deposited_features": 60448,
+      "member_feature_count_range": [
+        60448,
+        60466
+      ],
+      "metadata_sha256": "b6b316f0f1923fd61c01b1c0cbfade9292b75160e7ebcdc2507500e1a56c72c6",
+      "optional_identifiers_outside_reference": 18,
+      "source_sha256": "88266c233c808eac2bfc8a27bae807380d2b0f73c495f29a5e067f5f6d205fc6",
+      "specimens": 57
+    },
+    "miRNA_source": {
+      "deposited_features": 828,
+      "metadata_sha256": "7cebe4dca4a5fff5d21b54132401d520d4a8ad79190902048c5b2bdc0ec7eb94",
+      "source_sha256": "bd5557217cf89bb06190f98860cbbbbab364b01b9cb1b395323d4e72c808f22c",
+      "specimens": 108
+    },
+    "performance": {
+      "draws": 2000,
+      "events": 60,
+      "known": 108,
+      "models": {
+        "full_L1": {
+          "auc": {
+            "ci95": [
+              0.5680381944,
+              0.7750086806
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.6746527778
+          },
+          "brier": {
+            "ci95": [
+              0.1983536063,
+              0.2729503369
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2344974647
+          },
+          "drift": {
+            "ci95": [
+              -0.05727066246,
+              0.01810197141
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02210673067
+          },
+          "ece": {
+            "ci95": [
+              0.08637823998,
+              0.2177356535
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1186969206
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.4982848931,
+              0.573657527
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5334488249
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.1030871924,
+              0.03258354854
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.0397921152
+          }
+        },
+        "full_elastic": {
+          "auc": {
+            "ci95": [
+              0.6371527778,
+              0.8295225694
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.7357638889
+          },
+          "brier": {
+            "ci95": [
+              0.169399444,
+              0.267922969
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2176346908
+          },
+          "drift": {
+            "ci95": [
+              -0.04849869461,
+              0.06022302955
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0050510707
+          },
+          "ece": {
+            "ci95": [
+              0.0951340112,
+              0.2288476285
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1260050732
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.5070568609,
+              0.6157785851
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5606066263
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.0872976503,
+              0.1084014532
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.009091927261
+          }
+        },
+        "full_ridge": {
+          "auc": {
+            "ci95": [
+              0.6347048611,
+              0.8347395833
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.7402777778
+          },
+          "brier": {
+            "ci95": [
+              0.1714457264,
+              0.2449558766
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2056898038
+          },
+          "drift": {
+            "ci95": [
+              -0.04877839607,
+              0.03021250523
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01112831064
+          },
+          "ece": {
+            "ci95": [
+              0.1062059873,
+              0.2379230534
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1468544981
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.5067771595,
+              0.5857680608
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5444272449
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.08780111292,
+              0.05438250942
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02003095916
+          }
+        },
+        "full_selected": {
+          "auc": {
+            "ci95": [
+              0.62984375,
+              0.8291927083
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.7336805556
+          },
+          "brier": {
+            "ci95": [
+              0.1755818716,
+              0.2525092518
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2125031267
+          },
+          "drift": {
+            "ci95": [
+              -0.06458387888,
+              0.01859017604
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02422666248
+          },
+          "ece": {
+            "ci95": [
+              0.1216556819,
+              0.2529860176
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.170437742
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.4909716767,
+              0.5741457316
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5313288931
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.116250982,
+              0.03346231687
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.04360799247
+          }
+        },
+        "nine_L1": {
+          "auc": {
+            "ci95": [
+              0.5256857639,
+              0.7361197917
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.6340277778
+          },
+          "brier": {
+            "ci95": [
+              0.2162998206,
+              0.2527944678
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2338396964
+          },
+          "drift": {
+            "ci95": [
+              -0.02929967882,
+              0.01005713752
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.009938734634
+          },
+          "ece": {
+            "ci95": [
+              0.03535072378,
+              0.1511361797
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.05558618017
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.5262558767,
+              0.5656126931
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5456168209
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.05273942187,
+              0.01810284754
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01788972234
+          }
+        },
+        "nine_elastic": {
+          "auc": {
+            "ci95": [
+              0.5267274306,
+              0.7378472222
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.6350694444
+          },
+          "brier": {
+            "ci95": [
+              0.2157488377,
+              0.2524750512
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2333997979
+          },
+          "drift": {
+            "ci95": [
+              -0.02908443731,
+              0.01046844397
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.009486083101
+          },
+          "ece": {
+            "ci95": [
+              0.04179321404,
+              0.1751219395
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.08695643032
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.5264711183,
+              0.5660239995
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5460694725
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.05235198715,
+              0.01884319915
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01707494958
+          }
+        },
+        "nine_ridge": {
+          "auc": {
+            "ci95": [
+              0.5260329861,
+              0.7330121528
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.6347222222
+          },
+          "brier": {
+            "ci95": [
+              0.2115319933,
+              0.2611491385
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2345289013
+          },
+          "drift": {
+            "ci95": [
+              -0.03914463196,
+              0.01455824394
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01172794749
+          },
+          "ece": {
+            "ci95": [
+              0.06925910922,
+              0.2113011992
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1154667434
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.5164109236,
+              0.5701137995
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5438276081
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.07046033753,
+              0.02620483909
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02111030548
+          }
+        },
+        "nine_selected": {
+          "auc": {
+            "ci95": [
+              0.5260243056,
+              0.7323350694
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.634375
+          },
+          "brier": {
+            "ci95": [
+              0.2115762185,
+              0.2611614483
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.2345825007
+          },
+          "drift": {
+            "ci95": [
+              -0.03914693606,
+              0.01455833654
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01171282936
+          },
+          "ece": {
+            "ci95": [
+              0.06373767775,
+              0.2043157217
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1063012316
+          },
+          "observed": {
+            "ci95": [
+              0.5555555556,
+              0.5555555556
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5555555556
+          },
+          "predicted": {
+            "ci95": [
+              0.5164086195,
+              0.5701138921
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.5438427262
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.07046448491,
+              0.02620500576
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02108309284
+          }
+        }
+      },
+      "paired_difference": {
+        "full_L1": {
+          "auc": {
+            "ci95": [
+              -0.07917534722,
+              0.1590364583
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.04027777778
+          },
+          "brier": {
+            "ci95": [
+              -0.03785187097,
+              0.03984745611
+            ],
+            "defined_draws": 2000,
+            "estimate": -8.503603879e-05
+          },
+          "drift": {
+            "ci95": [
+              -0.05181127203,
+              0.02902406434
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01039390131
+          },
+          "ece": {
+            "ci95": [
+              -0.06837511846,
+              0.1127177206
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.01239568893
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.05181127203,
+              0.02902406434
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01039390131
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.09326028965,
+              0.05224331582
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01870902236
+          }
+        },
+        "full_elastic": {
+          "auc": {
+            "ci95": [
+              -0.009053819444,
+              0.2142534722
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1013888889
+          },
+          "brier": {
+            "ci95": [
+              -0.06651077057,
+              0.0319612449
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01694780995
+          },
+          "drift": {
+            "ci95": [
+              -0.03625016422,
+              0.07190021354
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.01676390006
+          },
+          "ece": {
+            "ci95": [
+              -0.05617878979,
+              0.1154329984
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.01970384159
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.03625016422,
+              0.07190021354
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.01676390006
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.0652502956,
+              0.1294203844
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0301750201
+          }
+        },
+        "full_ridge": {
+          "auc": {
+            "ci95": [
+              -0.004192708333,
+              0.2135503472
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.1059027778
+          },
+          "brier": {
+            "ci95": [
+              -0.06268762493,
+              0.007735529492
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02889269689
+          },
+          "drift": {
+            "ci95": [
+              -0.03634102695,
+              0.03926064638
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0005845187122
+          },
+          "ece": {
+            "ci95": [
+              -0.05252815779,
+              0.1342286155
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0405532665
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.03634102695,
+              0.03926064638
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0005845187122
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.06541384852,
+              0.07066916348
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.001052133682
+          }
+        },
+        "full_selected": {
+          "auc": {
+            "ci95": [
+              -0.01111979167,
+              0.2076909722
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.09930555556
+          },
+          "brier": {
+            "ci95": [
+              -0.05970857024,
+              0.01726327832
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.022079374
+          },
+          "drift": {
+            "ci95": [
+              -0.05127437597,
+              0.02793720448
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01251383313
+          },
+          "ece": {
+            "ci95": [
+              -0.03610208,
+              0.1452736201
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.06413651035
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.05127437597,
+              0.02793720448
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01251383313
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.09229387674,
+              0.05028696807
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.02252489963
+          }
+        },
+        "nine_L1": {
+          "auc": {
+            "ci95": [
+              -0.02534722222,
+              0.02534722222
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.0003472222222
+          },
+          "brier": {
+            "ci95": [
+              -0.01075717701,
+              0.00779489114
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.0007428042898
+          },
+          "drift": {
+            "ci95": [
+              -0.008274196933,
+              0.01162091271
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.001774094723
+          },
+          "ece": {
+            "ci95": [
+              -0.107388615,
+              0.03090956794
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.05071505148
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.008274196933,
+              0.01162091271
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.001774094723
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.01489355448,
+              0.02091764287
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.003193370501
+          }
+        },
+        "nine_elastic": {
+          "auc": {
+            "ci95": [
+              -0.02396701389,
+              0.02638888889
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0006944444444
+          },
+          "brier": {
+            "ci95": [
+              -0.01098887812,
+              0.007249395254
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.001182702859
+          },
+          "drift": {
+            "ci95": [
+              -0.007645749142,
+              0.01179020497
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.002226746255
+          },
+          "ece": {
+            "ci95": [
+              -0.0844668395,
+              0.03502143988
+            ],
+            "defined_draws": 2000,
+            "estimate": -0.01934480132
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.007645749142,
+              0.01179020497
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.002226746255
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.01376234846,
+              0.02122236895
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.004008143259
+          }
+        },
+        "nine_ridge": {
+          "auc": {
+            "ci95": [
+              -0.001388888889,
+              0.002777777778
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0003472222222
+          },
+          "brier": {
+            "ci95": [
+              -0.0001909643329,
+              6.102964598e-05
+            ],
+            "defined_draws": 2000,
+            "estimate": -5.359942373e-05
+          },
+          "drift": {
+            "ci95": [
+              -0.0001500682196,
+              0.0001052404532
+            ],
+            "defined_draws": 2000,
+            "estimate": -1.511813062e-05
+          },
+          "ece": {
+            "ci95": [
+              -0.0009040594029,
+              0.02774469135
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.009165511766
+          },
+          "observed": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "defined_draws": 2000,
+            "estimate": 0.0
+          },
+          "predicted": {
+            "ci95": [
+              -0.0001500682196,
+              0.0001052404532
+            ],
+            "defined_draws": 2000,
+            "estimate": -1.511813062e-05
+          },
+          "relative_drift": {
+            "ci95": [
+              -0.0002701227952,
+              0.0001894328157
+            ],
+            "defined_draws": 2000,
+            "estimate": -2.721263512e-05
+          }
+        }
+      },
+      "people": 108,
+      "reference": "nine_selected",
+      "rows": 108
+    },
+    "scope": "Grouped 5x4 miRNA assessment; RNA specimen partitions and positive-weight perturbations are descriptive only (no verified repeat-patient crosswalk). Candidate selection uses inner AUROC slack .02, not ridge loss. Exact antipodes apply to the quadratic mean-loss Hessian ellipsoid with fixed intercept, epsilon .01; no finite-ensemble or nonlinear-loss equality is assumed.",
+    "seed": 27181,
+    "series": {
+      "RNA_screened": {
+        "fit_features": 128,
+        "folds": [
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 6.481105489,
+                "candidate_mean": 1.237942058,
+                "contained_candidate_mean": null,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 6.481105489
+              },
+              "leading": {
+                "analytic_mean": 2.327001973,
+                "candidate_mean": 0.5504021511,
+                "contained_candidate_mean": null,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 2.327001973
+              },
+              "prediction": {
+                "analytic_mean": 6.481105489,
+                "candidate_mean": 1.237942058,
+                "contained_candidate_mean": null,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 6.481105489
+              },
+              "trailing": {
+                "analytic_mean": 6.01393182,
+                "candidate_mean": 1.26197955,
+                "contained_candidate_mean": null,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 6.01393182
+              }
+            },
+            "cluster_count": 1,
+            "condition_H": 52.72449979,
+            "ellipsoid_width": 6.481105489,
+            "finite_logit_spread": 1.237942058,
+            "inside_quadratic_budget": 0,
+            "largest_feature_candidate_mean": 1.114872156,
+            "largest_feature_certificate_mean": 2.5477174,
+            "max_eigen_scaling_error": 6.494804694e-15,
+            "near_models": 2,
+            "positive_weight_perturbation_stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 28,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.2358557458,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.3967909243,
+                  "upper_rank": 0.9384615385
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.4151765117,
+                  "upper_rank": 1.0
+                },
+                "pairs": 28,
+                "tau": 0.2052341114
+              },
+              "single": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.4192830979,
+                "pairs": 28,
+                "tau": 0.2856879218
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.5892857143,
+                "pairs": 28,
+                "tau": 0.4563492063
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.5069335426,
+                "pairs": 28,
+                "tau": 0.4486519263
+              }
+            },
+            "probability_spread": 0.01809263541,
+            "score_correlation": 0.9985925076,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 1,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 1,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5513970813,
+                  "upper_rank": 0.03076923077
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5861797183,
+                  "upper_rank": 0.01538461538
+                },
+                "pairs": 1,
+                "tau": 0.8641732283
+              },
+              "single": {
+                "defined_tau_pairs": 1,
+                "jaccard": 1.0,
+                "pairs": 1,
+                "tau": 0.6452501957
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 1,
+                "jaccard": 0.5,
+                "pairs": 1,
+                "tau": 0.8888888889
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 1,
+                "jaccard": 0.8181818182,
+                "pairs": 1,
+                "tau": 0.717765748
+              }
+            },
+            "unit_leading_width": 0.1431217519,
+            "unit_trailing_width": 1.039230485,
+            "witness_energy_error": 8.500145032e-17,
+            "witness_max_error": 8.881784197e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 0.2494686294,
+                "candidate_mean": 1.261472772,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.110223025e-16,
+                "witness_mean": 0.2494686294
+              },
+              "leading": {
+                "analytic_mean": 1.373354166,
+                "candidate_mean": 3.221142907,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 2.220446049e-16,
+                "witness_mean": 1.373354166
+              },
+              "prediction": {
+                "analytic_mean": 2.60125593,
+                "candidate_mean": 3.800962179,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 2.60125593
+              },
+              "trailing": {
+                "analytic_mean": 2.177078662,
+                "candidate_mean": 1.906225105,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 2.177078662
+              }
+            },
+            "cluster_count": 3,
+            "condition_H": 9.6533184,
+            "ellipsoid_width": 2.60125593,
+            "finite_logit_spread": 3.800962179,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 2.456804449,
+            "largest_feature_certificate_mean": 0.9588677042,
+            "max_eigen_scaling_error": 2.220446049e-16,
+            "near_models": 4,
+            "positive_weight_perturbation_stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 28,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.7864583333,
+                  "upper_rank": 0.6461538462
+                },
+                "pairs": 28,
+                "tau": 0.7142857143
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.3150748644,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4680437247,
+                  "upper_rank": 0.8769230769
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.4762756554,
+                  "upper_rank": 0.8461538462
+                },
+                "pairs": 28,
+                "tau": 0.3922947132
+              },
+              "single": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.3654865792,
+                "pairs": 28,
+                "tau": 0.3269913526
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.5321428571,
+                "pairs": 28,
+                "tau": 0.496031746
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.2225552502,
+                "pairs": 28,
+                "tau": 0.2558264201
+              }
+            },
+            "probability_spread": 0.1788345253,
+            "score_correlation": 0.9570076076,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 6,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9112120814,
+                  "upper_rank": 0.2153846154
+                },
+                "pairs": 6,
+                "tau": 1.0
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.8484848485,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5163817832,
+                  "upper_rank": 0.06153846154
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5424163898,
+                  "upper_rank": 0.1384615385
+                },
+                "pairs": 6,
+                "tau": 0.6630987533
+              },
+              "single": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.5,
+                "pairs": 6,
+                "tau": 0.5986268068
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.75,
+                "pairs": 6,
+                "tau": 0.7222222222
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.4592490842,
+                "pairs": 6,
+                "tau": 0.4584973753
+              }
+            },
+            "unit_leading_width": 0.1057726931,
+            "unit_trailing_width": 0.3286335345,
+            "witness_energy_error": 3.6429193e-17,
+            "witness_max_error": 4.440892099e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 2.596049843,
+                "candidate_mean": 1.355868864,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 2.596049843
+              },
+              "leading": {
+                "analytic_mean": 1.461219429,
+                "candidate_mean": 1.167190278,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.461219429
+              },
+              "prediction": {
+                "analytic_mean": 2.596049843,
+                "candidate_mean": 1.355868864,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 2.596049843
+              },
+              "trailing": {
+                "analytic_mean": 2.126272881,
+                "candidate_mean": 0.5110202408,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 2.126272881
+              }
+            },
+            "cluster_count": 1,
+            "condition_H": 8.84336698,
+            "ellipsoid_width": 2.596049843,
+            "finite_logit_spread": 1.355868864,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.491958485,
+            "largest_feature_certificate_mean": 0.9261247142,
+            "max_eigen_scaling_error": 9.436895709e-16,
+            "near_models": 2,
+            "positive_weight_perturbation_stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 28,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.2662731759,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4164508794,
+                  "upper_rank": 0.8923076923
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.4222458795,
+                  "upper_rank": 0.7230769231
+                },
+                "pairs": 28,
+                "tau": 0.3720472441
+              },
+              "single": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.2691910097,
+                "pairs": 28,
+                "tau": 0.3169115579
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.675,
+                "pairs": 28,
+                "tau": 0.5099206349
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.2555273121,
+                "pairs": 28,
+                "tau": 0.3630835208
+              }
+            },
+            "probability_spread": 0.0673083229,
+            "score_correlation": 0.9808991608,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 1,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 1,
+                "jaccard": 0.8181818182,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5173125741,
+                  "upper_rank": 0.2153846154
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5909702571,
+                  "upper_rank": 0.7846153846
+                },
+                "pairs": 1,
+                "tau": 0.5083661417
+              },
+              "single": {
+                "defined_tau_pairs": 1,
+                "jaccard": 0.6666666667,
+                "pairs": 1,
+                "tau": 0.4530019685
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 1,
+                "jaccard": 1.0,
+                "pairs": 1,
+                "tau": 0.8888888889
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 1,
+                "jaccard": 1.0,
+                "pairs": 1,
+                "tau": 0.7768208661
+              }
+            },
+            "unit_leading_width": 0.1117315215,
+            "unit_trailing_width": 0.3322649545,
+            "witness_energy_error": 2.081668171e-17,
+            "witness_max_error": 4.440892099e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 1.732314438,
+                "candidate_mean": 1.956264816,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 2.220446049e-16,
+                "witness_mean": 1.732314438
+              },
+              "leading": {
+                "analytic_mean": 1.059456629,
+                "candidate_mean": 2.299687958,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.059456629
+              },
+              "prediction": {
+                "analytic_mean": 1.732314438,
+                "candidate_mean": 1.956264816,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 2.220446049e-16,
+                "witness_mean": 1.732314438
+              },
+              "trailing": {
+                "analytic_mean": 1.345095699,
+                "candidate_mean": 1.001630869,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 2.220446049e-16,
+                "witness_mean": 1.345095699
+              }
+            },
+            "cluster_count": 1,
+            "condition_H": 9.371143895,
+            "ellipsoid_width": 1.732314438,
+            "finite_logit_spread": 1.956264816,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 1.734563879,
+            "largest_feature_certificate_mean": 0.5961521151,
+            "max_eigen_scaling_error": 2.775557562e-16,
+            "near_models": 3,
+            "positive_weight_perturbation_stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 28,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.4429997523,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4806488186,
+                  "upper_rank": 0.6307692308
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.4793073656,
+                  "upper_rank": 0.8307692308
+                },
+                "pairs": 28,
+                "tau": 0.3853346457
+              },
+              "single": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.448830931,
+                "pairs": 28,
+                "tau": 0.3420714989
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.4428571429,
+                "pairs": 28,
+                "tau": 0.4563492063
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.379147813,
+                "pairs": 28,
+                "tau": 0.2780248172
+              }
+            },
+            "probability_spread": 0.1470553901,
+            "score_correlation": 0.9429417693,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 3,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.8787878788,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4375745737,
+                  "upper_rank": 0.01538461538
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.4748990116,
+                  "upper_rank": 0.2923076923
+                },
+                "pairs": 3,
+                "tau": 0.532316273
+              },
+              "single": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.7777777778,
+                "pairs": 3,
+                "tau": 0.3803731354
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.5,
+                "pairs": 3,
+                "tau": 0.8148148148
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.5079365079,
+                "pairs": 3,
+                "tau": 0.5168963255
+              }
+            },
+            "unit_leading_width": 0.1085396042,
+            "unit_trailing_width": 0.3322649545,
+            "witness_energy_error": 8.67361738e-18,
+            "witness_max_error": 2.220446049e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 5.943361009,
+                "candidate_mean": 2.531527284,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 5.943361009
+              },
+              "leading": {
+                "analytic_mean": 2.427903822,
+                "candidate_mean": 1.910344943,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 2.427903822
+              },
+              "prediction": {
+                "analytic_mean": 5.943361009,
+                "candidate_mean": 2.531527284,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 5.943361009
+              },
+              "trailing": {
+                "analytic_mean": 5.39361915,
+                "candidate_mean": 1.087300735,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 5.39361915
+              }
+            },
+            "cluster_count": 1,
+            "condition_H": 37.46439286,
+            "ellipsoid_width": 5.943361009,
+            "finite_logit_spread": 2.531527284,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.9726636276,
+            "largest_feature_certificate_mean": 2.737236789,
+            "max_eigen_scaling_error": 1.276756478e-15,
+            "near_models": 3,
+            "positive_weight_perturbation_stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 28,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.5252128824,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5001178246,
+                  "upper_rank": 0.4153846154
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5359698232,
+                  "upper_rank": 0.4461538462
+                },
+                "pairs": 28,
+                "tau": 0.5574908605
+              },
+              "single": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.4827969649,
+                "pairs": 28,
+                "tau": 0.4245729049
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.6678571429,
+                "pairs": 28,
+                "tau": 0.6706349206
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 28,
+                "jaccard": 0.3704116262,
+                "pairs": 28,
+                "tau": 0.3901680259
+              }
+            },
+            "probability_spread": 0.1022991829,
+            "score_correlation": 0.9784335352,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 3,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.7171717172,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5970319594,
+                  "upper_rank": 0.1846153846
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.654953043,
+                  "upper_rank": 0.7692307692
+                },
+                "pairs": 3,
+                "tau": 0.5869422572
+              },
+              "single": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.6744366744,
+                "pairs": 3,
+                "tau": 0.5707020997
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.6666666667,
+                "pairs": 3,
+                "tau": 0.7777777778
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.7777777778,
+                "pairs": 3,
+                "tau": 0.6607611549
+              }
+            },
+            "unit_leading_width": 0.1716624028,
+            "unit_trailing_width": 1.050714043,
+            "witness_energy_error": 3.295974604e-17,
+            "witness_max_error": 8.881784197e-16
+          }
+        ],
+        "input_features": 60448,
+        "selected": [
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.3,
+              0.0
+            ],
+            "selected": [
+              3.0,
+              0.5
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "L1": [
+              0.3,
+              1.0
+            ],
+            "elastic": [
+              0.3,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.3,
+              0.0
+            ],
+            "selected": [
+              0.3,
+              0.0
+            ]
+          }
+        ],
+        "specimens": 57
+      },
+      "full": {
+        "fit_features": 828,
+        "folds": [
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 6.159365358,
+                "candidate_mean": 1.353688859,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.776356839e-15,
+                "witness_mean": 6.159365358
+              },
+              "leading": {
+                "analytic_mean": 1.549234471,
+                "candidate_mean": 0.2358035592,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.549234471
+              },
+              "prediction": {
+                "analytic_mean": 11.32048645,
+                "candidate_mean": 2.193514211,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 11.32048645
+              },
+              "trailing": {
+                "analytic_mean": 11.19860647,
+                "candidate_mean": 2.049138093,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 11.19860647
+              }
+            },
+            "cluster_count": 583,
+            "condition_H": 25.15294202,
+            "ellipsoid_width": 11.32048645,
+            "finite_logit_spread": 2.193514211,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.9247232524,
+            "largest_feature_certificate_mean": 1.965900139,
+            "max_eigen_scaling_error": 4.440892099e-15,
+            "near_models": 4,
+            "probability_spread": 0.1933396961,
+            "score_correlation": 0.9297003349,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.8333333333,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.6813022047,
+                  "upper_rank": 0.04615384615
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.6825641738,
+                  "upper_rank": 0.1076923077
+                },
+                "pairs": 6,
+                "tau": 0.6903949826
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.8484848485,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5338436555,
+                  "upper_rank": 0.01538461538
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.6088091811,
+                  "upper_rank": 0.01538461538
+                },
+                "pairs": 6,
+                "tau": 0.8416320966
+              },
+              "single": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.7086247086,
+                "pairs": 6,
+                "tau": 0.6779241077
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 6,
+                "jaccard": 1.0,
+                "pairs": 6,
+                "tau": 0.9166666667
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.8333333333,
+                "pairs": 6,
+                "tau": 0.5848689694
+              }
+            },
+            "unit_leading_width": 0.09058586831,
+            "unit_trailing_width": 0.4543126677,
+            "witness_energy_error": 1.214306433e-17,
+            "witness_max_error": 3.552713679e-15
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 5.855894519,
+                "candidate_mean": 1.775411221,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.776356839e-15,
+                "witness_mean": 5.855894519
+              },
+              "leading": {
+                "analytic_mean": 1.659135736,
+                "candidate_mean": 1.076930147,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 1.659135736
+              },
+              "prediction": {
+                "analytic_mean": 11.38011688,
+                "candidate_mean": 3.612197447,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 11.38011688
+              },
+              "trailing": {
+                "analytic_mean": 11.24174685,
+                "candidate_mean": 2.610542274,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.776356839e-15,
+                "witness_mean": 11.24174685
+              }
+            },
+            "cluster_count": 602,
+            "condition_H": 21.10428609,
+            "ellipsoid_width": 11.38011688,
+            "finite_logit_spread": 3.612197447,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.4175324357,
+            "largest_feature_certificate_mean": 1.779373476,
+            "max_eigen_scaling_error": 2.164934898e-15,
+            "near_models": 4,
+            "probability_spread": 0.299686191,
+            "score_correlation": 0.8731307609,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.4476995872,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4085035402,
+                  "upper_rank": 0.4461538462
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.506756289,
+                  "upper_rank": 1.0
+                },
+                "pairs": 6,
+                "tau": 0.4823852834
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.6666666667,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4788336263,
+                  "upper_rank": 0.03076923077
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5529759566,
+                  "upper_rank": 0.07692307692
+                },
+                "pairs": 6,
+                "tau": 0.6131736989
+              },
+              "single": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.3898770312,
+                "pairs": 6,
+                "tau": 0.5007132726
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 6,
+                "jaccard": 1.0,
+                "pairs": 6,
+                "tau": 0.8796296296
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.4178628389,
+                "pairs": 6,
+                "tau": 0.4824316262
+              }
+            },
+            "unit_leading_width": 0.09889390218,
+            "unit_trailing_width": 0.4543126677,
+            "witness_energy_error": 3.469446952e-18,
+            "witness_max_error": 3.552713679e-15
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 71.81637973,
+                "candidate_mean": 1.923105647,
+                "contained_candidate_mean": 1.170805432,
+                "max_attainment_error": 5.684341886e-14,
+                "witness_mean": 71.81637973
+              },
+              "leading": {
+                "analytic_mean": 10.34340153,
+                "candidate_mean": 0.2045274133,
+                "contained_candidate_mean": 0.09673388026,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 10.34340153
+              },
+              "prediction": {
+                "analytic_mean": 126.0604977,
+                "candidate_mean": 3.883899938,
+                "contained_candidate_mean": 2.282880217,
+                "max_attainment_error": 2.842170943e-14,
+                "witness_mean": 126.0604977
+              },
+              "trailing": {
+                "analytic_mean": 125.5860345,
+                "candidate_mean": 3.927082856,
+                "contained_candidate_mean": 2.28347153,
+                "max_attainment_error": 5.684341886e-14,
+                "witness_mean": 125.5860345
+              }
+            },
+            "cluster_count": 584,
+            "condition_H": 68.45308111,
+            "ellipsoid_width": 126.0604977,
+            "finite_logit_spread": 3.883899938,
+            "inside_quadratic_budget": 3,
+            "largest_feature_candidate_mean": 1.278715386,
+            "largest_feature_certificate_mean": 30.27580127,
+            "max_eigen_scaling_error": 1.038058528e-14,
+            "near_models": 7,
+            "probability_spread": 0.2320380728,
+            "score_correlation": 0.9372039665,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 21,
+                "jaccard": 0.6337789195,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.5999348967,
+                  "upper_rank": 0.3230769231
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5452663466,
+                  "upper_rank": 0.2615384615
+                },
+                "pairs": 21,
+                "tau": 0.5507783327
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 21,
+                "jaccard": 0.4669527485,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.3504470712,
+                  "upper_rank": 0.1384615385
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.4480224221,
+                  "upper_rank": 0.06153846154
+                },
+                "pairs": 21,
+                "tau": 0.6122555947
+              },
+              "single": {
+                "defined_tau_pairs": 21,
+                "jaccard": 0.6103420389,
+                "pairs": 21,
+                "tau": 0.5373292697
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 21,
+                "jaccard": 0.7619047619,
+                "pairs": 21,
+                "tau": 0.7619047619
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 21,
+                "jaccard": 0.5334625692,
+                "pairs": 21,
+                "tau": 0.4025595141
+              }
+            },
+            "unit_leading_width": 0.5491087271,
+            "unit_trailing_width": 4.543126677,
+            "witness_energy_error": 1.387778781e-17,
+            "witness_max_error": 2.842170943e-14
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 6.525834646,
+                "candidate_mean": 1.792556469,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.776356839e-15,
+                "witness_mean": 6.525834646
+              },
+              "leading": {
+                "analytic_mean": 1.488809457,
+                "candidate_mean": 0.7482734857,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.488809457
+              },
+              "prediction": {
+                "analytic_mean": 11.67193976,
+                "candidate_mean": 3.142470172,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 11.67193976
+              },
+              "trailing": {
+                "analytic_mean": 11.56855781,
+                "candidate_mean": 2.563430414,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 11.56855781
+              }
+            },
+            "cluster_count": 569,
+            "condition_H": 27.35831228,
+            "ellipsoid_width": 11.67193976,
+            "finite_logit_spread": 3.142470172,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.4658686354,
+            "largest_feature_certificate_mean": 2.110329159,
+            "max_eigen_scaling_error": 3.275157923e-15,
+            "near_models": 4,
+            "probability_spread": 0.3311529409,
+            "score_correlation": 0.8859900188,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.4481812856,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4174958252,
+                  "upper_rank": 0.5230769231
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.5207777887,
+                  "upper_rank": 1.0
+                },
+                "pairs": 6,
+                "tau": 0.4989879566
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.7513597514,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.4779812649,
+                  "upper_rank": 0.01538461538
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.552810052,
+                  "upper_rank": 0.01538461538
+                },
+                "pairs": 6,
+                "tau": 0.7902960366
+              },
+              "single": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.4454325867,
+                "pairs": 6,
+                "tau": 0.5130809203
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 6,
+                "jaccard": 1.0,
+                "pairs": 6,
+                "tau": 0.9444444444
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 6,
+                "jaccard": 0.4393939394,
+                "pairs": 6,
+                "tau": 0.4977983049
+              }
+            },
+            "unit_leading_width": 0.08736160333,
+            "unit_trailing_width": 0.4569463864,
+            "witness_energy_error": 5.204170428e-18,
+            "witness_max_error": 3.552713679e-15
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 6.081539092,
+                "candidate_mean": 1.040631495,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 6.081539092
+              },
+              "leading": {
+                "analytic_mean": 1.29710529,
+                "candidate_mean": 0.2167452117,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.29710529
+              },
+              "prediction": {
+                "analytic_mean": 10.71729782,
+                "candidate_mean": 1.507373195,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 3.552713679e-15,
+                "witness_mean": 10.71729782
+              },
+              "trailing": {
+                "analytic_mean": 10.63006032,
+                "candidate_mean": 1.33848531,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.776356839e-15,
+                "witness_mean": 10.63006032
+              }
+            },
+            "cluster_count": 537,
+            "condition_H": 27.59562063,
+            "ellipsoid_width": 10.71729782,
+            "finite_logit_spread": 1.507373195,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.2785363634,
+            "largest_feature_certificate_mean": 1.575696358,
+            "max_eigen_scaling_error": 2.609024108e-15,
+            "near_models": 3,
+            "probability_spread": 0.133792577,
+            "score_correlation": 0.9866460296,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.8787878788,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.8901515152,
+                  "upper_rank": 0.7846153846
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9113474232,
+                  "upper_rank": 0.01538461538
+                },
+                "pairs": 3,
+                "tau": 0.9183968426
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.6744366744,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.8495740371,
+                  "upper_rank": 0.9384615385
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9105512888,
+                  "upper_rank": 0.9384615385
+                },
+                "pairs": 3,
+                "tau": 0.8505690715
+              },
+              "single": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.8787878788,
+                "pairs": 3,
+                "tau": 0.9102775343
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 3,
+                "jaccard": 1.0,
+                "pairs": 3,
+                "tau": 0.8518518519
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 3,
+                "jaccard": 0.7676767677,
+                "pairs": 3,
+                "tau": 0.9201118668
+              }
+            },
+            "unit_leading_width": 0.08698515951,
+            "unit_trailing_width": 0.4569463864,
+            "witness_energy_error": 5.204170428e-18,
+            "witness_max_error": 3.552713679e-15
+          }
+        ],
+        "input_features": 828,
+        "selected": [
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              0.3,
+              1.0
+            ],
+            "elastic": [
+              0.03,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              3.0,
+              0.0
+            ],
+            "selected": [
+              3.0,
+              0.5
+            ]
+          },
+          {
+            "L1": [
+              0.3,
+              1.0
+            ],
+            "elastic": [
+              0.03,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              0.3,
+              1.0
+            ],
+            "elastic": [
+              0.3,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          }
+        ],
+        "specimens": 108
+      },
+      "nine": {
+        "fit_features": 9,
+        "folds": [
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 0.4102076598,
+                "candidate_mean": 0.2630344229,
+                "contained_candidate_mean": 0.08540400988,
+                "max_attainment_error": 1.110223025e-16,
+                "witness_mean": 0.4102076598
+              },
+              "leading": {
+                "analytic_mean": 1.560672502,
+                "candidate_mean": 0.5677161964,
+                "contained_candidate_mean": 0.1957977933,
+                "max_attainment_error": 2.220446049e-16,
+                "witness_mean": 1.560672502
+              },
+              "prediction": {
+                "analytic_mean": 1.712554995,
+                "candidate_mean": 0.5683572234,
+                "contained_candidate_mean": 0.2018399411,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.712554995
+              },
+              "trailing": {
+                "analytic_mean": 0.5502996851,
+                "candidate_mean": 0.07719885309,
+                "contained_candidate_mean": 0.0299424507,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 0.5502996851
+              }
+            },
+            "cluster_count": 9,
+            "condition_H": 4.633749671,
+            "ellipsoid_width": 1.712554995,
+            "finite_logit_spread": 0.5683572234,
+            "inside_quadratic_budget": 4,
+            "largest_feature_candidate_mean": 0.62232278,
+            "largest_feature_certificate_mean": 1.151272331,
+            "max_eigen_scaling_error": 3.885780586e-16,
+            "near_models": 5,
+            "probability_spread": 0.1180877469,
+            "score_correlation": 0.9679626204,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 10,
+                "jaccard": 0.8,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.8,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.8222222222,
+                  "upper_rank": 1.0
+                },
+                "pairs": 10,
+                "tau": 0.8222222222
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 10,
+                "jaccard": 0.8,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.82171875,
+                  "upper_rank": 0.7538461538
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.8338541667,
+                  "upper_rank": 0.4769230769
+                },
+                "pairs": 10,
+                "tau": 0.8555555556
+              },
+              "single": {
+                "defined_tau_pairs": 10,
+                "jaccard": 0.8,
+                "pairs": 10,
+                "tau": 0.8222222222
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 10,
+                "jaccard": 0.68,
+                "pairs": 10,
+                "tau": 0.8888888889
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "pairs": 10,
+                "tau": 1.0
+              }
+            },
+            "unit_leading_width": 0.408622633,
+            "unit_trailing_width": 0.8796070509,
+            "witness_energy_error": 2.081668171e-17,
+            "witness_max_error": 4.440892099e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 0.6836642706,
+                "candidate_mean": 0.2461185808,
+                "contained_candidate_mean": 0.08079006116,
+                "max_attainment_error": 1.110223025e-16,
+                "witness_mean": 0.6836642706
+              },
+              "leading": {
+                "analytic_mean": 1.826757318,
+                "candidate_mean": 0.7206857749,
+                "contained_candidate_mean": 0.2349801567,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.826757318
+              },
+              "prediction": {
+                "analytic_mean": 2.036096234,
+                "candidate_mean": 0.8155801458,
+                "contained_candidate_mean": 0.2796779347,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 2.036096234
+              },
+              "trailing": {
+                "analytic_mean": 0.6987870832,
+                "candidate_mean": 0.422328196,
+                "contained_candidate_mean": 0.1665461494,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 0.6987870832
+              }
+            },
+            "cluster_count": 9,
+            "condition_H": 6.895419648,
+            "ellipsoid_width": 2.036096234,
+            "finite_logit_spread": 0.8155801458,
+            "inside_quadratic_budget": 4,
+            "largest_feature_candidate_mean": 0.5987547743,
+            "largest_feature_certificate_mean": 1.350081169,
+            "max_eigen_scaling_error": 7.438494265e-15,
+            "near_models": 6,
+            "probability_spread": 0.1455779736,
+            "score_correlation": 0.9768878842,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 15,
+                "jaccard": 0.8333333333,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.8333333333,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9184836146,
+                  "upper_rank": 1.0
+                },
+                "pairs": 15,
+                "tau": 0.9184836146
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 15,
+                "jaccard": 0.8333333333,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.8633333333,
+                  "upper_rank": 0.7230769231
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.8432291667,
+                  "upper_rank": 0.6615384615
+                },
+                "pairs": 15,
+                "tau": 0.837037037
+              },
+              "single": {
+                "defined_tau_pairs": 15,
+                "jaccard": 0.8333333333,
+                "pairs": 15,
+                "tau": 0.9184836146
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 15,
+                "jaccard": 0.8333333333,
+                "pairs": 15,
+                "tau": 0.8814814815
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 15,
+                "jaccard": 1.0,
+                "pairs": 15,
+                "tau": 1.0
+              }
+            },
+            "unit_leading_width": 0.4123093542,
+            "unit_trailing_width": 1.082688538,
+            "witness_energy_error": 4.198030812e-16,
+            "witness_max_error": 8.881784197e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 0.6714036276,
+                "candidate_mean": 0.361863283,
+                "contained_candidate_mean": 0.1005108213,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 0.6714036276
+              },
+              "leading": {
+                "analytic_mean": 1.742041954,
+                "candidate_mean": 0.5627584485,
+                "contained_candidate_mean": 0.1852028513,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.742041954
+              },
+              "prediction": {
+                "analytic_mean": 1.890972894,
+                "candidate_mean": 0.6512724973,
+                "contained_candidate_mean": 0.2186544064,
+                "max_attainment_error": 8.881784197e-16,
+                "witness_mean": 1.890972894
+              },
+              "trailing": {
+                "analytic_mean": 0.5617169533,
+                "candidate_mean": 0.3191344046,
+                "contained_candidate_mean": 0.122911946,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 0.5617169533
+              }
+            },
+            "cluster_count": 9,
+            "condition_H": 4.928421225,
+            "ellipsoid_width": 1.890972894,
+            "finite_logit_spread": 0.6512724973,
+            "inside_quadratic_budget": 4,
+            "largest_feature_candidate_mean": 0.7102678021,
+            "largest_feature_certificate_mean": 1.295158839,
+            "max_eigen_scaling_error": 6.106226635e-16,
+            "near_models": 5,
+            "probability_spread": 0.1246473585,
+            "score_correlation": 0.9766717702,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9111111111,
+                  "upper_rank": 1.0
+                },
+                "pairs": 10,
+                "tau": 0.9111111111
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.895,
+                  "upper_rank": 0.5538461538
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.8645833333,
+                  "upper_rank": 0.4769230769
+                },
+                "pairs": 10,
+                "tau": 0.8888888889
+              },
+              "single": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "pairs": 10,
+                "tau": 0.9111111111
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 10,
+                "jaccard": 0.8,
+                "pairs": 10,
+                "tau": 0.8222222222
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "pairs": 10,
+                "tau": 1.0
+              }
+            },
+            "unit_leading_width": 0.375080904,
+            "unit_trailing_width": 0.8326813999,
+            "witness_energy_error": 2.255140519e-17,
+            "witness_max_error": 8.881784197e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 0.2634191466,
+                "candidate_mean": 0.0,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 5.551115123e-17,
+                "witness_mean": 0.2634191466
+              },
+              "leading": {
+                "analytic_mean": 1.051042462,
+                "candidate_mean": 0.0,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.051042462
+              },
+              "prediction": {
+                "analytic_mean": 1.092622384,
+                "candidate_mean": 0.0,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 2.220446049e-16,
+                "witness_mean": 1.092622384
+              },
+              "trailing": {
+                "analytic_mean": 0.2463784791,
+                "candidate_mean": 0.0,
+                "contained_candidate_mean": 0.0,
+                "max_attainment_error": 1.110223025e-16,
+                "witness_mean": 0.2463784791
+              }
+            },
+            "cluster_count": 9,
+            "condition_H": 2.085109737,
+            "ellipsoid_width": 1.092622384,
+            "finite_logit_spread": 0.0,
+            "inside_quadratic_budget": 1,
+            "largest_feature_candidate_mean": 0.0,
+            "largest_feature_certificate_mean": 0.7438268202,
+            "max_eigen_scaling_error": 5.551115123e-17,
+            "near_models": 1,
+            "probability_spread": 0.0,
+            "score_correlation": null,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 0,
+                "jaccard": null,
+                "null_jaccard": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 0,
+                "tau": null
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 0,
+                "jaccard": null,
+                "null_jaccard": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "null_tau": {
+                  "defined": 0,
+                  "mean": null,
+                  "upper_rank": null
+                },
+                "pairs": 0,
+                "tau": null
+              },
+              "single": {
+                "defined_tau_pairs": 0,
+                "jaccard": null,
+                "pairs": 0,
+                "tau": null
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 0,
+                "jaccard": null,
+                "pairs": 0,
+                "tau": null
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 0,
+                "jaccard": null,
+                "pairs": 0,
+                "tau": null
+              }
+            },
+            "unit_leading_width": 0.2863775778,
+            "unit_trailing_width": 0.4135266182,
+            "witness_energy_error": 5.204170428e-18,
+            "witness_max_error": 2.220446049e-16
+          },
+          {
+            "certificates": {
+              "first_training_cluster": {
+                "analytic_mean": 0.5005695667,
+                "candidate_mean": 0.1379190431,
+                "contained_candidate_mean": 0.1379190431,
+                "max_attainment_error": 1.110223025e-16,
+                "witness_mean": 0.5005695667
+              },
+              "leading": {
+                "analytic_mean": 1.611121816,
+                "candidate_mean": 0.309858835,
+                "contained_candidate_mean": 0.309858835,
+                "max_attainment_error": 4.440892099e-16,
+                "witness_mean": 1.611121816
+              },
+              "prediction": {
+                "analytic_mean": 1.681405838,
+                "candidate_mean": 0.3599057144,
+                "contained_candidate_mean": 0.3599057144,
+                "max_attainment_error": 6.661338148e-16,
+                "witness_mean": 1.681405838
+              },
+              "trailing": {
+                "analytic_mean": 0.3688816351,
+                "candidate_mean": 0.1098214507,
+                "contained_candidate_mean": 0.1098214507,
+                "max_attainment_error": 1.110223025e-16,
+                "witness_mean": 0.3688816351
+              }
+            },
+            "cluster_count": 9,
+            "condition_H": 4.246085618,
+            "ellipsoid_width": 1.681405838,
+            "finite_logit_spread": 0.3599057144,
+            "inside_quadratic_budget": 5,
+            "largest_feature_candidate_mean": 0.3281290284,
+            "largest_feature_certificate_mean": 1.146746361,
+            "max_eigen_scaling_error": 1.276756478e-15,
+            "near_models": 5,
+            "probability_spread": 0.07362935234,
+            "score_correlation": 0.9812784,
+            "stability": {
+              "correlation_clusters": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 1.0,
+                  "upper_rank": 1.0
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9552012054,
+                  "upper_rank": 1.0
+                },
+                "pairs": 10,
+                "tau": 0.9552012054
+              },
+              "leading_projected_features": {
+                "defined_tau_pairs": 10,
+                "jaccard": 0.8,
+                "null_jaccard": {
+                  "defined": 64,
+                  "mean": 0.96328125,
+                  "upper_rank": 0.9846153846
+                },
+                "null_tau": {
+                  "defined": 64,
+                  "mean": 0.9241319444,
+                  "upper_rank": 0.3230769231
+                },
+                "pairs": 10,
+                "tau": 0.9555555556
+              },
+              "single": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "pairs": 10,
+                "tau": 0.9552012054
+              },
+              "spectral_blocks": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "pairs": 10,
+                "tau": 0.9555555556
+              },
+              "trailing_projected_features": {
+                "defined_tau_pairs": 10,
+                "jaccard": 1.0,
+                "pairs": 10,
+                "tau": 1.0
+              }
+            },
+            "unit_leading_width": 0.3999971656,
+            "unit_trailing_width": 0.8242354463,
+            "witness_energy_error": 5.724587471e-17,
+            "witness_max_error": 6.661338148e-16
+          }
+        ],
+        "input_features": 9,
+        "selected": [
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.3,
+              0.0
+            ],
+            "selected": [
+              0.3,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              3.0,
+              0.0
+            ],
+            "selected": [
+              3.0,
+              0.5
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.3,
+              0.0
+            ],
+            "selected": [
+              0.3,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.03,
+              0.0
+            ],
+            "selected": [
+              0.03,
+              0.0
+            ]
+          },
+          {
+            "L1": [
+              3.0,
+              1.0
+            ],
+            "elastic": [
+              3.0,
+              0.5
+            ],
+            "ridge": [
+              0.3,
+              0.0
+            ],
+            "selected": [
+              0.3,
+              0.0
+            ]
+          }
+        ],
+        "specimens": 108
+      }
+    }
+  }
+}

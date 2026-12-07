@@ -1,0 +1,538 @@
+{
+  "code_sha256": "fe2fdf143894b07b6517b12ca1f09d3af6522977fee1ee8a2add9db81aa6b8a8",
+  "cohort_code_sha256": {
+    "GSE131179": "ccb5b6878f698cd95acd0fe024c40b39f9117d03b2930d5da161c534fd081687",
+    "GSE142667": "ea97cf390746cb5368235523b2fc33acded8804d351c648ab8bcdf39cff4a187",
+    "GSE230858": "ea97cf390746cb5368235523b2fc33acded8804d351c648ab8bcdf39cff4a187",
+    "GSE275824": "f71157048bdbc4310382639607e24e7f51b1a65a193367ef08c1ec7d92d4727f",
+    "GSE75693": "ea97cf390746cb5368235523b2fc33acded8804d351c648ab8bcdf39cff4a187",
+    "Gut": "9c9b7f3475c1f45eaaeb63fcea88a411cdbf3eca11e1b7c8d76b67fe11589a69",
+    "Oral": "9c9b7f3475c1f45eaaeb63fcea88a411cdbf3eca11e1b7c8d76b67fe11589a69",
+    "STAR": "ccb5b6878f698cd95acd0fe024c40b39f9117d03b2930d5da161c534fd081687",
+    "UAE": "ccb5b6878f698cd95acd0fe024c40b39f9117d03b2930d5da161c534fd081687",
+    "Yozgat_phase": "f71157048bdbc4310382639607e24e7f51b1a65a193367ef08c1ec7d92d4727f",
+    "Yozgat_week": "d404cb803d15c02fed3e36b609b8c1a88257847e6b493ddaf6194ab55d44a91e"
+  },
+  "cohorts": {
+    "GSE131179": {
+      "metrics": {
+        "auc_ensemble": 0.9409722222222222,
+        "auc_fold_mean": 0.9166666666666667,
+        "auc_nested": 0.9270833333333334,
+        "auc_ridge_c5": 0.6336805555555556,
+        "candidate_auc_descriptive": {
+          "clr_rbf:0.5": 0.8645833333333334,
+          "clr_rbf:5": 0.9097222222222222,
+          "clr_rbf:50": 0.9201388888888888,
+          "clr_ridge:0.5": 0.9131944444444444,
+          "clr_ridge:5": 0.951388888888889,
+          "clr_ridge:50": 0.9618055555555555,
+          "log_cosine:0.5": 0.7847222222222222,
+          "log_cosine:5": 0.8368055555555556,
+          "log_cosine:50": 0.8159722222222222,
+          "log_rbf:0.5": 0.7309027777777778,
+          "log_rbf:5": 0.7517361111111112,
+          "log_rbf:50": 0.765625,
+          "log_ridge:0.5": 0.6302083333333334,
+          "log_ridge:5": 0.6336805555555556,
+          "log_ridge:50": 0.6284722222222222,
+          "log_shrink:0.5": 0.38541666666666674,
+          "log_shrink:5": 0.36979166666666674,
+          "log_shrink:50": 0.37673611111111116
+        },
+        "features": 60466,
+        "ggn_jacobian_rank_mean": 27.2,
+        "interaction_joint_semiaxis_mean": 8.686683268310267e-08,
+        "paired_auc_delta": 0.2934027777777778,
+        "paired_auc_delta_ci95": [
+          0.11349025974025975,
+          0.5036805555555555
+        ],
+        "people": 34,
+        "positive": 16,
+        "selected_counts": {
+          "clr_rbf:0.5": 1,
+          "clr_ridge:0.5": 1,
+          "clr_ridge:5": 2,
+          "clr_ridge:50": 1
+        },
+        "specimens": 34
+      },
+      "reason": null,
+      "source_sha256": "16ff557f2f9ce4311f5f84accf6012f60a303371af28ef21934ddbc06a6d3011",
+      "status": "measured"
+    },
+    "GSE142667": {
+      "metrics": {},
+      "reason": "missing_recipient_map",
+      "source_sha256": null,
+      "status": "blocked"
+    },
+    "GSE230858": {
+      "metrics": {
+        "auc_ensemble": 0.7597222222222222,
+        "auc_fold_mean": 0.7933333333333333,
+        "auc_nested": 0.745486111111111,
+        "auc_ridge_c5": 0.765625,
+        "candidate_auc_descriptive": {
+          "clr_rbf:0.5": 0.7666666666666666,
+          "clr_rbf:5": 0.7753472222222222,
+          "clr_rbf:50": 0.7739583333333333,
+          "clr_ridge:0.5": 0.7590277777777777,
+          "clr_ridge:5": 0.757986111111111,
+          "clr_ridge:50": 0.7555555555555556,
+          "log_cosine:0.5": 0.7715277777777777,
+          "log_cosine:5": 0.7708333333333333,
+          "log_cosine:50": 0.7746527777777777,
+          "log_rbf:0.5": 0.7770833333333333,
+          "log_rbf:5": 0.7725694444444444,
+          "log_rbf:50": 0.7774305555555555,
+          "log_ridge:0.5": 0.7652777777777778,
+          "log_ridge:5": 0.765625,
+          "log_ridge:50": 0.7684027777777778,
+          "log_shrink:0.5": 0.7513888888888889,
+          "log_shrink:5": 0.7725694444444444,
+          "log_shrink:50": 0.7697916666666667
+        },
+        "features": 828,
+        "ggn_jacobian_rank_mean": 86.4,
+        "interaction_joint_semiaxis_mean": 0.00011009038411917353,
+        "paired_auc_delta": -0.02013888888888904,
+        "paired_auc_delta_ci95": [
+          -0.056961739445284786,
+          0.019336962556288938
+        ],
+        "people": 108,
+        "positive": 60,
+        "selected_counts": {
+          "clr_rbf:0.5": 1,
+          "log_cosine:0.5": 1,
+          "log_rbf:0.5": 3
+        },
+        "specimens": 108
+      },
+      "reason": null,
+      "source_sha256": "d9ac918bf5a48540f07aeb3f8d45fa790fe85c3a0bec66ab52aa7b224f38ef19",
+      "status": "measured"
+    },
+    "GSE275824": {
+      "metrics": {
+        "auc_ensemble": 0.6602067183462532,
+        "auc_fold_mean": 0.6636574074074074,
+        "auc_nested": 0.6705426356589147,
+        "auc_ridge_c5": 0.6925064599483204,
+        "candidate_auc_descriptive": {
+          "native_cosine:0.5": 0.7028423772609819,
+          "native_cosine:5": 0.7041343669250646,
+          "native_cosine:50": 0.6963824289405686,
+          "native_rbf:0.5": 0.6550387596899225,
+          "native_rbf:5": 0.686046511627907,
+          "native_rbf:50": 0.6873385012919897,
+          "native_ridge:0.5": 0.6757105943152455,
+          "native_ridge:5": 0.6925064599483204,
+          "native_ridge:50": 0.6950904392764858,
+          "native_shrink:0.5": 0.5258397932816538,
+          "native_shrink:5": 0.5258397932816538,
+          "native_shrink:50": 0.5594315245478035
+        },
+        "features": 49293,
+        "ggn_jacobian_rank_mean": 48.8,
+        "interaction_joint_semiaxis_mean": 8.661387063297151e-08,
+        "paired_auc_delta": -0.021963824289405687,
+        "paired_auc_delta_ci95": [
+          -0.11520254123681309,
+          0.04895640616693259
+        ],
+        "people": 22,
+        "positive": 43,
+        "selected_counts": {
+          "native_cosine:50": 1,
+          "native_rbf:50": 1,
+          "native_ridge:5": 2,
+          "native_ridge:50": 1
+        },
+        "specimens": 61
+      },
+      "reason": null,
+      "source_sha256": "ac3c25b6f51e03ad9d9d57cd5f89fa8a9f4eda8a1c31731f56866020f9b7f66a",
+      "status": "measured"
+    },
+    "GSE75693": {
+      "metrics": {},
+      "reason": "missing_recipient_map",
+      "source_sha256": null,
+      "status": "blocked"
+    },
+    "Gut": {
+      "metrics": {
+        "directional_subject_coverage": 0.9523809523809523,
+        "directional_tv_envelope": 1.0,
+        "features": 2723,
+        "focus_ci95": null,
+        "focus_paired_tv_delta": null,
+        "focus_people": 0,
+        "full_simplex_folds": 0,
+        "isotropic_subject_coverage": 0.9523809523809523,
+        "isotropic_tv_radius": 0.9266421915229902,
+        "lopo_tv": 0.7615366075916569,
+        "paired_tv_delta": -0.04598573820840445,
+        "paired_tv_delta_ci95": [
+          -0.09285936984123987,
+          0.008116807161639417
+        ],
+        "pairs": 86,
+        "people": 42,
+        "persistence_tv": 0.8075223458000613,
+        "profiles": 103,
+        "selected_counts": {
+          "fisher:5": 18,
+          "linear:5": 1,
+          "linear:90": 23
+        }
+      },
+      "reason": null,
+      "source_sha256": "5cedc1db9cb0c21b711dc3198014acc286bb59c4bfc388e7432de8ace64dfafb",
+      "status": "measured"
+    },
+    "Oral": {
+      "metrics": {
+        "directional_subject_coverage": 0.9056603773584906,
+        "directional_tv_envelope": 1.0,
+        "features": 2353,
+        "focus_ci95": null,
+        "focus_paired_tv_delta": null,
+        "focus_people": 0,
+        "full_simplex_folds": 0,
+        "isotropic_subject_coverage": 0.9433962264150944,
+        "isotropic_tv_radius": 0.9833132853235516,
+        "lopo_tv": 0.5601646656801134,
+        "paired_tv_delta": -0.17215008099375873,
+        "paired_tv_delta_ci95": [
+          -0.22302111870624788,
+          -0.12538924058352477
+        ],
+        "pairs": 165,
+        "people": 53,
+        "persistence_tv": 0.7323147466738722,
+        "profiles": 152,
+        "selected_counts": {
+          "fisher:5": 53
+        }
+      },
+      "reason": null,
+      "source_sha256": "f5829ca58ecb43fa311d2e3f9f097e83cd3cb1bee546abe66a37bf1af8926a2a",
+      "status": "measured"
+    },
+    "STAR": {
+      "metrics": {
+        "aipcw": {
+          "attainable_coverage_high": 0.9662113587347232,
+          "attainable_coverage_low": 0.689432063263839,
+          "effective_support": 1825.7274742336201,
+          "ipcw_coverage_supported": 0.9570029648570703,
+          "mean_lower_time": 1818.0342989910282,
+          "positive_fraction": 1.0,
+          "supported_known": 2012
+        },
+        "audit": {
+          "competing": 1062,
+          "eligible_people": 2782,
+          "events": 210,
+          "history_forms": 7588,
+          "loaded_forms": 33327,
+          "prior_positive_excluded_episodes": 85,
+          "same_day_competing_ties": 58,
+          "selected_people": 4000
+        },
+        "creatinine": {
+          "day365": {
+            "methods": {
+              "dcp_mondrian": {
+                "coverage": 0.8981481481481481,
+                "finite": 200,
+                "mean_finite_width": 2.102247646054878,
+                "mean_width": null
+              },
+              "dcp_pooled": {
+                "coverage": 0.9074074074074074,
+                "finite": 216,
+                "mean_finite_width": 2.0251838278900647,
+                "mean_width": 2.0251838278900647,
+                "paired_width_ci95": [
+                  -0.12419818567070132,
+                  0.8046005318651676
+                ],
+                "paired_width_delta": 0.22234320964909726
+              },
+              "fixed": {
+                "coverage": 0.9120370370370371,
+                "finite": 216,
+                "mean_finite_width": 1.8028406182409682,
+                "mean_width": 1.8028406182409682,
+                "paired_width_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "paired_width_delta": 0.0
+              },
+              "student": {
+                "coverage": 0.9074074074074074,
+                "finite": 216,
+                "mean_finite_width": 1.744931191297162,
+                "mean_width": 1.744931191297162,
+                "paired_width_ci95": [
+                  -0.15890662067271025,
+                  0.05460308968609928
+                ],
+                "paired_width_delta": -0.05790942694380604
+              }
+            },
+            "observations": 216,
+            "selected_powers": {
+              "power:0": 4,
+              "power:1": 1
+            }
+          },
+          "day730": {
+            "methods": {
+              "dcp_mondrian": {
+                "coverage": 0.9100719424460432,
+                "finite": 260,
+                "mean_finite_width": 79.5167784375944,
+                "mean_width": null
+              },
+              "dcp_pooled": {
+                "coverage": 0.8884892086330936,
+                "finite": 278,
+                "mean_finite_width": 253.12486237616875,
+                "mean_width": 253.12486237616875,
+                "paired_width_ci95": [
+                  0.06916103519648058,
+                  754.6206738726202
+                ],
+                "paired_width_delta": 251.63418887060118
+              },
+              "fixed": {
+                "coverage": 0.89568345323741,
+                "finite": 278,
+                "mean_finite_width": 1.490673505567691,
+                "mean_width": 1.490673505567691,
+                "paired_width_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "paired_width_delta": 0.0
+              },
+              "student": {
+                "coverage": 0.8633093525179856,
+                "finite": 278,
+                "mean_finite_width": 12.355548099226471,
+                "mean_width": 12.355548099226471,
+                "paired_width_ci95": [
+                  0.049325170403006095,
+                  32.4316384761942
+                ],
+                "paired_width_delta": 10.864874593658783
+              }
+            },
+            "observations": 278,
+            "selected_powers": {
+              "power:0": 2,
+              "power:1": 3
+            }
+          }
+        },
+        "proxy": {
+          "attainable_coverage_high": 0.9949676491732566,
+          "attainable_coverage_low": 0.9273903666427031,
+          "effective_support": 2584.6781562134965,
+          "ipcw_coverage_supported": 0.9947813397246335,
+          "mean_lower_time": 186.62795301246646,
+          "positive_fraction": 0.9543493889288281,
+          "supported_known": 2594
+        },
+        "raw": {
+          "attainable_coverage_high": 0.9672897196261683,
+          "attainable_coverage_low": 0.693745506829619,
+          "effective_support": 1838.633114605139,
+          "ipcw_coverage_supported": 0.9586872154437655,
+          "mean_lower_time": 1788.941101435525,
+          "positive_fraction": 1.0,
+          "supported_known": 2021
+        },
+        "risk_auc_supported": 0.6878351238048903,
+        "risk_brier_supported": 0.04056322937942053,
+        "risk_supported": 2010,
+        "selected_factors": {
+          "factor:3": 5
+        },
+        "selected_regularizers": {
+          "ridge:0.01": 5
+        },
+        "transfer_730": {
+          "EF_only_to_FEV_only": {
+            "estimated_shift": {
+              "coverage": 0.7833333333333333,
+              "finite": 60,
+              "mean_width": 1.4591924365601188
+            },
+            "mean_calibration_ess": 34.510326491992664,
+            "observations": 60,
+            "unweighted": {
+              "coverage": 0.8166666666666667,
+              "finite": 60,
+              "mean_width": 1.5136541811610313
+            }
+          },
+          "FEV_only_to_EF_only": {
+            "estimated_shift": {
+              "coverage": 0.9533333333333334,
+              "finite": 130,
+              "mean_width": null
+            },
+            "mean_calibration_ess": 18.199244170574776,
+            "observations": 150,
+            "unweighted": {
+              "coverage": 0.94,
+              "finite": 150,
+              "mean_width": 3.3139513482071434
+            }
+          }
+        }
+      },
+      "reason": null,
+      "source_sha256": "f178dc45c1c2088866c7826972a302c2572187c601e22e47cf5129d593f2bf20",
+      "status": "measured"
+    },
+    "UAE": {
+      "metrics": {
+        "aipcw": {
+          "attainable_coverage_high": 0.9422680412371134,
+          "attainable_coverage_low": 0.8618556701030928,
+          "effective_support": 445.5141660564805,
+          "ipcw_coverage_supported": 0.939828307385884,
+          "mean_lower_time": 58.177040327119954,
+          "positive_fraction": 1.0,
+          "supported_known": 446
+        },
+        "audit": {
+          "competing": 0,
+          "eligible_people": 485,
+          "events": 56,
+          "source_people": 491,
+          "zero_time_excluded": 6
+        },
+        "proxy": {
+          "attainable_coverage_high": 0.9731958762886598,
+          "attainable_coverage_low": 0.9237113402061856,
+          "effective_support": 460.68546844363493,
+          "ipcw_coverage_supported": 0.9727768990307496,
+          "mean_lower_time": 44.934255979374484,
+          "positive_fraction": 0.9938144329896907,
+          "supported_known": 461
+        },
+        "raw": {
+          "attainable_coverage_high": 0.9567010309278351,
+          "attainable_coverage_low": 0.8865979381443299,
+          "effective_support": 450.5298415229785,
+          "ipcw_coverage_supported": 0.9552928885114829,
+          "mean_lower_time": 53.52975119490146,
+          "positive_fraction": 1.0,
+          "supported_known": 451
+        },
+        "risk_auc_supported": 0.8872543921627558,
+        "risk_brier_supported": 0.05701116059438173,
+        "risk_supported": 444,
+        "selected_factors": {
+          "factor:3": 5
+        },
+        "selected_regularizers": {
+          "ridge:0.01": 4,
+          "ridge:0.08": 1
+        }
+      },
+      "reason": null,
+      "source_sha256": "cdc0e0092934f73d1ab692a6f83b379c64943b4e0e76f8198d12aabdb1b76c58",
+      "status": "measured"
+    },
+    "Yozgat_phase": {
+      "metrics": {
+        "directional_subject_coverage": 0.9180327868852459,
+        "directional_tv_envelope": 1.0,
+        "features": 2901,
+        "focus_ci95": [
+          -0.016121304407239315,
+          0.003513335577431965
+        ],
+        "focus_paired_tv_delta": -0.005944473777688866,
+        "focus_people": 41,
+        "full_simplex_folds": 0,
+        "isotropic_subject_coverage": 0.9344262295081968,
+        "isotropic_tv_radius": 0.7992729355699517,
+        "lopo_tv": 0.3927129746801468,
+        "paired_tv_delta": -0.13459959160936236,
+        "paired_tv_delta_ci95": [
+          -0.15226079858259386,
+          -0.1184731645181556
+        ],
+        "pairs": 1855,
+        "people": 61,
+        "persistence_tv": 0.5273125662895092,
+        "profiles": 476,
+        "selected_counts": {
+          "linear:5": 61
+        }
+      },
+      "reason": null,
+      "source_sha256": "61fb33da960530160599aa298ac02761e73d99baa72e11805bd11009a74703f1",
+      "status": "measured"
+    },
+    "Yozgat_week": {
+      "metrics": {
+        "directional_subject_coverage": 0.9180327868852459,
+        "directional_tv_envelope": 1.0,
+        "features": 2901,
+        "focus_ci95": [
+          -0.016121304407239315,
+          0.003513335577431965
+        ],
+        "focus_paired_tv_delta": -0.005944473777688866,
+        "focus_people": 41,
+        "full_simplex_folds": 0,
+        "isotropic_subject_coverage": 0.9016393442622951,
+        "isotropic_tv_radius": 0.790542171362045,
+        "lopo_tv": 0.3876871251466305,
+        "paired_tv_delta": -0.1397694447796606,
+        "paired_tv_delta_ci95": [
+          -0.1567098931490425,
+          -0.12382431890212033
+        ],
+        "pairs": 1845,
+        "people": 61,
+        "persistence_tv": 0.5274565699262911,
+        "profiles": 475,
+        "selected_counts": {
+          "linear:5": 61
+        }
+      },
+      "reason": null,
+      "source_sha256": "61fb33da960530160599aa298ac02761e73d99baa72e11805bd11009a74703f1",
+      "status": "measured"
+    }
+  },
+  "kidpan": "NOT_SUPPLIED",
+  "schema": "v5.frontier.1",
+  "seed": 1729,
+  "track": "cpu_pilot",
+  "versions": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numba": "0.67.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}

@@ -1,0 +1,793 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e11]:
+      - link [ref=e12] [cursor=pointer]:
+        - /url: https://www.immport.org/home
+        - img "ImmPort Logo" [ref=e13]
+        - text: ImmPort
+      - generic [ref=e14]:
+        - list [ref=e15]:
+          - listitem [ref=e16]:
+            - link [ref=e17] [cursor=pointer]:
+              - /url: "#"
+              - img "ImmPort Private Data Logo" [ref=e18]
+              - text: Upload
+          - listitem [ref=e19]:
+            - link [ref=e20] [cursor=pointer]:
+              - /url: /shared/home
+              - img "ImmPort Shared Data Logo" [ref=e21]
+              - text: Shared
+          - listitem [ref=e22]:
+            - link [ref=e23] [cursor=pointer]:
+              - /url: https://galaxy.immport.org
+              - img "ImmPort Analysis Logo" [ref=e24]
+              - text: Analysis
+          - listitem [ref=e25]:
+            - link [ref=e26] [cursor=pointer]:
+              - /url: https://www.immport.org/resources
+              - img "ImmPort Resources Logo" [ref=e27]
+              - text: Resources
+          - listitem [ref=e28]:
+            - link " Data Management and Sharing Plan" [ref=e29] [cursor=pointer]:
+              - /url: https://docs.immport.org/dmsp/
+              - generic [ref=e30]: 
+              - text: Data Management and Sharing Plan
+        - list [ref=e31]:
+          - generic [ref=e33]:
+            - textbox "Search Site" [ref=e34]:
+              - /placeholder: Search www.immport.org
+            - button "Search Site" [ref=e36] [cursor=pointer]:
+              - generic [ref=e37]: 
+          - listitem [ref=e38]:
+            - link " Documentation" [ref=e39] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e40]: 
+              - text: Documentation
+          - listitem [ref=e41]:
+            - link "About" [ref=e42] [cursor=pointer]:
+              - /url: "#"
+    - navigation [ref=e43]:
+      - link "Shared Data" [ref=e44] [cursor=pointer]:
+        - /url: https://www.immport.org/shared
+      - list [ref=e47]:
+        - listitem [ref=e48]:
+          - link "Data Catalogs" [ref=e49] [cursor=pointer]:
+            - /url: https://www.immport.org/shared/dataCatalogs
+        - listitem [ref=e50]:
+          - link "Data Model" [ref=e51] [cursor=pointer]:
+            - /url: https://www.immport.org/shared/dataModel
+        - listitem [ref=e52]:
+          - link "Help" [ref=e53] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e54]:
+          - link "Login" [ref=e55] [cursor=pointer]:
+            - /url: /shared/login
+    - generic [ref=e56]:
+      - generic [ref=e59]:
+        - alert [ref=e60]:
+          - button "Close" [ref=e61] [cursor=pointer]: ×
+          - generic [ref=e62]: 
+          - generic [ref=e63]:
+            - strong [ref=e64]: NIH Websites Are Changing
+            - text: •
+            - link "Get the Latest Updates and FAQs on the transition [nih.gov]" [ref=e65] [cursor=pointer]:
+              - /url: https://www.nih.gov/web-modernization
+            - text: • Per
+            - link [ref=e66] [cursor=pointer]:
+              - /url: https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/
+              - strong [ref=e67]:
+                - emphasis [ref=e68]: Executive Order 14434
+            - text: ", federal agencies are now using \"Super Intelligence\" (SI) in place of \"Artificial Intelligence\" (AI). You may see both terms across NIH content during this transition."
+        - text: 
+      - generic [ref=e70]:
+        - alert [ref=e71]:
+          - generic [aria-hidden] [ref=e72]: 
+          - generic [ref=e73]:
+            - strong [ref=e74]: "Notice:"
+            - text: You are using the new
+            - strong [ref=e75]: ImmPort Shared Data Download Browser.
+            - text: Files can now be downloaded without the Aspera Connect Client. Use
+            - strong [ref=e76]: "\"Provide feedback\""
+            - text: button to to share comments or report issues. The
+            - link "Legacy Data Browser (Aspera)" [ref=e77] [cursor=pointer]:
+              - /url: https://www.immport.org/browser?path=SDY557
+            - text: is still available but will be discontinued soon.
+            - link "Click here for deprecation details." [ref=e78] [cursor=pointer]:
+              - /url: https://docs.immport.org/download/legacy
+        - generic [ref=e79]:
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - generic [ref=e82]: 
+              - text: Data Download
+            - link "View detailed download instructions " [ref=e84] [cursor=pointer]:
+              - /url: https://docs.immport.org/download/
+              - text: View detailed download instructions
+              - generic [ref=e85]: 
+          - heading [level=4] [ref=e87]:
+            - 'link "SDY557: Noninvasive Monitoring in Kidney Transplantation (CTOT-01)" [ref=e88] [cursor=pointer]':
+              - /url: https://www.immport.org/shared/study/SDY557/summary
+          - generic [ref=e90]:
+            - tablist [ref=e93]:
+              - tab "Current" [selected] [ref=e94] [cursor=pointer]
+              - tab "Archives" [ref=e96] [cursor=pointer]
+            - generic [ref=e98]:
+              - tabpanel "Current" [ref=e100]:
+                - generic [ref=e101]:
+                  - navigation [ref=e103]:
+                    - list [ref=e104]:
+                      - listitem [ref=e572]:
+                        - generic [ref=e573]:
+                          - generic [ref=e574]: 
+                          - generic [ref=e575]: SDY557
+                      - listitem [ref=e576]
+                      - listitem [ref=e580]:
+                        - generic [ref=e581]: StudyFiles
+                  - generic [ref=e109]:
+                    - generic [aria-hidden] [ref=e110]: 
+                    - generic [ref=e111]:
+                      - text: Browse and download individual files below, or download the complete dataset as a single ZIP file.
+                      - generic [ref=e112] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=e113]: 
+                        - text: SDY557_DR58_ALL_DATA.zip (15.59 MB)
+                  - toolbar [ref=e115]:
+                    - generic [ref=e116]:
+                      - button "View Cart" [disabled]:
+                        - generic [aria-hidden]: 
+                      - button "Clear Selection" [disabled]:
+                        - generic [aria-hidden]: 
+                  - generic [ref=e118]:
+                    - table [ref=e120]:
+                      - rowgroup [ref=e121]:
+                        - row "File Download Icon Name Size DRS ID MD5 Last Modified" [ref=e122]:
+                          - columnheader [ref=e123]:
+                            - generic [ref=e126] [cursor=pointer]:
+                              - checkbox
+                          - columnheader "File Download Icon" [ref=e128]
+                          - columnheader "Name" [ref=e129] [cursor=pointer]
+                          - columnheader "Size" [ref=e138] [cursor=pointer]
+                          - columnheader "DRS ID" [ref=e147] [cursor=pointer]
+                          - columnheader "MD5" [ref=e156] [cursor=pointer]
+                          - columnheader "Last Modified" [ref=e165] [cursor=pointer]
+                        - row [ref=e174]:
+                          - columnheader [ref=e175]
+                          - columnheader [ref=e176]
+                          - columnheader [ref=e177]:
+                            - textbox "Search by name" [ref=e178]
+                          - columnheader [ref=e179]
+                          - columnheader [ref=e180]
+                          - columnheader [ref=e181]
+                          - columnheader [ref=e182]
+                      - rowgroup [ref=e183]:
+                        - row "Download file adhla3_ref_ctot01.txt 83.45 KB   Jun 10, 2016" [ref=e583]:
+                          - cell [ref=e584]:
+                            - generic [ref=e587] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e589]:
+                            - generic "Download file" [ref=e590] [cursor=pointer]: 
+                          - cell "adhla3_ref_ctot01.txt" [ref=e591]:
+                            - link "adhla3_ref_ctot01.txt" [ref=e592] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "83.45 KB" [ref=e593]
+                          - cell "" [ref=e594]
+                          - cell "" [ref=e597]
+                          - cell "Jun 10, 2016" [ref=e600]
+                        - row "Download file devi_ref_ctot01.txt 57.95 KB   Jun 10, 2016" [ref=e601]:
+                          - cell [ref=e602]:
+                            - generic [ref=e605] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e607]:
+                            - generic "Download file" [ref=e608] [cursor=pointer]: 
+                          - cell "devi_ref_ctot01.txt" [ref=e609]:
+                            - link "devi_ref_ctot01.txt" [ref=e610] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "57.95 KB" [ref=e611]
+                          - cell "" [ref=e612]
+                          - cell "" [ref=e615]
+                          - cell "Jun 10, 2016" [ref=e618]
+                        - row "Download file hema_ref_ctot01.txt 483.97 KB   Jun 10, 2016" [ref=e619]:
+                          - cell [ref=e620]:
+                            - generic [ref=e623] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e625]:
+                            - generic "Download file" [ref=e626] [cursor=pointer]: 
+                          - cell "hema_ref_ctot01.txt" [ref=e627]:
+                            - link "hema_ref_ctot01.txt" [ref=e628] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "483.97 KB" [ref=e629]
+                          - cell "" [ref=e630]
+                          - cell "" [ref=e633]
+                          - cell "Jun 10, 2016" [ref=e636]
+                        - row "Download file mdhx_ref_ctot01.txt 16.10 KB   Jun 10, 2016" [ref=e637]:
+                          - cell [ref=e638]:
+                            - generic [ref=e641] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e643]:
+                            - generic "Download file" [ref=e644] [cursor=pointer]: 
+                          - cell "mdhx_ref_ctot01.txt" [ref=e645]:
+                            - link "mdhx_ref_ctot01.txt" [ref=e646] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "16.10 KB" [ref=e647]
+                          - cell "" [ref=e648]
+                          - cell "" [ref=e651]
+                          - cell "Jun 10, 2016" [ref=e654]
+                        - row "Download file vis1_ref_ctot01.txt 7.26 KB   Jun 10, 2016" [ref=e655]:
+                          - cell [ref=e656]:
+                            - generic [ref=e659] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e661]:
+                            - generic "Download file" [ref=e662] [cursor=pointer]: 
+                          - cell "vis1_ref_ctot01.txt" [ref=e663]:
+                            - link "vis1_ref_ctot01.txt" [ref=e664] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "7.26 KB" [ref=e665]
+                          - cell "" [ref=e666]
+                          - cell "" [ref=e669]
+                          - cell "Jun 10, 2016" [ref=e672]
+                        - row "Download file bshx_ref_ctot01.txt 30.65 KB   Jun 10, 2016" [ref=e673]:
+                          - cell [ref=e674]:
+                            - generic [ref=e677] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e679]:
+                            - generic "Download file" [ref=e680] [cursor=pointer]: 
+                          - cell "bshx_ref_ctot01.txt" [ref=e681]:
+                            - link "bshx_ref_ctot01.txt" [ref=e682] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "30.65 KB" [ref=e683]
+                          - cell "" [ref=e684]
+                          - cell "" [ref=e687]
+                          - cell "Jun 10, 2016" [ref=e690]
+                        - row "Download file infc_ref_ctot01.txt 14.28 KB   Jun 10, 2016" [ref=e691]:
+                          - cell [ref=e692]:
+                            - generic [ref=e695] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e697]:
+                            - generic "Download file" [ref=e698] [cursor=pointer]: 
+                          - cell "infc_ref_ctot01.txt" [ref=e699]:
+                            - link "infc_ref_ctot01.txt" [ref=e700] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "14.28 KB" [ref=e701]
+                          - cell "" [ref=e702]
+                          - cell "" [ref=e705]
+                          - cell "Jun 10, 2016" [ref=e708]
+                        - row "Download file spec_ref_ctot01.txt 1.45 MB   Jun 10, 2016" [ref=e709]:
+                          - cell [ref=e710]:
+                            - generic [ref=e713] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e715]:
+                            - generic "Download file" [ref=e716] [cursor=pointer]: 
+                          - cell "spec_ref_ctot01.txt" [ref=e717]:
+                            - link "spec_ref_ctot01.txt" [ref=e718] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "1.45 MB" [ref=e719]
+                          - cell "" [ref=e720]
+                          - cell "" [ref=e723]
+                          - cell "Jun 10, 2016" [ref=e726]
+                        - row "Download file printSpecs_CTOT01_ADELIS3_R.PDF 296.00 KB   Nov 14, 2023" [ref=e727]:
+                          - cell [ref=e728]:
+                            - generic [ref=e731] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e733]:
+                            - generic "Download file" [ref=e734] [cursor=pointer]: 
+                          - cell "printSpecs_CTOT01_ADELIS3_R.PDF" [ref=e735]:
+                            - link "printSpecs_CTOT01_ADELIS3_R.PDF" [ref=e736] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "296.00 KB" [ref=e737]
+                          - cell "" [ref=e738]
+                          - cell "" [ref=e741]
+                          - cell "Nov 14, 2023" [ref=e744]
+                        - row "Download file grft_ref_ctot01.txt 257.00 B   Jun 10, 2016" [ref=e745]:
+                          - cell [ref=e746]:
+                            - generic [ref=e749] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e751]:
+                            - generic "Download file" [ref=e752] [cursor=pointer]: 
+                          - cell "grft_ref_ctot01.txt" [ref=e753]:
+                            - link "grft_ref_ctot01.txt" [ref=e754] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "257.00 B" [ref=e755]
+                          - cell "" [ref=e756]
+                          - cell "" [ref=e759]
+                          - cell "Jun 10, 2016" [ref=e762]
+                        - row "Download file imdi_ref_ctot01.txt 27.34 KB   Jun 10, 2016" [ref=e763]:
+                          - cell [ref=e764]:
+                            - generic [ref=e767] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e769]:
+                            - generic "Download file" [ref=e770] [cursor=pointer]: 
+                          - cell "imdi_ref_ctot01.txt" [ref=e771]:
+                            - link "imdi_ref_ctot01.txt" [ref=e772] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "27.34 KB" [ref=e773]
+                          - cell "" [ref=e774]
+                          - cell "" [ref=e777]
+                          - cell "Jun 10, 2016" [ref=e780]
+                        - row "Download file bio2_ref_ctot01.txt 6.14 KB   Jun 10, 2016" [ref=e781]:
+                          - cell [ref=e782]:
+                            - generic [ref=e785] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e787]:
+                            - generic "Download file" [ref=e788] [cursor=pointer]: 
+                          - cell "bio2_ref_ctot01.txt" [ref=e789]:
+                            - link "bio2_ref_ctot01.txt" [ref=e790] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "6.14 KB" [ref=e791]
+                          - cell "" [ref=e792]
+                          - cell "" [ref=e795]
+                          - cell "Jun 10, 2016" [ref=e798]
+                        - row "Download file moth_ref_ctot01.txt 7.07 KB   Jun 10, 2016" [ref=e799]:
+                          - cell [ref=e800]:
+                            - generic [ref=e803] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e805]:
+                            - generic "Download file" [ref=e806] [cursor=pointer]: 
+                          - cell "moth_ref_ctot01.txt" [ref=e807]:
+                            - link "moth_ref_ctot01.txt" [ref=e808] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "7.07 KB" [ref=e809]
+                          - cell "" [ref=e810]
+                          - cell "" [ref=e813]
+                          - cell "Jun 10, 2016" [ref=e816]
+                        - row "Download file adurnm3_ref_ctot01.txt 590.60 KB   Jun 10, 2016" [ref=e817]:
+                          - cell [ref=e818]:
+                            - generic [ref=e821] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e823]:
+                            - generic "Download file" [ref=e824] [cursor=pointer]: 
+                          - cell "adurnm3_ref_ctot01.txt" [ref=e825]:
+                            - link "adurnm3_ref_ctot01.txt" [ref=e826] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "590.60 KB" [ref=e827]
+                          - cell "" [ref=e828]
+                          - cell "" [ref=e831]
+                          - cell "Jun 10, 2016" [ref=e834]
+                        - row "Download file aexp_ref_ctot01.txt 285.00 B   Jun 10, 2016" [ref=e835]:
+                          - cell [ref=e836]:
+                            - generic [ref=e839] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e841]:
+                            - generic "Download file" [ref=e842] [cursor=pointer]: 
+                          - cell "aexp_ref_ctot01.txt" [ref=e843]:
+                            - link "aexp_ref_ctot01.txt" [ref=e844] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "285.00 B" [ref=e845]
+                          - cell "" [ref=e846]
+                          - cell "" [ref=e849]
+                          - cell "Jun 10, 2016" [ref=e852]
+                        - row "Download file imed_ref_ctot01.txt 5.80 KB   Jun 10, 2016" [ref=e853]:
+                          - cell [ref=e854]:
+                            - generic [ref=e857] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e859]:
+                            - generic "Download file" [ref=e860] [cursor=pointer]: 
+                          - cell "imed_ref_ctot01.txt" [ref=e861]:
+                            - link "imed_ref_ctot01.txt" [ref=e862] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "5.80 KB" [ref=e863]
+                          - cell "" [ref=e864]
+                          - cell "" [ref=e867]
+                          - cell "Jun 10, 2016" [ref=e870]
+                        - row "Download file printSpecs_CTOT01_ADHLA3_R.PDF 294.46 KB   Nov 14, 2023" [ref=e871]:
+                          - cell [ref=e872]:
+                            - generic [ref=e875] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e877]:
+                            - generic "Download file" [ref=e878] [cursor=pointer]: 
+                          - cell "printSpecs_CTOT01_ADHLA3_R.PDF" [ref=e879]:
+                            - link "printSpecs_CTOT01_ADHLA3_R.PDF" [ref=e880] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "294.46 KB" [ref=e881]
+                          - cell "" [ref=e882]
+                          - cell "" [ref=e885]
+                          - cell "Nov 14, 2023" [ref=e888]
+                        - row "Download file aduchm3_ref_ctot01.txt 414.25 KB   Jun 10, 2016" [ref=e889]:
+                          - cell [ref=e890]:
+                            - generic [ref=e893] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e895]:
+                            - generic "Download file" [ref=e896] [cursor=pointer]: 
+                          - cell "aduchm3_ref_ctot01.txt" [ref=e897]:
+                            - link "aduchm3_ref_ctot01.txt" [ref=e898] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "414.25 KB" [ref=e899]
+                          - cell "" [ref=e900]
+                          - cell "" [ref=e903]
+                          - cell "Jun 10, 2016" [ref=e906]
+                        - row "Download file cmed_ref_ctot01.txt 136.11 KB   Jun 10, 2016" [ref=e907]:
+                          - cell [ref=e908]:
+                            - generic [ref=e911] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e913]:
+                            - generic "Download file" [ref=e914] [cursor=pointer]: 
+                          - cell "cmed_ref_ctot01.txt" [ref=e915]:
+                            - link "cmed_ref_ctot01.txt" [ref=e916] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "136.11 KB" [ref=e917]
+                          - cell "" [ref=e918]
+                          - cell "" [ref=e921]
+                          - cell "Jun 10, 2016" [ref=e924]
+                        - row "Download file rejc_ref_ctot01.txt 3.01 KB   Jun 10, 2016" [ref=e925]:
+                          - cell [ref=e926]:
+                            - generic [ref=e929] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e931]:
+                            - generic "Download file" [ref=e932] [cursor=pointer]: 
+                          - cell "rejc_ref_ctot01.txt" [ref=e933]:
+                            - link "rejc_ref_ctot01.txt" [ref=e934] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "3.01 KB" [ref=e935]
+                          - cell "" [ref=e936]
+                          - cell "" [ref=e939]
+                          - cell "Jun 10, 2016" [ref=e942]
+                        - row "Download file vis4_ref_ctot01.txt 44.83 KB   Jun 10, 2016" [ref=e943]:
+                          - cell [ref=e944]:
+                            - generic [ref=e947] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e949]:
+                            - generic "Download file" [ref=e950] [cursor=pointer]: 
+                          - cell "vis4_ref_ctot01.txt" [ref=e951]:
+                            - link "vis4_ref_ctot01.txt" [ref=e952] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "44.83 KB" [ref=e953]
+                          - cell "" [ref=e954]
+                          - cell "" [ref=e957]
+                          - cell "Jun 10, 2016" [ref=e960]
+                        - row "Download file CTOT01_DataDictionaryReport.pdf 761.81 KB   Nov 14, 2023" [ref=e961]:
+                          - cell [ref=e962]:
+                            - generic [ref=e965] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e967]:
+                            - generic "Download file" [ref=e968] [cursor=pointer]: 
+                          - cell "CTOT01_DataDictionaryReport.pdf" [ref=e969]:
+                            - link "CTOT01_DataDictionaryReport.pdf" [ref=e970] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "761.81 KB" [ref=e971]
+                          - cell "" [ref=e972]
+                          - cell "" [ref=e975]
+                          - cell "Nov 14, 2023" [ref=e978]
+                        - row "Download file printSpecs_CTOT01_ADHIST3_R.PDF 295.61 KB   Nov 14, 2023" [ref=e979]:
+                          - cell [ref=e980]:
+                            - generic [ref=e983] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e985]:
+                            - generic "Download file" [ref=e986] [cursor=pointer]: 
+                          - cell "printSpecs_CTOT01_ADHIST3_R.PDF" [ref=e987]:
+                            - link "printSpecs_CTOT01_ADHIST3_R.PDF" [ref=e988] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "295.61 KB" [ref=e989]
+                          - cell "" [ref=e990]
+                          - cell "" [ref=e993]
+                          - cell "Nov 14, 2023" [ref=e996]
+                        - row "Download file CTOT01_APPENDIX.pdf 464.35 KB   Nov 14, 2023" [ref=e997]:
+                          - cell [ref=e998]:
+                            - generic [ref=e1001] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1003]:
+                            - generic "Download file" [ref=e1004] [cursor=pointer]: 
+                          - cell "CTOT01_APPENDIX.pdf" [ref=e1005]:
+                            - link "CTOT01_APPENDIX.pdf" [ref=e1006] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "464.35 KB" [ref=e1007]
+                          - cell "" [ref=e1008]
+                          - cell "" [ref=e1011]
+                          - cell "Nov 14, 2023" [ref=e1014]
+                        - row "Download file chem_ref_ctot01.txt 604.32 KB   Jun 10, 2016" [ref=e1015]:
+                          - cell [ref=e1016]:
+                            - generic [ref=e1019] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1021]:
+                            - generic "Download file" [ref=e1022] [cursor=pointer]: 
+                          - cell "chem_ref_ctot01.txt" [ref=e1023]:
+                            - link "chem_ref_ctot01.txt" [ref=e1024] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "604.32 KB" [ref=e1025]
+                          - cell "" [ref=e1026]
+                          - cell "" [ref=e1029]
+                          - cell "Jun 10, 2016" [ref=e1032]
+                        - row "Download file SDY557_Data_Curation_Notes.doc 22.50 KB   May 18, 2016" [ref=e1033]:
+                          - cell [ref=e1034]:
+                            - generic [ref=e1037] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1039]:
+                            - generic "Download file" [ref=e1040] [cursor=pointer]: 
+                          - cell "SDY557_Data_Curation_Notes.doc" [ref=e1041]:
+                            - link "SDY557_Data_Curation_Notes.doc" [ref=e1042] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "22.50 KB" [ref=e1043]
+                          - cell "" [ref=e1044]
+                          - cell "" [ref=e1047]
+                          - cell "May 18, 2016" [ref=e1050]
+                        - row "Download file CTOT01_DataDictionaryReport_Instructions.pdf 219.55 KB   Nov 14, 2023" [ref=e1051]:
+                          - cell [ref=e1052]:
+                            - generic [ref=e1055] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1057]:
+                            - generic "Download file" [ref=e1058] [cursor=pointer]: 
+                          - cell "CTOT01_DataDictionaryReport_Instructions.pdf" [ref=e1059]:
+                            - link "CTOT01_DataDictionaryReport_Instructions.pdf" [ref=e1060] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "219.55 KB" [ref=e1061]
+                          - cell "" [ref=e1062]
+                          - cell "" [ref=e1065]
+                          - cell "Nov 14, 2023" [ref=e1068]
+                        - row "Download file adelis3_ref_ctot01.txt 309.32 KB   Jun 10, 2016" [ref=e1069]:
+                          - cell [ref=e1070]:
+                            - generic [ref=e1073] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1075]:
+                            - generic "Download file" [ref=e1076] [cursor=pointer]: 
+                          - cell "adelis3_ref_ctot01.txt" [ref=e1077]:
+                            - link "adelis3_ref_ctot01.txt" [ref=e1078] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "309.32 KB" [ref=e1079]
+                          - cell "" [ref=e1080]
+                          - cell "" [ref=e1083]
+                          - cell "Jun 10, 2016" [ref=e1086]
+                        - row "Download file biop_ref_ctot01.txt 21.62 KB   Jun 10, 2016" [ref=e1087]:
+                          - cell [ref=e1088]:
+                            - generic [ref=e1091] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1093]:
+                            - generic "Download file" [ref=e1094] [cursor=pointer]: 
+                          - cell "biop_ref_ctot01.txt" [ref=e1095]:
+                            - link "biop_ref_ctot01.txt" [ref=e1096] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "21.62 KB" [ref=e1097]
+                          - cell "" [ref=e1098]
+                          - cell "" [ref=e1101]
+                          - cell "Jun 10, 2016" [ref=e1104]
+                        - row "Download file deth_ref_ctot01.txt 174.00 B   Jun 10, 2016" [ref=e1105]:
+                          - cell [ref=e1106]:
+                            - generic [ref=e1109] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1111]:
+                            - generic "Download file" [ref=e1112] [cursor=pointer]: 
+                          - cell "deth_ref_ctot01.txt" [ref=e1113]:
+                            - link "deth_ref_ctot01.txt" [ref=e1114] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "174.00 B" [ref=e1115]
+                          - cell "" [ref=e1116]
+                          - cell "" [ref=e1119]
+                          - cell "Jun 10, 2016" [ref=e1122]
+                        - row "Download file disp_ref_ctot01.txt 7.59 KB   Jun 10, 2016" [ref=e1123]:
+                          - cell [ref=e1124]:
+                            - generic [ref=e1127] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1129]:
+                            - generic "Download file" [ref=e1130] [cursor=pointer]: 
+                          - cell "disp_ref_ctot01.txt" [ref=e1131]:
+                            - link "disp_ref_ctot01.txt" [ref=e1132] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "7.59 KB" [ref=e1133]
+                          - cell "" [ref=e1134]
+                          - cell "" [ref=e1137]
+                          - cell "Jun 10, 2016" [ref=e1140]
+                        - row "Download file hosp_ref_ctot01.txt 10.25 KB   Jun 10, 2016" [ref=e1141]:
+                          - cell [ref=e1142]:
+                            - generic [ref=e1145] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1147]:
+                            - generic "Download file" [ref=e1148] [cursor=pointer]: 
+                          - cell "hosp_ref_ctot01.txt" [ref=e1149]:
+                            - link "hosp_ref_ctot01.txt" [ref=e1150] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "10.25 KB" [ref=e1151]
+                          - cell "" [ref=e1152]
+                          - cell "" [ref=e1155]
+                          - cell "Jun 10, 2016" [ref=e1158]
+                        - row "Download file icdm_ref_ctot01.txt 13.89 KB   Jun 10, 2016" [ref=e1159]:
+                          - cell [ref=e1160]:
+                            - generic [ref=e1163] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1165]:
+                            - generic "Download file" [ref=e1166] [cursor=pointer]: 
+                          - cell "icdm_ref_ctot01.txt" [ref=e1167]:
+                            - link "icdm_ref_ctot01.txt" [ref=e1168] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "13.89 KB" [ref=e1169]
+                          - cell "" [ref=e1170]
+                          - cell "" [ref=e1173]
+                          - cell "Jun 10, 2016" [ref=e1176]
+                        - row "Download file imdm_ref_ctot01.txt 245.68 KB   Jun 10, 2016" [ref=e1177]:
+                          - cell [ref=e1178]:
+                            - generic [ref=e1181] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1183]:
+                            - generic "Download file" [ref=e1184] [cursor=pointer]: 
+                          - cell "imdm_ref_ctot01.txt" [ref=e1185]:
+                            - link "imdm_ref_ctot01.txt" [ref=e1186] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "245.68 KB" [ref=e1187]
+                          - cell "" [ref=e1188]
+                          - cell "" [ref=e1191]
+                          - cell "Jun 10, 2016" [ref=e1194]
+                        - row "Download file tran_ref_ctot01.txt 26.79 KB   Jun 10, 2016" [ref=e1195]:
+                          - cell [ref=e1196]:
+                            - generic [ref=e1199] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1201]:
+                            - generic "Download file" [ref=e1202] [cursor=pointer]: 
+                          - cell "tran_ref_ctot01.txt" [ref=e1203]:
+                            - link "tran_ref_ctot01.txt" [ref=e1204] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "26.79 KB" [ref=e1205]
+                          - cell "" [ref=e1206]
+                          - cell "" [ref=e1209]
+                          - cell "Jun 10, 2016" [ref=e1212]
+                        - row "Download file urin_ref_ctot01.txt 23.00 KB   Jun 10, 2016" [ref=e1213]:
+                          - cell [ref=e1214]:
+                            - generic [ref=e1217] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1219]:
+                            - generic "Download file" [ref=e1220] [cursor=pointer]: 
+                          - cell "urin_ref_ctot01.txt" [ref=e1221]:
+                            - link "urin_ref_ctot01.txt" [ref=e1222] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "23.00 KB" [ref=e1223]
+                          - cell "" [ref=e1224]
+                          - cell "" [ref=e1227]
+                          - cell "Jun 10, 2016" [ref=e1230]
+                        - row "Download file vis2_ref_ctot01.txt 74.33 KB   Jun 10, 2016" [ref=e1231]:
+                          - cell [ref=e1232]:
+                            - generic [ref=e1235] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1237]:
+                            - generic "Download file" [ref=e1238] [cursor=pointer]: 
+                          - cell "vis2_ref_ctot01.txt" [ref=e1239]:
+                            - link "vis2_ref_ctot01.txt" [ref=e1240] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "74.33 KB" [ref=e1241]
+                          - cell "" [ref=e1242]
+                          - cell "" [ref=e1245]
+                          - cell "Jun 10, 2016" [ref=e1248]
+                        - row "Download file printSpecs_CTOT01_ADUCHM3_R.PDF 297.67 KB   Nov 14, 2023" [ref=e1249]:
+                          - cell [ref=e1250]:
+                            - generic [ref=e1253] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1255]:
+                            - generic "Download file" [ref=e1256] [cursor=pointer]: 
+                          - cell "printSpecs_CTOT01_ADUCHM3_R.PDF" [ref=e1257]:
+                            - link "printSpecs_CTOT01_ADUCHM3_R.PDF" [ref=e1258] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "297.67 KB" [ref=e1259]
+                          - cell "" [ref=e1260]
+                          - cell "" [ref=e1263]
+                          - cell "Nov 14, 2023" [ref=e1266]
+                        - row "Download file CTOT01_annotated_CRF_10NOV2011.pdf 995.23 KB   Nov 14, 2023" [ref=e1267]:
+                          - cell [ref=e1268]:
+                            - generic [ref=e1271] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1273]:
+                            - generic "Download file" [ref=e1274] [cursor=pointer]: 
+                          - cell "CTOT01_annotated_CRF_10NOV2011.pdf" [ref=e1275]:
+                            - link "CTOT01_annotated_CRF_10NOV2011.pdf" [ref=e1276] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "995.23 KB" [ref=e1277]
+                          - cell "" [ref=e1278]
+                          - cell "" [ref=e1281]
+                          - cell "Nov 14, 2023" [ref=e1284]
+                        - row "Download file printSpecs_CTOT01_ADURNM3_R.PDF 302.41 KB   Nov 14, 2023" [ref=e1285]:
+                          - cell [ref=e1286]:
+                            - generic [ref=e1289] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1291]:
+                            - generic "Download file" [ref=e1292] [cursor=pointer]: 
+                          - cell "printSpecs_CTOT01_ADURNM3_R.PDF" [ref=e1293]:
+                            - link "printSpecs_CTOT01_ADURNM3_R.PDF" [ref=e1294] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "302.41 KB" [ref=e1295]
+                          - cell "" [ref=e1296]
+                          - cell "" [ref=e1299]
+                          - cell "Nov 14, 2023" [ref=e1302]
+                        - row "Download file vitl_ref_ctot01.txt 33.73 KB   Jun 10, 2016" [ref=e1303]:
+                          - cell [ref=e1304]:
+                            - generic [ref=e1307] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1309]:
+                            - generic "Download file" [ref=e1310] [cursor=pointer]: 
+                          - cell "vitl_ref_ctot01.txt" [ref=e1311]:
+                            - link "vitl_ref_ctot01.txt" [ref=e1312] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "33.73 KB" [ref=e1313]
+                          - cell "" [ref=e1314]
+                          - cell "" [ref=e1317]
+                          - cell "Jun 10, 2016" [ref=e1320]
+                        - row "Download file adhist3_ref_ctot01.txt 281.50 KB   Jun 10, 2016" [ref=e1321]:
+                          - cell [ref=e1322]:
+                            - generic [ref=e1325] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1327]:
+                            - generic "Download file" [ref=e1328] [cursor=pointer]: 
+                          - cell "adhist3_ref_ctot01.txt" [ref=e1329]:
+                            - link "adhist3_ref_ctot01.txt" [ref=e1330] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "281.50 KB" [ref=e1331]
+                          - cell "" [ref=e1332]
+                          - cell "" [ref=e1335]
+                          - cell "Jun 10, 2016" [ref=e1338]
+                        - row "Download file ther_ref_ctot01.txt 2.39 KB   Jun 10, 2016" [ref=e1339]:
+                          - cell [ref=e1340]:
+                            - generic [ref=e1343] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1345]:
+                            - generic "Download file" [ref=e1346] [cursor=pointer]: 
+                          - cell "ther_ref_ctot01.txt" [ref=e1347]:
+                            - link "ther_ref_ctot01.txt" [ref=e1348] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "2.39 KB" [ref=e1349]
+                          - cell "" [ref=e1350]
+                          - cell "" [ref=e1353]
+                          - cell "Jun 10, 2016" [ref=e1356]
+                        - row "Download file StudyFile.Obsolete.Period.StudyGlossary.ID4633-34.4058.SDY557.txt 3.82 KB   Apr 12, 2021" [ref=e1357]:
+                          - cell [ref=e1358]:
+                            - generic [ref=e1361] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e1363]:
+                            - generic "Download file" [ref=e1364] [cursor=pointer]: 
+                          - cell "StudyFile.Obsolete.Period.StudyGlossary.ID4633-34.4058.SDY557.txt" [ref=e1365]:
+                            - link "StudyFile.Obsolete.Period.StudyGlossary.ID4633-34.4058.SDY557.txt" [ref=e1366] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "3.82 KB" [ref=e1367]
+                          - cell "" [ref=e1368]
+                          - cell "" [ref=e1371]
+                          - cell "Apr 12, 2021" [ref=e1374]
+                    - generic [ref=e335]:
+                      - generic [ref=e336] [cursor=pointer]: 1 - 44 of 44 items
+                      - button "First Page" [disabled]
+                      - button "Previous Page" [disabled]
+                      - button "1" [ref=e338] [cursor=pointer]
+                      - button "Next Page" [disabled]
+                      - button "Last Page" [disabled]
+                      - generic [ref=e340] [cursor=pointer]:
+                        - combobox "Rows per page" [ref=e341]: "50"
+                        - button "dropdown trigger" [ref=e342]
+              - generic:  
+    - contentinfo [ref=e348]:
+      - generic [ref=e349]:
+        - generic [ref=e350]:
+          - generic [ref=e351]:
+            - generic [ref=e352]: "Sponsored by:"
+            - link "National Institute of Allergy and Infectious Diseases (NIAID)" [ref=e353] [cursor=pointer]:
+              - /url: https://www.niaid.nih.gov/
+            - link "National Institutes of Health (NIH)" [ref=e354] [cursor=pointer]:
+              - /url: http://www.nih.gov/
+            - link "Health and Human Services (HHS)" [ref=e355] [cursor=pointer]:
+              - /url: http://www.hhs.gov/
+          - generic [ref=e357]:
+            - link "Nature Scientific Data’s Recommended Data Repository Cytometry & Immunology" [ref=e360] [cursor=pointer]:
+              - /url: https://www.nature.com/sdata/policies/repositories#cytometry
+            - link "PLOS ONE Recommended Data Repository" [ref=e363] [cursor=pointer]:
+              - /url: http://journals.plos.org/plosone/s/data-availability#loc-recommended-repositories
+            - generic [ref=e365]:
+              - link [ref=e368] [cursor=pointer]:
+                - /url: https://downloads.immport.org/2025-02-17-ImmPortRepository-CoreTrustSealRequirements2017-2019.pdf
+                - img "Core Trust Seal Logo" [ref=e369]
+              - link "Core Trustworthy Data Repository" [ref=e372] [cursor=pointer]:
+                - /url: https://downloads.immport.org/2025-02-17-ImmPortRepository-CoreTrustSealRequirements2017-2019.pdf
+            - list [ref=e376]:
+              - listitem [ref=e377]:
+                - generic [aria-hidden] [ref=e378]: 
+                - link "Facebook" [ref=e379] [cursor=pointer]:
+                  - /url: https://www.facebook.com/Immport
+              - listitem [ref=e380]:
+                - img "Twitter Logo" [ref=e381]
+                - link "Twitter" [ref=e382] [cursor=pointer]:
+                  - /url: https://twitter.com/#!/ImmPortDB
+        - generic [ref=e383]:
+          - generic [ref=e385]:
+            - link "Contact Us" [ref=e386] [cursor=pointer]:
+              - /url: mailto:ImmPort_Helpdesk@immport.org
+            - text: "|"
+            - link "Privacy Policy" [ref=e387] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/privacypolicy/
+            - text: "|"
+            - link "Disclaimer" [ref=e388] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/disclaimer/
+            - text: "|"
+            - link "Accessibility" [ref=e389] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/accessibility/
+            - text: "|"
+            - link "HHS Vulnerability Disclosure" [ref=e390] [cursor=pointer]:
+              - /url: https://www.hhs.gov/vulnerability-disclosure-policy/index.html
+          - generic [ref=e391]: "Recommended Browsers: Chrome, Firefox, Safari v7+, Internet Explorer v11+"
+  - link "Provide feedback" [ref=e8] [cursor=pointer]:
+    - /url: "#"

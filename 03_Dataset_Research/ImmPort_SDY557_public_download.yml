@@ -1,0 +1,338 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e11]:
+      - link [ref=e12] [cursor=pointer]:
+        - /url: https://www.immport.org/home
+        - img "ImmPort Logo" [ref=e13]
+        - text: ImmPort
+      - generic [ref=e14]:
+        - list [ref=e15]:
+          - listitem [ref=e16]:
+            - link [ref=e17] [cursor=pointer]:
+              - /url: "#"
+              - img "ImmPort Private Data Logo" [ref=e18]
+              - text: Upload
+          - listitem [ref=e19]:
+            - link [ref=e20] [cursor=pointer]:
+              - /url: /shared/home
+              - img "ImmPort Shared Data Logo" [ref=e21]
+              - text: Shared
+          - listitem [ref=e22]:
+            - link [ref=e23] [cursor=pointer]:
+              - /url: https://galaxy.immport.org
+              - img "ImmPort Analysis Logo" [ref=e24]
+              - text: Analysis
+          - listitem [ref=e25]:
+            - link [ref=e26] [cursor=pointer]:
+              - /url: https://www.immport.org/resources
+              - img "ImmPort Resources Logo" [ref=e27]
+              - text: Resources
+          - listitem [ref=e28]:
+            - link " Data Management and Sharing Plan" [ref=e29] [cursor=pointer]:
+              - /url: https://docs.immport.org/dmsp/
+              - generic [ref=e30]: 
+              - text: Data Management and Sharing Plan
+        - list [ref=e31]:
+          - generic [ref=e33]:
+            - textbox "Search Site" [ref=e34]:
+              - /placeholder: Search www.immport.org
+            - button "Search Site" [ref=e36] [cursor=pointer]:
+              - generic [ref=e37]: 
+          - listitem [ref=e38]:
+            - link " Documentation" [ref=e39] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e40]: 
+              - text: Documentation
+          - listitem [ref=e41]:
+            - link "About" [ref=e42] [cursor=pointer]:
+              - /url: "#"
+    - navigation [ref=e43]:
+      - link "Shared Data" [ref=e44] [cursor=pointer]:
+        - /url: https://www.immport.org/shared
+      - list [ref=e47]:
+        - listitem [ref=e48]:
+          - link "Data Catalogs" [ref=e49] [cursor=pointer]:
+            - /url: https://www.immport.org/shared/dataCatalogs
+        - listitem [ref=e50]:
+          - link "Data Model" [ref=e51] [cursor=pointer]:
+            - /url: https://www.immport.org/shared/dataModel
+        - listitem [ref=e52]:
+          - link "Help" [ref=e53] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e54]:
+          - link "Login" [ref=e55] [cursor=pointer]:
+            - /url: /shared/login
+    - generic [ref=e56]:
+      - generic [ref=e59]:
+        - alert [ref=e60]:
+          - button "Close" [ref=e61] [cursor=pointer]: ×
+          - generic [ref=e62]: 
+          - generic [ref=e63]:
+            - strong [ref=e64]: NIH Websites Are Changing
+            - text: •
+            - link "Get the Latest Updates and FAQs on the transition [nih.gov]" [ref=e65] [cursor=pointer]:
+              - /url: https://www.nih.gov/web-modernization
+            - text: • Per
+            - link [ref=e66] [cursor=pointer]:
+              - /url: https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/
+              - strong [ref=e67]:
+                - emphasis [ref=e68]: Executive Order 14434
+            - text: ", federal agencies are now using \"Super Intelligence\" (SI) in place of \"Artificial Intelligence\" (AI). You may see both terms across NIH content during this transition."
+        - text: 
+      - generic [ref=e70]:
+        - alert [ref=e71]:
+          - generic [aria-hidden] [ref=e72]: 
+          - generic [ref=e73]:
+            - strong [ref=e74]: "Notice:"
+            - text: You are using the new
+            - strong [ref=e75]: ImmPort Shared Data Download Browser.
+            - text: Files can now be downloaded without the Aspera Connect Client. Use
+            - strong [ref=e76]: "\"Provide feedback\""
+            - text: button to to share comments or report issues. The
+            - link "Legacy Data Browser (Aspera)" [ref=e77] [cursor=pointer]:
+              - /url: https://www.immport.org/browser?path=SDY557
+            - text: is still available but will be discontinued soon.
+            - link "Click here for deprecation details." [ref=e78] [cursor=pointer]:
+              - /url: https://docs.immport.org/download/legacy
+        - generic [ref=e79]:
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - generic [ref=e82]: 
+              - text: Data Download
+            - link "View detailed download instructions " [ref=e84] [cursor=pointer]:
+              - /url: https://docs.immport.org/download/
+              - text: View detailed download instructions
+              - generic [ref=e85]: 
+          - heading [level=4] [ref=e87]:
+            - 'link "SDY557: Noninvasive Monitoring in Kidney Transplantation (CTOT-01)" [ref=e88] [cursor=pointer]':
+              - /url: https://www.immport.org/shared/study/SDY557/summary
+          - generic [ref=e90]:
+            - tablist [ref=e93]:
+              - tab "Current" [selected] [ref=e94] [cursor=pointer]
+              - tab "Archives" [ref=e96] [cursor=pointer]
+            - generic [ref=e98]:
+              - tabpanel "Current" [ref=e100]:
+                - generic [ref=e101]:
+                  - navigation [ref=e103]:
+                    - list [ref=e104]:
+                      - listitem [ref=e105]:
+                        - generic [ref=e106]:
+                          - generic [ref=e107]: 
+                          - generic [ref=e108]: SDY557
+                  - generic [ref=e109]:
+                    - generic [aria-hidden] [ref=e110]: 
+                    - generic [ref=e111]:
+                      - text: Browse and download individual files below, or download the complete dataset as a single ZIP file.
+                      - generic [ref=e112] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=e113]: 
+                        - text: SDY557_DR58_ALL_DATA.zip (15.59 MB)
+                  - toolbar [ref=e115]:
+                    - generic [ref=e116]:
+                      - button "View Cart" [disabled]:
+                        - generic [aria-hidden]: 
+                      - button "Clear Selection" [disabled]:
+                        - generic [aria-hidden]: 
+                  - generic [ref=e118]:
+                    - table [ref=e120]:
+                      - rowgroup [ref=e121]:
+                        - row "File Download Icon Name Size DRS ID MD5 Last Modified" [ref=e122]:
+                          - columnheader [ref=e123]:
+                            - generic [ref=e126] [cursor=pointer]:
+                              - checkbox
+                          - columnheader "File Download Icon" [ref=e128]
+                          - columnheader "Name" [ref=e129] [cursor=pointer]
+                          - columnheader "Size" [ref=e138] [cursor=pointer]
+                          - columnheader "DRS ID" [ref=e147] [cursor=pointer]
+                          - columnheader "MD5" [ref=e156] [cursor=pointer]
+                          - columnheader "Last Modified" [ref=e165] [cursor=pointer]
+                        - row [ref=e174]:
+                          - columnheader [ref=e175]
+                          - columnheader [ref=e176]
+                          - columnheader [ref=e177]:
+                            - textbox "Search by name" [ref=e178]
+                          - columnheader [ref=e179]
+                          - columnheader [ref=e180]
+                          - columnheader [ref=e181]
+                          - columnheader [ref=e182]
+                      - rowgroup [ref=e183]:
+                        - row "StudyFiles (44 files) 8.81 MB Nov 14, 2023" [ref=e184]:
+                          - cell [ref=e185]:
+                            - generic [ref=e188] [cursor=pointer]:
+                              - checkbox
+                          - cell [ref=e190]:
+                            - generic [aria-hidden] [ref=e191]: 
+                          - cell "StudyFiles (44 files)" [ref=e192]:
+                            - link "StudyFiles" [ref=e193] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                            - text: (44 files)
+                          - cell "8.81 MB" [ref=e194]
+                          - cell [ref=e195]
+                          - cell [ref=e196]
+                          - cell "Nov 14, 2023" [ref=e197]
+                        - row "Protocols (4 files) 849.21 KB Dec 5, 2017" [ref=e198]:
+                          - cell [ref=e199]:
+                            - generic [ref=e202] [cursor=pointer]:
+                              - checkbox
+                          - cell [ref=e204]:
+                            - generic [aria-hidden] [ref=e205]: 
+                          - cell "Protocols (4 files)" [ref=e206]:
+                            - link "Protocols" [ref=e207] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                            - text: (4 files)
+                          - cell "849.21 KB" [ref=e208]
+                          - cell [ref=e209]
+                          - cell [ref=e210]
+                          - cell "Dec 5, 2017" [ref=e211]
+                        - row "ResultFiles (2 files) 52.80 KB Dec 23, 2015" [ref=e212]:
+                          - cell [ref=e213]:
+                            - generic [ref=e216] [cursor=pointer]:
+                              - checkbox
+                          - cell [ref=e218]:
+                            - generic [aria-hidden] [ref=e219]: 
+                          - cell "ResultFiles (2 files)" [ref=e220]:
+                            - link "ResultFiles" [ref=e221] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                            - text: (2 files)
+                          - cell "52.80 KB" [ref=e222]
+                          - cell [ref=e223]
+                          - cell [ref=e224]
+                          - cell "Dec 23, 2015" [ref=e225]
+                        - row "Download file SDY557-DR58_table_count.txt 2.14 KB   Oct 24, 2025" [ref=e226]:
+                          - cell [ref=e227]:
+                            - generic [ref=e230] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e232]:
+                            - generic "Download file" [ref=e233] [cursor=pointer]: 
+                          - cell "SDY557-DR58_table_count.txt" [ref=e234]:
+                            - link "SDY557-DR58_table_count.txt" [ref=e235] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "2.14 KB" [ref=e236]
+                          - cell "" [ref=e237]
+                          - cell "" [ref=e240]
+                          - cell "Oct 24, 2025" [ref=e243]
+                        - row "Download file SDY557-DR58_summary.txt 46.00 B   Oct 24, 2025" [ref=e244]:
+                          - cell [ref=e245]:
+                            - generic [ref=e248] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e250]:
+                            - generic "Download file" [ref=e251] [cursor=pointer]: 
+                          - cell "SDY557-DR58_summary.txt" [ref=e252]:
+                            - link "SDY557-DR58_summary.txt" [ref=e253] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "46.00 B" [ref=e254]
+                          - cell "" [ref=e255]
+                          - cell "" [ref=e258]
+                          - cell "Oct 24, 2025" [ref=e261]
+                        - row "Download file SDY557-DR58_MySQL.zip 2.97 MB   Oct 24, 2025" [ref=e262]:
+                          - cell [ref=e263]:
+                            - generic [ref=e266] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e268]:
+                            - generic "Download file" [ref=e269] [cursor=pointer]: 
+                          - cell "SDY557-DR58_MySQL.zip" [ref=e270]:
+                            - link "SDY557-DR58_MySQL.zip" [ref=e271] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "2.97 MB" [ref=e272]
+                          - cell "" [ref=e273]
+                          - cell "" [ref=e276]
+                          - cell "Oct 24, 2025" [ref=e279]
+                        - row "Download file SDY557-DR58_Tab.zip 2.59 MB   Oct 24, 2025" [ref=e280]:
+                          - cell [ref=e281]:
+                            - generic [ref=e284] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e286]:
+                            - generic "Download file" [ref=e287] [cursor=pointer]: 
+                          - cell "SDY557-DR58_Tab.zip" [ref=e288]:
+                            - link "SDY557-DR58_Tab.zip" [ref=e289] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "2.59 MB" [ref=e290]
+                          - cell "" [ref=e291]
+                          - cell "" [ref=e294]
+                          - cell "Oct 24, 2025" [ref=e297]
+                        - row "Download file SDY557-DR58_Subject_2_HLA_result.txt 229.17 KB   Oct 24, 2025" [ref=e298]:
+                          - cell [ref=e299]:
+                            - generic [ref=e302] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e304]:
+                            - generic "Download file" [ref=e305] [cursor=pointer]: 
+                          - cell "SDY557-DR58_Subject_2_HLA_result.txt" [ref=e306]:
+                            - link "SDY557-DR58_Subject_2_HLA_result.txt" [ref=e307] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "229.17 KB" [ref=e308]
+                          - cell "" [ref=e309]
+                          - cell "" [ref=e312]
+                          - cell "Oct 24, 2025" [ref=e315]
+                        - row "Download file SDY557-DR58_manifest.txt 9.52 KB   Oct 24, 2025" [ref=e316]:
+                          - cell [ref=e317]:
+                            - generic [ref=e320] [cursor=pointer]:
+                              - checkbox
+                          - cell "Download file" [ref=e322]:
+                            - generic "Download file" [ref=e323] [cursor=pointer]: 
+                          - cell "SDY557-DR58_manifest.txt" [ref=e324]:
+                            - link "SDY557-DR58_manifest.txt" [ref=e325] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                          - cell "9.52 KB" [ref=e326]
+                          - cell "" [ref=e327]
+                          - cell "" [ref=e330]
+                          - cell "Oct 24, 2025" [ref=e333]
+                    - generic [ref=e335]:
+                      - generic [ref=e336] [cursor=pointer]: 1 - 9 of 9 items
+                      - button "First Page" [disabled]
+                      - button "Previous Page" [disabled]
+                      - button "1" [ref=e338] [cursor=pointer]
+                      - button "Next Page" [disabled]
+                      - button "Last Page" [disabled]
+                      - generic [ref=e340] [cursor=pointer]:
+                        - combobox "Rows per page" [ref=e341]: "50"
+                        - button "dropdown trigger" [ref=e342]
+              - generic:  
+    - contentinfo [ref=e348]:
+      - generic [ref=e349]:
+        - generic [ref=e350]:
+          - generic [ref=e351]:
+            - generic [ref=e352]: "Sponsored by:"
+            - link "National Institute of Allergy and Infectious Diseases (NIAID)" [ref=e353] [cursor=pointer]:
+              - /url: https://www.niaid.nih.gov/
+            - link "National Institutes of Health (NIH)" [ref=e354] [cursor=pointer]:
+              - /url: http://www.nih.gov/
+            - link "Health and Human Services (HHS)" [ref=e355] [cursor=pointer]:
+              - /url: http://www.hhs.gov/
+          - generic [ref=e357]:
+            - link "Nature Scientific Data’s Recommended Data Repository Cytometry & Immunology" [ref=e360] [cursor=pointer]:
+              - /url: https://www.nature.com/sdata/policies/repositories#cytometry
+            - link "PLOS ONE Recommended Data Repository" [ref=e363] [cursor=pointer]:
+              - /url: http://journals.plos.org/plosone/s/data-availability#loc-recommended-repositories
+            - generic [ref=e365]:
+              - link [ref=e368] [cursor=pointer]:
+                - /url: https://downloads.immport.org/2025-02-17-ImmPortRepository-CoreTrustSealRequirements2017-2019.pdf
+                - img "Core Trust Seal Logo" [ref=e369]
+              - link "Core Trustworthy Data Repository" [ref=e372] [cursor=pointer]:
+                - /url: https://downloads.immport.org/2025-02-17-ImmPortRepository-CoreTrustSealRequirements2017-2019.pdf
+            - list [ref=e376]:
+              - listitem [ref=e377]:
+                - generic [aria-hidden] [ref=e378]: 
+                - link "Facebook" [ref=e379] [cursor=pointer]:
+                  - /url: https://www.facebook.com/Immport
+              - listitem [ref=e380]:
+                - img "Twitter Logo" [ref=e381]
+                - link "Twitter" [ref=e382] [cursor=pointer]:
+                  - /url: https://twitter.com/#!/ImmPortDB
+        - generic [ref=e383]:
+          - generic [ref=e385]:
+            - link "Contact Us" [ref=e386] [cursor=pointer]:
+              - /url: mailto:ImmPort_Helpdesk@immport.org
+            - text: "|"
+            - link "Privacy Policy" [ref=e387] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/privacypolicy/
+            - text: "|"
+            - link "Disclaimer" [ref=e388] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/disclaimer/
+            - text: "|"
+            - link "Accessibility" [ref=e389] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/accessibility/
+            - text: "|"
+            - link "HHS Vulnerability Disclosure" [ref=e390] [cursor=pointer]:
+              - /url: https://www.hhs.gov/vulnerability-disclosure-policy/index.html
+          - generic [ref=e391]: "Recommended Browsers: Chrome, Firefox, Safari v7+, Internet Explorer v11+"
+  - link "Provide feedback" [ref=e8] [cursor=pointer]:
+    - /url: "#"

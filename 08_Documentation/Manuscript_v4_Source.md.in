@@ -1,0 +1,133 @@
+# Dual-Regime Geometry, Spectral Rashomon Identifiability, and Shift-Adaptive Conformal Surveillance for Longitudinal Renal Risk
+
+@abstract A surveillance model can rank patients accurately while leaving the timing of an event or the contribution of a molecular feature unresolved. We ask what can still be reported in that case. Thoracic follow-up contained {{renal_esrd_v4:flow/ever_primary}} first recorded dialysis or renal-transplant events among {{renal_esrd_v4:flow/eligible_episodes}} eligible landmarks. The enriched model's five-year censoring-weighted AUROC was {{renal_esrd_v4:risk/horizons/1825/models/rich/auc/estimate}}. That score ranks recorded outcomes; sensitivity bounds describe what missing outcomes could change. In separate compositional series, a unit-mass median minimized the training total-variation loss, but its forecast outperformed a spherical power path in dense urine and not in sparse gut profiles. The selected day-five to day-six urine loss was {{simplex_duality_v4:cohorts/phase_offset/blocks/D5_to_D6/methods/selected/TV/loss/mean}}; the paired interval against persistence included zero. In concurrent miRNA diagnosis the selected full-panel AUROC was {{rashomon_spectral_v4:performance/models/full_selected/auc/estimate}} versus {{rashomon_spectral_v4:performance/models/nine_selected/auc/estimate}} with nine features. An attained Fisher-Hessian bound explains why agreement on scores need not identify a feature attribution. For time to event, we invert monotone cumulative risks and safeguard a censor-weighted lower bound with one calibrated on observable follow-up. At nominal 90% coverage the safeguarded lower time averaged {{conformal_survival_v4:cohorts/UAE/bounds/coupled/90/safeguarded/mean_lower_time/mean}} months in native CKD and {{conformal_survival_v4:cohorts/thoracic/bounds/coupled/90/safeguarded/mean_lower_time/mean}} days for pre-competing recorded ESRD. The marginal guarantee comes from observable follow-up, not from exact knowledge of censoring. These are distinct answers to the same question about reliability, not evidence that an unlinked assay predicts renal failure.
+
+## Introduction: what a surveillance record can support
+
+A positive dialysis flag on a follow-up form establishes that dialysis was reported. Even with an earlier landmark creatinine measurement, it does not establish the day kidney failure began, what would have happened after competing death, or which treatment caused the decline. Kidney failure after transplantation of a nonrenal organ matters in its own right [@Ojo2003]; it is not kidney allograft failure. Making a score more discriminating cannot supply a missing observation.
+
+Our starting point is the information available when a prediction must be made. Fix the target, its units, and the observation rule. Then ask which changes to the unobserved outcome or to an equally admissible model would change the answer. A completion range for an endpoint, a range of attributions over slopes, and a prediction set for a future measurement answer different versions of that question. Only the last is calibrated by the rank of a new patient's error. None is a confidence interval for an individual's underlying risk.
+
+We use separate cohorts because each exposes a different failure of point reporting. A closed composition constrains where a forecast can land without selecting its path. Correlated transcripts can support a diagnostic score without selecting its molecular explanation. Registry forms record events incompletely, and the practice of measuring EF rather than FEV can change the calibration population. Finally, a patient who leaves follow-up gives a lower limit on observable time even when their latent event time is unknown. We compare methods within each of these settings; we do not impute the missing links between them.
+
+The public sources can be inspected independently: the Yozgat urine release <https://doi.org/10.6084/m9.figshare.24988658.v1>, microbial profiles <https://doi.org/10.5281/zenodo.22580950>, the native-CKD supplement <https://doi.org/10.1371/journal.pone.0199920.s002>, and GEO series <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230858> and <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142667>. The thoracic registry is analyzed under local custody. None of these links supplies a cross-cohort patient identifier.
+
+The analysis specification was locked locally after exploratory summaries on these cohorts were known. Nested evaluation prevents an individual's future records from training their model; it does not make previously explored cohorts independent confirmation. We retained the original comparators, including local intervals that widened at the longer creatinine horizon. Confidence intervals on paired performance differences resample recipients with the fitted predictions fixed. They do not include uncertainty from developing a new model, and are not simultaneous across tables.
+
+## A recorded renal endpoint after thoracic transplantation
+
+The index is one year after the first validated alive/functioning thoracic follow-up, not one year after transplant. We exclude a positive chronic-dialysis or renal-transplant flag known by index, require observed forward follow-up, and take the first subsequent recorded positive before competing death or thoracic graft loss. Competing events take priority on a same-day tie. A missing flag does not document a negative; a form can describe an earlier clinical day yet become available after the index. Table I separates the stricter subgroup, and the supplement counts late pre-index reports and insufficient subsequent renal assessment. With {{renal_esrd_v4:flow/people}} distinct patients and {{renal_esrd_v4:flow/baseline_joint_negative}} eligible landmarks with a documented joint negative, the numerator measures first recorded events, not adjudicated onset. Chronic kidney progression during calcineurin-inhibitor-era care is the motivation, not an attribution of injury to a drug. The underlying source is the thoracic STAR release [@OPTNSource].
+
+@table flow
+
+At each interval the model estimates, conditional on surviving event-free to its start, the probabilities of no event, a renal event, and a competing event. Likelihood weights for observable interval status use censor survival estimated in the training risk set. Out-of-fold performance uses inverse censoring probability weights (IPCW), counting the competing cause as a known control. This integrates multinomial cause hazards to a cumulative incidence; it is not a proportional Fine-Gray model. If $h_{kj}$ is the type-$j$ hazard and $S_{k-1}$ the probability still at risk, then [@Gensheimer2019]:
+
+@eq F_1(t_k)=\sum_{m\le k} S_{m-1}h_{m1},\qquad S_k=\prod_{m\le k}(1-h_{m1}-h_{m2}).
+
+Rich predictors include pre-index creatinine level, change, maximum and dispersion, measurement age, clinical codes, BMI, ejection fraction and spirometry. Inner folds choose the ridge strength. The outer folds hold together every graft belonging to a patient. Undated initial HLA mismatch enters only an explicitly labeled as-if-baseline arm. A future dialysis or renal-transplant flag is never a predictor.
+
+@table risk
+
+### What remains unidentified
+
+Let the observed type probabilities at a horizon be $e,n,t,c$ for strict event, known negative, unresolved tie, and early censor. All unrestricted binary completions have marginal risk between the observed event fraction and one minus the known-negative fraction [@Manski2005]. Conditional sensitivity instead estimates these four probabilities from development patients given pre-index covariates. Center the odds of an event among censored records on $e/n$, vary them by factors $1/\Gamma$ to $\Gamma$, and leave ties unrestricted. When both reference probabilities vanish, no reference odds are available. For positive reference support the plug-in band is:
+
+@eq \left[e+c\frac{e}{e+\Gamma n},\quad e+t+c\frac{\Gamma e}{\Gamma e+n}\right].
+
+@table gamma
+
+### Transfer, calibration and future creatinine
+
+A heart or lung transplant label is not directly observed in this analysis. Restricting to EF-only and FEV-only pre-index measurement phenotypes gives a transferable predictor set but not verified organ identities. People appearing in both source and target are removed from the source. A source-only score, a target-adapted temperature, Platt calibration and a target-native model are evaluated on the same target patients. Temperature cannot move a zero logit; Platt can change its intercept. Target calibration data are disjoint from the target adaptation and evaluation data. Weighted source calibration additionally assumes sufficient covariate overlap and a stable conditional label law; clipped estimated weights are not oracle weights [@Tibshirani2019Shift].
+
+@table transfer
+
+@table sets
+
+For measured future creatinine, all arms use the same proper-training, calibration and test patients. We compare the original constant and elapsed-time scale to a horizon-specific scale proportional to the square root of elapsed years. The observed-gap stress task already had its own fit in v3. There is no empirical basis for attributing a width difference to pooling observed-gap rows with fixed-horizon rows. For the asymmetric arm we select the tail allocation in proper training and calibrate the two signed errors by recipient maxima. The sum of the two tail probabilities controls a two-sided error by the union bound. The quantile-regression comparator sorts crossing quantiles and expands by a nonnegative conformal correction [@Romano2019CQR,Lei2018]. Neither construction guarantees smaller intervals than fixed width.
+
+@table creat
+
+@figure renal_esrd_v4_print | Event discrimination, transfer drift and long-horizon creatinine width with paired or marginal patient-bootstrap intervals as labeled.
+
+## Which geometry matches the assay?
+
+For total variation, $d_{TV}(p,q)=\|p-q\|_1/2$. It is the transport cost for a discrete unit off-diagonal ground metric, not Wasserstein transport along an inferred biological feature tree [@Villani2009]. The closed simplex admits zeros. An unconstrained coordinate median need not sum to one; normalizing it is not the constrained minimum. Dense LC-MS urine and sparse gut and oral species profiles let us compare an exact loss-matched anchor to smooth power interpolants grounded in information geometry [@Amari2016]. Sparsity motivates the comparison; it does not decide the winner before testing.
+
+### Proposition: a unit-mass median without a generic linear program
+
+At a destination with $n$ training profiles let $a_k$ be the vector of coordinatewise order statistics at rank $k$. Coordinate minima sum to at most one and maxima to at least one. Bisect the common rank until adjacent $a_k,a_{k+1}$ bracket unit mass. Interpolate these vectors to mass one; if their sums coincide at one, use the lower vector. Every coordinate of this solution admits the same subgradient $2k-n$ of its sum of absolute deviations (one-based rank). Together with nonnegativity and the mass constraint, that common value is a dual certificate of global optimality. The minimizer need not be unique. Independent small linear programs test the objective and KKT inequalities, including at simplex faces.
+
+All-ordered patient-mean TV on inside leave-one-patient-out folds selects the anchor, path and clock from a compact library. A destination anchor excludes the entire scored patient, in both layers. The outer forecast sees its origin and query time but not the destination composition. We refit persistence, the v2 dual-rate spherical forecast and the full v3 TV-tuned power comparator on matching folds. Adjacent and day-five to day-six errors are reported even when less favorable than the all-ordered average.
+
+@table geometry
+
+For uncertainty, proper-training out-of-fold errors train a positive scale on source-to-anchor distance, source entropy and log gap. The maximum normalized error per independent calibration patient gives a radius for all eligible pairs of a future patient. Clipping a radius at the metric diameter removes no points. Exchangeable ranks give marginal, not lag-conditional, simultaneous-pair coverage; a useful mean radius can coexist with poor subgroup precision. The test denominator is the number of people, not the much larger number of edges.
+
+@table regions
+
+@figure simplex_duality_v4 | Paired total-variation comparisons in the two urine clocks and the two independent microbiome sites. Zero denotes no difference.
+
+## Which molecular explanations survive changes of model?
+
+In GSE230858, exact sample-header joins permit patient-disjoint outer assessment. We compare a prespecified nine-miRNA panel against {{rashomon_spectral_v4:series/full/fit_features}} deposited features. The latter count describes the assay panel, not necessarily that many unique functional miRNAs. Ridge, half-L1 elastic net and L1 logistic regression have the same nested splits, train-only scaling and development-only probability calibration. GSE142667 provides a separate transcript experiment: {{rashomon_spectral_v4:RNA_source/specimens}} specimens but no verified repeat-recipient crosswalk. Each training fit screens {{rashomon_spectral_v4:RNA_source/deposited_features}} deposited transcripts down to {{rashomon_spectral_v4:series/RNA_screened/fit_features}}. Its rankings describe perturbations; they are not patient-held-out performance.
+
+@table diagnosis
+
+### Proposition: the estimand determines the width
+
+Fix the intercept, standardized training representation, and ridge reference slopes. For mean logistic loss the Hessian is $H=X^\top W X/n+\lambda I$. Write the attribution contrast as $d^\top b$, with $d=x-\bar x$ for a centered logit or its zero-padded feature subset for a partial attribution. On the quadratic ellipsoid of displacements $u$ with $u^\top H u/2\le\varepsilon$, the exact width and nonzero-contrast witnesses are [@Fisher1922,Boyd2004]:
+
+@eq W(d)=2\sqrt{2\varepsilon}\sqrt{d^\top H^{-1}d},\qquad u_\pm=\pm\frac{\sqrt{2\varepsilon} H^{-1}d}{\sqrt{d^\top H^{-1}d}}.
+
+Cauchy-Schwarz applied to $H^{1/2}u$ and $H^{-1/2}d$ gives the upper bound; the displayed antipodes attain it. For a masked contrast the inverse block is $(H^{-1})_{SS}$, not $(H_{SS})^{-1}$. The unit eigencontrast width scales as the inverse square root of its eigenvalue. A general attribution additionally depends on its projection onto each eigenspace. We retain the entire ridge-penalized null complement without forming a transcript-by-transcript Hessian. Neither an AUROC slack nor a finite set of fitted slopes defines this ellipsoid. We therefore report exact witness error, ensemble spread, and the intersection with the ellipsoid separately [@Fisher2019].
+
+@table spectral
+
+@table stability
+
+@figure rashomon_spectral_v4 | Across-panel diagnostic performance and paired changes on the same held-out recipients. These contrasts do not measure pathway activity.
+
+## How long can a lower time bound be informative?
+
+The native-CKD cohort and thoracic registry have different endpoints, schedules and units. Each contributes at most one eligible index per person here. We invert raw horizon risks at their first crossing, or invert the coherent risk from coupled hazards. Both are truncated at the last supported modeling horizon. We evaluate positive lower times alongside their coverage: a lower bound of zero covers essentially everyone without helping a surveillance decision.
+
+For the conservative construction let $U=\min(T,C,H)$ be observable follow-up, using the competing event as an endpoint for the conservative proxy. Calibration uses the scores $q(X)-U$. Under exchangeability of independent patients with the fit fixed, the split-conformal rank bounds the probability that a future score exceeds its cutoff. Consequently $L=\max(0,\min(H,q(X)-Q))$ is a lower bound for the latent time because $U$ is no greater than that time. Taking the smaller of this and another proposed bound cannot lose coverage. This is not a guarantee for each specified individual conditional on their covariates.
+
+The separate estimated-IPCW arm uses complete truncated outcomes, a censor-survival estimate in training risk strata and an upper-envelope test weight in the calibration quantile. Positivity failure yields zero. Candès, Lei and Ren distinguish exact guarantees under fully exogenous Type-I censoring from approximate validity under estimated conditional censoring [@Candes2023Survival]. The current registry does not supply every subject's potential censor time. Our estimated-weight arm is a sensitivity analysis, not a direct application of their exact theorem. When death or thoracic loss competes before ESRD, a noncase for the subdistribution is not a statement that the person is alive and ESRD-free. The supplement reports compatible coverage endpoints and conservative alive/event-free coverage separately.
+
+@table survival
+
+For the coupled thoracic model at nominal 90% coverage, estimated IPCW alone gave a mean lower time of {{conformal_survival_v4:cohorts/thoracic/bounds/coupled/90/estimated_IPCW/mean_lower_time/mean}} days. Taking the safeguard reduced it to the conservative mean. The supported censor-adjusted coverage estimate was {{conformal_survival_v4:cohorts/thoracic/bounds/coupled/90/safeguarded/IPCW_coverage_supported/estimate}}, whereas the observable lower endpoint for alive/event-free coverage was {{conformal_survival_v4:cohorts/thoracic/bounds/coupled/90/safeguarded/alive_eventfree_observable_low/mean}}. Those numbers answer different questions about death. In native CKD the safeguarded mean lay below the means of both component bounds: taking a minimum for each patient need not give the smaller of the two cohort means. Coupling removed horizon crossings in both cohorts. Some logistic fits reached the prespecified iteration limit; replay reproduces the fitted results, not proof that those optimizers converged.
+
+Exact finite-background marginal Shapley values enumerate all coalitions of the six clinical inputs [@L27_SHAP2017]. These explain the fitted survival probability at each horizon, not an intervention or the lower-bound calibration rule. Separate changes to observed systolic pressure, BMI or creatinine use only training-derived floors. Creatinine is a biomarker, not a treatment. We do not perturb age, sex or diabetes history. With the prespecified reduction in measured creatinine, the mean change in fitted thoracic subdistribution survival was {{conformal_survival_v4:cohorts/thoracic/explanations/coupled/perturbation_delta_survival/creat/365/mean}} at one year and {{conformal_survival_v4:cohorts/thoracic/explanations/coupled/perturbation_delta_survival/creat/1825/mean}} at five. The contrast changes an input to the model; the survival SHAP values in the same table apportion the original prediction relative to its background. Neither estimates the effect of lowering creatinine in practice.
+
+@table explanations
+
+@figure conformal_survival_v4 | Mean positive-or-zero lower time and estimated coverage at the higher nominal level; the time axis is in the original units of each cohort.
+
+## Cross-domain synthesis: reliable longitudinal surveillance under non-identification
+
+Consider two endpoint histories consistent with the same forms at a fixed horizon. If a scalar target $g$ differs between them, the forms do not identify $g$. More generally, for a stated set of alternatives $A$, define its width in the direction of the scientific question by
+
+@eq D_A(g)=\sup_{a,b\in A}|g(a)-g(b)|.
+
+The choice of $A$ matters as much as the formula. For binary endpoint completions, assigning all unresolved records first to zero and then to one attains both empirical extremes. The five-year marginal risk in this registry can range from {{renal_esrd_v4:risk/horizons/1825/sharp_empirical_marginal/0}} to {{renal_esrd_v4:risk/horizons/1825/sharp_empirical_marginal/1}} without contradicting the classified records. Finite-$\Gamma$ bands restrict the censoring completions through a fitted odds model; their extra precision comes from that restriction, not from finding new events. Recalibrating between EF-only and FEV-only patients changed the population offset without resolving a single missing outcome. The unadapted score overpredicted in the EF-only to FEV-only direction and underpredicted in reverse; target-fitted temperature scaling brought both mean offsets closer to zero. A weighted-source set requires overlap and a stable conditional label law. A target-Mondrian set instead relies on exchangeability within the specified target risk stratum. Both predict a label, not the marginal completion interval or a risk that transports between verified organs.
+
+For molecular attribution, $A$ instead contains slope displacements inside a specified quadratic loss budget. Its width for a centered logit contrast $d$ depends on $d^\top H^{-1}d$. Directions with little data curvature can cancel in a total score yet contribute strongly to a masked feature contrast. Ridge keeps the width finite even in the design nullspace; it does not turn regularization into biological information. The antipodal witnesses attain the support bound by construction. In the full panel their maximum prediction-contrast discrepancy across folds was {{rashomon_spectral_v4:series/full/folds/2/witness_max_error}}; in the first fold, spectral blocks had rank agreement {{rashomon_spectral_v4:series/full/folds/0/stability/spectral_blocks/tau}} and top-set Jaccard {{rashomon_spectral_v4:series/full/folds/0/stability/spectral_blocks/jaccard}}. These are a numerical check and a fold-specific observation, respectively. Leading projections attained the smallest Monte Carlo upper rank against orthogonal controls in some candidate-ensemble folds, not consistently under the independent positive-weight RNA perturbations. Screening transcripts within each fit does not restore the missing repeat-recipient crosswalk.
+
+For a composition the training target is different again: choose a feasible destination minimizing total variation. A common Lagrange multiplier certifies an exact $\ell_1$ median on the unit simplex, not a biological law for the path to that median. On the phase-offset urine clock, all-ordered TV was {{simplex_duality_v4:cohorts/phase_offset/blocks/all_ordered/methods/exact_median/TV/loss/mean}} for the linear median path and {{simplex_duality_v4:cohorts/phase_offset/blocks/all_ordered/methods/spherical_power/TV/loss/mean}} for the Amari-type spherical power path. In gut profiles the ordering reversed: {{simplex_duality_v4:cohorts/Gut/blocks/all_ordered/methods/exact_median/TV/loss/mean}} versus {{simplex_duality_v4:cohorts/Gut/blocks/all_ordered/methods/spherical_power/TV/loss/mean}} on the same loss. Sparsity describes these assays; the comparison does not identify a sparsity threshold. A locally scaled conformal ball answers a question neither path can answer by itself: how far might all measured destinations of a new patient lie from their forecasts? Its radius fell on average in gut and oral profiles but rose on the urine clocks.
+
+A bound on future time illustrates why a prediction set is not an identification set. Let $L_U$ be the lower bound calibrated on the observable proxy $U$, and $L_W$ the bound using estimated censoring weights. For $L_S=\min(L_U,L_W)$ and $U\leq T$ the failure events satisfy
+
+@eq \{L_S>T\}\subseteq\{L_U>T\}\subseteq\{L_U>U\}.
+
+Only the last event needs a split-rank argument for marginal coverage over exchangeable patients. Coupled hazards keep cumulative risk monotone before inversion. They do not establish exchangeability, and the safeguard may shorten the time all the way to zero. A time-indexed survival SHAP curve describes sensitivity of the fitted curve, not why an individual bound is covered. For pre-competing ESRD the curve is one minus renal cumulative incidence, not the probability of being alive without ESRD.
+
+## Discussion: when a narrower answer is justified
+
+The common reporting rule is to name what can vary while leaving the evidence unchanged, then report uncertainty on the scale of the decision. Even a perfect ranking of the recorded cases would not date kidney failure in someone whose renal status ceased to be observed. Nor does agreement on a diagnostic ranking establish which transcript contributed to it. In both settings the stronger claim needs a different measurement: adjudicated endpoint timing in one case, independent molecular contrasts in the other. Formally exact optimization and exact marginal coverage do not supply either measurement.
+
+Adaptation earns its place through a comparison on the same held-out people, not through the word local. At 730 days, asymmetric creatinine intervals averaged {{renal_esrd_v4:creatinine/730/methods/asymmetric/width/mean}} mg/dL wide against {{renal_esrd_v4:creatinine/730/methods/Fixed/width/mean}} for fixed width. The paired interval for the excess width excludes zero. The selected day-five forecast and the full miRNA panel each had a favorable point contrast against its comparator, but both paired intervals include zero. For survival, adjusted coverage must be read alongside the mean lower time, the fraction of positive bounds and censoring support. Across all four analyses, neither a narrow band nor a high coverage percentage alone establishes clinical usefulness.
+
+The next test requires an independent recipient-linked renal cohort, verified organ and collection times, a documented observation schedule and adjudicated renal outcomes. Clinicians should specify the useful time or error margin before opening the evaluation set. No present cohort validates a molecular forecast as a predictor of the thoracic endpoint; EF-only and FEV-only are measurement phenotypes, not organ identities. The Survival-SHAP perturbations assign no treatment. [KIDPAN NOT SUPPLIED]. The locked protocol and archived manuscript editions distinguish same-environment replay from independent validation. No patient-level rows, individual forecasts, learned coefficients or cross-study links are released.

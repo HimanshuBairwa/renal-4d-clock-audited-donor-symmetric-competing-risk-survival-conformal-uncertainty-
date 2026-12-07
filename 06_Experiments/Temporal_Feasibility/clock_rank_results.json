@@ -1,0 +1,30 @@
+{
+  "scope": "Reporting timestamp reconstruction and exact mathematical observability only; no disease model was fitted.",
+  "python": "3.11.3",
+  "input_sha256": "f178dc45c1c2088866c7826972a302c2572187c601e22e47cf5129d593f2bf20",
+  "n_rows": 4882988,
+  "n_keys": 596670,
+  "duplicate_key_calendar_date_rows": 168217,
+  "min_dates": 6,
+  "eligible_keys": 350130,
+  "ineligible_keys": 246540,
+  "tolerance_days": 30,
+  "scores": {
+    "penultimate": {
+      "fixed365": {"n":350130,"mae_days":97.866238,"median_abs_days":47.0,"within_30_days_fraction":0.400169},
+      "last_gap": {"n":350130,"mae_days":148.448513,"median_abs_days":83.0,"within_30_days_fraction":0.257856},
+      "median3_gap": {"n":350130,"mae_days":114.299377,"median_abs_days":62.0,"within_30_days_fraction":0.318879},
+      "two_sided_midpoint": {"n":350130,"mae_days":106.868462,"median_abs_days":69.0,"within_30_days_fraction":0.303093}
+    },
+    "last": {
+      "fixed365": {"n":350130,"mae_days":179.585477,"median_abs_days":110.0,"within_30_days_fraction":0.259064},
+      "last_gap": {"n":350130,"mae_days":213.736923,"median_abs_days":138.0,"within_30_days_fraction":0.188684},
+      "median3_gap": {"n":350130,"mae_days":187.798866,"median_abs_days":122.0,"within_30_days_fraction":0.216385}
+    }
+  },
+  "rank_probe": {
+    "matrix": [[1,1,0,0],[1,1,1,0],[0,0,0,1]], "null_direction": [1,-1,0,0], "H_times_null": [0,0,0],
+    "ranks": {"shared_only":3,"six_visits_identity_dynamics":3,"duplicate_shared_assay":3,"ideal_independent_classical_readout":4,"two_visits_known_distinct_kinetics_counterexample":4},
+    "max_L_error_in_units_of_per_assay_absolute_error_bound": {"1":2,"1/10":20,"1/100":200}
+  }
+}

@@ -1,0 +1,24 @@
+SEED = 1729
+ALPHA = 0.10
+STAR_LIMIT = 4000
+STAR_KNOTS = (0., 30., 90., 180., 365., 540., 730., 1095., 1460., 1825.)
+UAE_KNOTS = (0., 6., 12., 18., 24., 36., 48., 60.)
+LAB_HORIZONS = ((365, 90), (730, 120))
+LAB_PROBS = (0., .10, .25, .50, .75, .90, .98)
+OUTER_FOLDS = 5
+INNER_FOLDS = 4
+CAL_FRACTION = .40
+CENSOR_FLOOR = .20
+AIPCW_FACTORS = (0., .25, .5, .65, .8, .9, 1., 1.15, 1.3, 1.5, 2., 3.)
+RIDGE = (1., 10., 40.)
+LAB_TRANSFORMS = (("fixed", 1.), ("student", 1.), ("cdf", 0.), ("cdf", .5), ("cdf", 1.), ("cdf", 2.))
+COMP_CANDIDATES = (("persist", 0.), ("linear", 5.), ("linear", 90.),
+                   ("fisher", 5.), ("fisher", 90.), ("huber", 5.), ("huber", 90.))
+COMP_INTERIOR = 1e-4
+DIAG_REGULARIZERS = (.5, 5., 50.)
+DIAG_DAMPING = .04
+RASHOMON_EPSILON = .02
+ASSAY_PSEUDOCOUNT = .5
+BOOTSTRAPS = 399
+COHORTS = ("STAR", "UAE", "Yozgat_phase", "Yozgat_week", "Gut", "Oral", "GSE230858", "GSE131179", "GSE275824", "GSE142667", "GSE75693")
+COMPOSITIONS = ("Yozgat_phase", "Yozgat_week", "Gut", "Oral")

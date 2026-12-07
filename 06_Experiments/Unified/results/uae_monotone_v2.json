@@ -1,0 +1,1147 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "uae_monotone_v2",
+  "results": {
+    "estimand": "Native CKD progression, not graft failure. Three interval indicators plus the six original baseline features; shared conditional hazard model with training-risk-set IPCW for censoring and no post-hoc projection or horizon calibration. Baseline comparison refit with identical five patient folds, three inner calibration folds, 12-person development backgrounds. Raw versus cummax isolates projection alone; coupled versus cummax changes the fit. Paired Brier and SHAP differences use 10000 recipient bootstraps conditional on OOF predictions.",
+    "horizons_months": [
+      24,
+      48,
+      60
+    ],
+    "input_people": 491,
+    "models": {
+      "ElasticNet": {
+        "crossings": {
+          "coupled": 0,
+          "cummax": 0,
+          "raw": 101
+        },
+        "horizons": {
+          "24": {
+            "coupled": {
+              "ap_ipcw": 0.3974727609,
+              "auc_ipcw": 0.9167460168,
+              "brier_ipcw": 0.02618221088,
+              "citl_offset": 0.02708893696,
+              "ece_10_fixed_weighted": 0.009764812271,
+              "events": 16,
+              "joint_intercept": 0.5760616675,
+              "mean_pred": 0.0335473705,
+              "n": 485,
+              "n_known": 478,
+              "reliability_bins": [
+                [
+                  0,
+                  435,
+                  0.01578696422,
+                  0.01371742085
+                ],
+                [
+                  1,
+                  23,
+                  0.1410776279,
+                  0.08659516977
+                ],
+                [
+                  2,
+                  14,
+                  0.236326094,
+                  0.3544406235
+                ]
+              ],
+              "slope": 1.253454879,
+              "weighted_observed": 0.03319185711
+            },
+            "coupled_minus_projected_Brier": {
+              "ci95": [
+                -0.001964562075,
+                0.002087780536
+              ],
+              "mean": 5.453974022e-06,
+              "n": 485
+            },
+            "coupled_vs_projected_survival_SHAP_L1": {
+              "ci95": [
+                0.03293162821,
+                0.03856286454
+              ],
+              "mean": 0.03565368066,
+              "n": 485
+            },
+            "cummax": {
+              "ap_ipcw": 0.3396239275,
+              "auc_ipcw": 0.9185485226,
+              "brier_ipcw": 0.0261767569,
+              "citl_offset": -0.06644707976,
+              "ece_10_fixed_weighted": 0.01031419006,
+              "events": 16,
+              "joint_intercept": -0.1089995146,
+              "mean_pred": 0.03687080774,
+              "n": 485,
+              "n_known": 478,
+              "reliability_bins": [
+                [
+                  0,
+                  430,
+                  0.0121801977,
+                  0.01155475838
+                ],
+                [
+                  1,
+                  23,
+                  0.1381417654,
+                  0.086472567
+                ],
+                [
+                  2,
+                  13,
+                  0.2524813362,
+                  0.382545672
+                ]
+              ],
+              "slope": 0.977924581,
+              "weighted_observed": 0.03319185711
+            },
+            "mean_abs_survival_shapley": {
+              "coupled": {
+                "AgeBaseline": 0.001394913526,
+                "BMIBaseline": 0.005001043636,
+                "Gender": 0.00469447658,
+                "HistoryDiabetes": 0.01967020009,
+                "eGFRBaseline": 0.03445800477,
+                "sBPBaseline": 0.006431980142
+              },
+              "cummax": {
+                "AgeBaseline": 0.001462107504,
+                "BMIBaseline": 0.009251348201,
+                "Gender": 0.0180957239,
+                "HistoryDiabetes": 0.02187839446,
+                "eGFRBaseline": 0.03899683839,
+                "sBPBaseline": 0.006567841814
+              },
+              "raw": {
+                "AgeBaseline": 0.001462107504,
+                "BMIBaseline": 0.009251348201,
+                "Gender": 0.0180957239,
+                "HistoryDiabetes": 0.02187839446,
+                "eGFRBaseline": 0.03899683839,
+                "sBPBaseline": 0.006567841814
+              }
+            },
+            "mean_signed_coupled_risk_shapley": {
+              "AgeBaseline": 0.0004689199742,
+              "BMIBaseline": -0.0002812378896,
+              "Gender": -0.00147529161,
+              "HistoryDiabetes": -0.0008412618949,
+              "eGFRBaseline": -0.00675809296,
+              "sBPBaseline": -0.0003630950192
+            },
+            "projected_minus_raw_Brier": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 485
+            },
+            "projection_probability_increase": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 485
+            },
+            "projection_survival_SHAP_L1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 485
+            },
+            "raw": {
+              "ap_ipcw": 0.3396239275,
+              "auc_ipcw": 0.9185485226,
+              "brier_ipcw": 0.0261767569,
+              "citl_offset": -0.06644707976,
+              "ece_10_fixed_weighted": 0.01031419006,
+              "events": 16,
+              "joint_intercept": -0.1089995146,
+              "mean_pred": 0.03687080774,
+              "n": 485,
+              "n_known": 478,
+              "reliability_bins": [
+                [
+                  0,
+                  430,
+                  0.0121801977,
+                  0.01155475838
+                ],
+                [
+                  1,
+                  23,
+                  0.1381417654,
+                  0.086472567
+                ],
+                [
+                  2,
+                  13,
+                  0.2524813362,
+                  0.382545672
+                ]
+              ],
+              "slope": 0.977924581,
+              "weighted_observed": 0.03319185711
+            }
+          },
+          "48": {
+            "coupled": {
+              "ap_ipcw": 0.3863070831,
+              "auc_ipcw": 0.8830320265,
+              "brier_ipcw": 0.03994740675,
+              "citl_offset": -0.04195880307,
+              "ece_10_fixed_weighted": 0.02245420304,
+              "events": 25,
+              "joint_intercept": -0.09473133387,
+              "mean_pred": 0.05650893501,
+              "n": 485,
+              "n_known": 459,
+              "reliability_bins": [
+                [
+                  0,
+                  385,
+                  0.01832718872,
+                  0.02521909692
+                ],
+                [
+                  1,
+                  39,
+                  0.1445967035,
+                  0.049031394
+                ],
+                [
+                  2,
+                  13,
+                  0.2392124699,
+                  0.1495337013
+                ],
+                [
+                  3,
+                  13,
+                  0.3593857676,
+                  0.5250888533
+                ]
+              ],
+              "slope": 0.9710870078,
+              "weighted_observed": 0.0524130269
+            },
+            "coupled_minus_projected_Brier": {
+              "ci95": [
+                -0.001743307716,
+                0.0002718998006
+              ],
+              "mean": -0.0007189775879,
+              "n": 485
+            },
+            "coupled_vs_projected_survival_SHAP_L1": {
+              "ci95": [
+                0.02434512191,
+                0.02804108285
+              ],
+              "mean": 0.02614951577,
+              "n": 485
+            },
+            "cummax": {
+              "ap_ipcw": 0.3558883872,
+              "auc_ipcw": 0.8819990861,
+              "brier_ipcw": 0.04066638434,
+              "citl_offset": -0.06239488994,
+              "ece_10_fixed_weighted": 0.02055446083,
+              "events": 25,
+              "joint_intercept": -0.2220727076,
+              "mean_pred": 0.05772613688,
+              "n": 485,
+              "n_known": 459,
+              "reliability_bins": [
+                [
+                  0,
+                  376,
+                  0.0157608357,
+                  0.02067739177
+                ],
+                [
+                  1,
+                  45,
+                  0.1372668271,
+                  0.0856052986
+                ],
+                [
+                  2,
+                  17,
+                  0.244670125,
+                  0.1142396666
+                ]
+              ],
+              "slope": 0.9101613187,
+              "weighted_observed": 0.0524130269
+            },
+            "mean_abs_survival_shapley": {
+              "coupled": {
+                "AgeBaseline": 0.002183895254,
+                "BMIBaseline": 0.007885789138,
+                "Gender": 0.00746915618,
+                "HistoryDiabetes": 0.03201163853,
+                "eGFRBaseline": 0.0566838231,
+                "sBPBaseline": 0.01010249256
+              },
+              "cummax": {
+                "AgeBaseline": 0.003764955742,
+                "BMIBaseline": 0.01238150789,
+                "Gender": 0.01021725683,
+                "HistoryDiabetes": 0.03577040863,
+                "eGFRBaseline": 0.05655139716,
+                "sBPBaseline": 0.008850961535
+              },
+              "raw": {
+                "AgeBaseline": 0.003931828944,
+                "BMIBaseline": 0.01232509111,
+                "Gender": 0.009928098867,
+                "HistoryDiabetes": 0.03582981089,
+                "eGFRBaseline": 0.05619031974,
+                "sBPBaseline": 0.0087399307
+              }
+            },
+            "mean_signed_coupled_risk_shapley": {
+              "AgeBaseline": 0.0007570052883,
+              "BMIBaseline": -0.0005918117281,
+              "Gender": -0.002352620577,
+              "HistoryDiabetes": -0.001308017902,
+              "eGFRBaseline": -0.01091682152,
+              "sBPBaseline": -0.0006661191568
+            },
+            "projected_minus_raw_Brier": {
+              "ci95": [
+                -0.0002916568186,
+                1.731321707e-05
+              ],
+              "mean": -0.0001132308372,
+              "n": 485
+            },
+            "projection_probability_increase": {
+              "ci95": [
+                0.0001493949746,
+                0.0005511089626
+              ],
+              "mean": 0.0003253511867,
+              "n": 485
+            },
+            "projection_survival_SHAP_L1": {
+              "ci95": [
+                0.001370030711,
+                0.001900039578
+              ],
+              "mean": 0.001611735564,
+              "n": 485
+            },
+            "raw": {
+              "ap_ipcw": 0.3544650574,
+              "auc_ipcw": 0.8765284843,
+              "brier_ipcw": 0.04077961518,
+              "citl_offset": -0.05495771621,
+              "ece_10_fixed_weighted": 0.02254467398,
+              "events": 25,
+              "joint_intercept": -0.2704161418,
+              "mean_pred": 0.0574007857,
+              "n": 485,
+              "n_known": 459,
+              "reliability_bins": [
+                [
+                  0,
+                  378,
+                  0.01597367857,
+                  0.02316570192
+                ],
+                [
+                  1,
+                  43,
+                  0.1388797282,
+                  0.06666667979
+                ],
+                [
+                  2,
+                  17,
+                  0.2439989158,
+                  0.1142396666
+                ]
+              ],
+              "slope": 0.8800041234,
+              "weighted_observed": 0.0524130269
+            }
+          },
+          "60": {
+            "coupled": {
+              "ap_ipcw": 0.4199561025,
+              "auc_ipcw": 0.8896008461,
+              "brier_ipcw": 0.05251048172,
+              "citl_offset": -0.04595048465,
+              "ece_10_fixed_weighted": 0.0253641505,
+              "events": 34,
+              "joint_intercept": -0.1320846372,
+              "mean_pred": 0.07866551321,
+              "n": 485,
+              "n_known": 444,
+              "reliability_bins": [
+                [
+                  0,
+                  343,
+                  0.0183886384,
+                  0.01373417979
+                ],
+                [
+                  1,
+                  49,
+                  0.1432799744,
+                  0.215341148
+                ],
+                [
+                  2,
+                  20,
+                  0.2400611623,
+                  0.09470327887
+                ],
+                [
+                  3,
+                  11,
+                  0.3431771831,
+                  0.3528186451
+                ]
+              ],
+              "slope": 0.9444520486,
+              "weighted_observed": 0.0722694859
+            },
+            "coupled_minus_projected_Brier": {
+              "ci95": [
+                -0.001205992548,
+                0.001019966454
+              ],
+              "mean": -0.0001052247953,
+              "n": 485
+            },
+            "coupled_vs_projected_survival_SHAP_L1": {
+              "ci95": [
+                0.016487375,
+                0.01894215026
+              ],
+              "mean": 0.01769413692,
+              "n": 485
+            },
+            "cummax": {
+              "ap_ipcw": 0.4190506133,
+              "auc_ipcw": 0.8904280234,
+              "brier_ipcw": 0.05261570651,
+              "citl_offset": -0.04862585618,
+              "ece_10_fixed_weighted": 0.02876895863,
+              "events": 34,
+              "joint_intercept": -0.1604495232,
+              "mean_pred": 0.07828402352,
+              "n": 485,
+              "n_known": 444,
+              "reliability_bins": [
+                [
+                  0,
+                  344,
+                  0.0175517595,
+                  0.01369381543
+                ],
+                [
+                  1,
+                  47,
+                  0.1442281481,
+                  0.2246860092
+                ],
+                [
+                  2,
+                  20,
+                  0.2515799742,
+                  0.09474620027
+                ],
+                [
+                  3,
+                  11,
+                  0.3524094576,
+                  0.2658291696
+                ]
+              ],
+              "slope": 0.9262091288,
+              "weighted_observed": 0.0722694859
+            },
+            "mean_abs_survival_shapley": {
+              "coupled": {
+                "AgeBaseline": 0.002900186395,
+                "BMIBaseline": 0.01030146539,
+                "Gender": 0.01005586607,
+                "HistoryDiabetes": 0.04299439366,
+                "eGFRBaseline": 0.0769870687,
+                "sBPBaseline": 0.01320042349
+              },
+              "cummax": {
+                "AgeBaseline": 0.003864390689,
+                "BMIBaseline": 0.008847271601,
+                "Gender": 0.01002762847,
+                "HistoryDiabetes": 0.041075438,
+                "eGFRBaseline": 0.07873063165,
+                "sBPBaseline": 0.01608694876
+              },
+              "raw": {
+                "AgeBaseline": 0.003271078193,
+                "BMIBaseline": 0.008039319504,
+                "Gender": 0.009740488641,
+                "HistoryDiabetes": 0.04026760272,
+                "eGFRBaseline": 0.07800134054,
+                "sBPBaseline": 0.01648285057
+              }
+            },
+            "mean_signed_coupled_risk_shapley": {
+              "AgeBaseline": 0.001049770183,
+              "BMIBaseline": -0.001068355193,
+              "Gender": -0.003134032333,
+              "HistoryDiabetes": -0.002310957253,
+              "eGFRBaseline": -0.01439272238,
+              "sBPBaseline": -0.0008637914451
+            },
+            "projected_minus_raw_Brier": {
+              "ci95": [
+                -0.0006160941016,
+                6.387280622e-05
+              ],
+              "mean": -0.0002131515671,
+              "n": 485
+            },
+            "projection_probability_increase": {
+              "ci95": [
+                0.000446761954,
+                0.0009933281213
+              ],
+              "mean": 0.0006960230055,
+              "n": 485
+            },
+            "projection_survival_SHAP_L1": {
+              "ci95": [
+                0.004211362596,
+                0.005919892276
+              ],
+              "mean": 0.005016644628,
+              "n": 485
+            },
+            "raw": {
+              "ap_ipcw": 0.4170766786,
+              "auc_ipcw": 0.8859331578,
+              "brier_ipcw": 0.05282885808,
+              "citl_offset": -0.03464140897,
+              "ece_10_fixed_weighted": 0.02242387728,
+              "events": 34,
+              "joint_intercept": -0.196153241,
+              "mean_pred": 0.07758800051,
+              "n": 485,
+              "n_known": 444,
+              "reliability_bins": [
+                [
+                  0,
+                  346,
+                  0.01741251875,
+                  0.01925207571
+                ],
+                [
+                  1,
+                  46,
+                  0.1457139999,
+                  0.1865707754
+                ],
+                [
+                  2,
+                  19,
+                  0.2531872816,
+                  0.09973664285
+                ],
+                [
+                  3,
+                  11,
+                  0.3524094576,
+                  0.2658291696
+                ]
+              ],
+              "slope": 0.8944304604,
+              "weighted_observed": 0.0722694859
+            }
+          }
+        },
+        "max_survival_efficiency_error": 4.440892099e-16
+      },
+      "HistGB": {
+        "crossings": {
+          "coupled": 0,
+          "cummax": 0,
+          "raw": 249
+        },
+        "horizons": {
+          "24": {
+            "coupled": {
+              "ap_ipcw": 0.2540012621,
+              "auc_ipcw": 0.9167146427,
+              "brier_ipcw": 0.02848157294,
+              "citl_offset": 0.1913864615,
+              "ece_10_fixed_weighted": 0.01066427673,
+              "events": 16,
+              "joint_intercept": 0.2214883112,
+              "mean_pred": 0.02939851875,
+              "n": 485,
+              "n_known": 478,
+              "reliability_bins": [
+                [
+                  0,
+                  440,
+                  0.01286757116,
+                  0.02029359271
+                ],
+                [
+                  1,
+                  22,
+                  0.1547471719,
+                  0.1350097303
+                ],
+                [
+                  2,
+                  11,
+                  0.2422668394,
+                  0.2710701468
+                ]
+              ],
+              "slope": 1.012837443,
+              "weighted_observed": 0.03319185711
+            },
+            "coupled_minus_projected_Brier": {
+              "ci95": [
+                -0.003465200698,
+                0.001675036902
+              ],
+              "mean": -0.0008690600849,
+              "n": 485
+            },
+            "coupled_vs_projected_survival_SHAP_L1": {
+              "ci95": [
+                0.04238376512,
+                0.04976241605
+              ],
+              "mean": 0.04598542184,
+              "n": 485
+            },
+            "cummax": {
+              "ap_ipcw": 0.2023828078,
+              "auc_ipcw": 0.8573753796,
+              "brier_ipcw": 0.02935063302,
+              "citl_offset": 0.02699716591,
+              "ece_10_fixed_weighted": 0.004570563076,
+              "events": 16,
+              "joint_intercept": 0.2388401404,
+              "mean_pred": 0.03402263162,
+              "n": 485,
+              "n_known": 478,
+              "reliability_bins": [
+                [
+                  0,
+                  438,
+                  0.0181907649,
+                  0.01815301429
+                ],
+                [
+                  1,
+                  27,
+                  0.1398672996,
+                  0.1835031613
+                ]
+              ],
+              "slope": 1.08005604,
+              "weighted_observed": 0.03319185711
+            },
+            "mean_abs_survival_shapley": {
+              "coupled": {
+                "AgeBaseline": 0.005303770675,
+                "BMIBaseline": 0.009378268473,
+                "Gender": 0.00397728065,
+                "HistoryDiabetes": 0.01822607866,
+                "eGFRBaseline": 0.03803833884,
+                "sBPBaseline": 0.0125438366
+              },
+              "cummax": {
+                "AgeBaseline": 0.003712351073,
+                "BMIBaseline": 0.007461052703,
+                "Gender": 0.00782267029,
+                "HistoryDiabetes": 0.009704484043,
+                "eGFRBaseline": 0.03265222142,
+                "sBPBaseline": 0.0149326713
+              },
+              "raw": {
+                "AgeBaseline": 0.003712351073,
+                "BMIBaseline": 0.007461052703,
+                "Gender": 0.00782267029,
+                "HistoryDiabetes": 0.009704484043,
+                "eGFRBaseline": 0.03265222142,
+                "sBPBaseline": 0.0149326713
+              }
+            },
+            "mean_signed_coupled_risk_shapley": {
+              "AgeBaseline": -0.0005018012859,
+              "BMIBaseline": -0.002576372209,
+              "Gender": -0.001833085029,
+              "HistoryDiabetes": -0.0009972976211,
+              "eGFRBaseline": -0.01002842638,
+              "sBPBaseline": -0.0006638289795
+            },
+            "projected_minus_raw_Brier": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 485
+            },
+            "projection_probability_increase": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 485
+            },
+            "projection_survival_SHAP_L1": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 485
+            },
+            "raw": {
+              "ap_ipcw": 0.2023828078,
+              "auc_ipcw": 0.8573753796,
+              "brier_ipcw": 0.02935063302,
+              "citl_offset": 0.02699716591,
+              "ece_10_fixed_weighted": 0.004570563076,
+              "events": 16,
+              "joint_intercept": 0.2388401404,
+              "mean_pred": 0.03402263162,
+              "n": 485,
+              "n_known": 478,
+              "reliability_bins": [
+                [
+                  0,
+                  438,
+                  0.0181907649,
+                  0.01815301429
+                ],
+                [
+                  1,
+                  27,
+                  0.1398672996,
+                  0.1835031613
+                ]
+              ],
+              "slope": 1.08005604,
+              "weighted_observed": 0.03319185711
+            }
+          },
+          "48": {
+            "coupled": {
+              "ap_ipcw": 0.2899565615,
+              "auc_ipcw": 0.8652688271,
+              "brier_ipcw": 0.0440073978,
+              "citl_offset": 0.07045177778,
+              "ece_10_fixed_weighted": 0.01752525118,
+              "events": 25,
+              "joint_intercept": -0.2977795685,
+              "mean_pred": 0.05239220288,
+              "n": 485,
+              "n_known": 459,
+              "reliability_bins": [
+                [
+                  0,
+                  386,
+                  0.0138193321,
+                  0.02513744412
+                ],
+                [
+                  1,
+                  40,
+                  0.1415111936,
+                  0.1439368639
+                ],
+                [
+                  3,
+                  14,
+                  0.3352788551,
+                  0.3472681017
+                ]
+              ],
+              "slope": 0.8156289369,
+              "weighted_observed": 0.0524130269
+            },
+            "coupled_minus_projected_Brier": {
+              "ci95": [
+                -0.003620727137,
+                0.004875532989
+              ],
+              "mean": 0.0006875558578,
+              "n": 485
+            },
+            "coupled_vs_projected_survival_SHAP_L1": {
+              "ci95": [
+                0.05811202823,
+                0.06811908568
+              ],
+              "mean": 0.0630210381,
+              "n": 485
+            },
+            "cummax": {
+              "ap_ipcw": 0.2670994183,
+              "auc_ipcw": 0.8845492237,
+              "brier_ipcw": 0.04331984194,
+              "citl_offset": -0.03988506906,
+              "ece_10_fixed_weighted": 0.01422496317,
+              "events": 25,
+              "joint_intercept": 0.6491801476,
+              "mean_pred": 0.05707722254,
+              "n": 485,
+              "n_known": 459,
+              "reliability_bins": [
+                [
+                  0,
+                  385,
+                  0.02833828329,
+                  0.02270386956
+                ],
+                [
+                  1,
+                  49,
+                  0.141890669,
+                  0.1369502397
+                ],
+                [
+                  2,
+                  17,
+                  0.2438912541,
+                  0.4008812859
+                ]
+              ],
+              "slope": 1.313627553,
+              "weighted_observed": 0.0524130269
+            },
+            "mean_abs_survival_shapley": {
+              "coupled": {
+                "AgeBaseline": 0.008383744586,
+                "BMIBaseline": 0.01443934868,
+                "Gender": 0.005295689309,
+                "HistoryDiabetes": 0.02887500701,
+                "eGFRBaseline": 0.06404174251,
+                "sBPBaseline": 0.01848761603
+              },
+              "cummax": {
+                "AgeBaseline": 0.00673485412,
+                "BMIBaseline": 0.009846198756,
+                "Gender": 0.004469853317,
+                "HistoryDiabetes": 0.01937625054,
+                "eGFRBaseline": 0.04565964097,
+                "sBPBaseline": 0.01426222239
+              },
+              "raw": {
+                "AgeBaseline": 0.006709109532,
+                "BMIBaseline": 0.009237839755,
+                "Gender": 0.003030147354,
+                "HistoryDiabetes": 0.0192279895,
+                "eGFRBaseline": 0.04204399821,
+                "sBPBaseline": 0.01158740717
+              }
+            },
+            "mean_signed_coupled_risk_shapley": {
+              "AgeBaseline": -0.0005013594509,
+              "BMIBaseline": -0.003465414516,
+              "Gender": -0.002286085621,
+              "HistoryDiabetes": -0.001049042653,
+              "eGFRBaseline": -0.01477723644,
+              "sBPBaseline": -0.001292039524
+            },
+            "projected_minus_raw_Brier": {
+              "ci95": [
+                -0.0006156828924,
+                0.0009784479648
+              ],
+              "mean": 0.0001795759599,
+              "n": 485
+            },
+            "projection_probability_increase": {
+              "ci95": [
+                0.001454303592,
+                0.003947867306
+              ],
+              "mean": 0.002615207686,
+              "n": 485
+            },
+            "projection_survival_SHAP_L1": {
+              "ci95": [
+                0.01134127636,
+                0.01452199528
+              ],
+              "mean": 0.01286109394,
+              "n": 485
+            },
+            "raw": {
+              "ap_ipcw": 0.280854653,
+              "auc_ipcw": 0.8861912069,
+              "brier_ipcw": 0.04314026598,
+              "citl_offset": 0.01098843655,
+              "ece_10_fixed_weighted": 0.01466959613,
+              "events": 25,
+              "joint_intercept": 0.848613892,
+              "mean_pred": 0.05446201485,
+              "n": 485,
+              "n_known": 459,
+              "reliability_bins": [
+                [
+                  0,
+                  390,
+                  0.02857718977,
+                  0.022410846
+                ],
+                [
+                  1,
+                  46,
+                  0.1393276347,
+                  0.1669367406
+                ],
+                [
+                  2,
+                  19,
+                  0.2525392234,
+                  0.358198705
+                ]
+              ],
+              "slope": 1.370786443,
+              "weighted_observed": 0.0524130269
+            }
+          },
+          "60": {
+            "coupled": {
+              "ap_ipcw": 0.3446968026,
+              "auc_ipcw": 0.8671325968,
+              "brier_ipcw": 0.05845942901,
+              "citl_offset": 0.03090304091,
+              "ece_10_fixed_weighted": 0.03029609077,
+              "events": 34,
+              "joint_intercept": -0.3655432868,
+              "mean_pred": 0.07431344243,
+              "n": 485,
+              "n_known": 444,
+              "reliability_bins": [
+                [
+                  0,
+                  356,
+                  0.01540181779,
+                  0.03223041653
+                ],
+                [
+                  1,
+                  34,
+                  0.1496053449,
+                  0.110751015
+                ],
+                [
+                  2,
+                  19,
+                  0.2286040827,
+                  0.2458246269
+                ],
+                [
+                  4,
+                  15,
+                  0.4345713954,
+                  0.2527541644
+                ]
+              ],
+              "slope": 0.7674212206,
+              "weighted_observed": 0.0722694859
+            },
+            "coupled_minus_projected_Brier": {
+              "ci95": [
+                -0.002953266599,
+                0.006477900901
+              ],
+              "mean": 0.001737141592,
+              "n": 485
+            },
+            "coupled_vs_projected_survival_SHAP_L1": {
+              "ci95": [
+                0.06083732877,
+                0.07165845875
+              ],
+              "mean": 0.06612701903,
+              "n": 485
+            },
+            "cummax": {
+              "ap_ipcw": 0.2955252935,
+              "auc_ipcw": 0.8776920072,
+              "brier_ipcw": 0.05672228742,
+              "citl_offset": -0.04956826687,
+              "ece_10_fixed_weighted": 0.02328750188,
+              "events": 34,
+              "joint_intercept": 0.2678152273,
+              "mean_pred": 0.0785737355,
+              "n": 485,
+              "n_known": 444,
+              "reliability_bins": [
+                [
+                  0,
+                  336,
+                  0.0273553702,
+                  0.01429992463
+                ],
+                [
+                  1,
+                  53,
+                  0.1408332493,
+                  0.1974714484
+                ],
+                [
+                  2,
+                  28,
+                  0.2442132805,
+                  0.2702990216
+                ],
+                [
+                  3,
+                  20,
+                  0.3426703326,
+                  0.384544789
+                ]
+              ],
+              "slope": 1.174999205,
+              "weighted_observed": 0.0722694859
+            },
+            "mean_abs_survival_shapley": {
+              "coupled": {
+                "AgeBaseline": 0.01092033279,
+                "BMIBaseline": 0.01873222588,
+                "Gender": 0.0067371124,
+                "HistoryDiabetes": 0.03729896478,
+                "eGFRBaseline": 0.08854341467,
+                "sBPBaseline": 0.02366385984
+              },
+              "cummax": {
+                "AgeBaseline": 0.009810657141,
+                "BMIBaseline": 0.01191604449,
+                "Gender": 0.004724401828,
+                "HistoryDiabetes": 0.02394716128,
+                "eGFRBaseline": 0.07075435385,
+                "sBPBaseline": 0.01601353167
+              },
+              "raw": {
+                "AgeBaseline": 0.009837679614,
+                "BMIBaseline": 0.01128327004,
+                "Gender": 0.004428452863,
+                "HistoryDiabetes": 0.02281452852,
+                "eGFRBaseline": 0.06940864439,
+                "sBPBaseline": 0.01442962019
+              }
+            },
+            "mean_signed_coupled_risk_shapley": {
+              "AgeBaseline": -0.0002877623732,
+              "BMIBaseline": -0.004283907325,
+              "Gender": -0.002823575132,
+              "HistoryDiabetes": -0.001556475018,
+              "eGFRBaseline": -0.01831902771,
+              "sBPBaseline": -0.001039475573
+            },
+            "projected_minus_raw_Brier": {
+              "ci95": [
+                -0.000638434985,
+                0.0004178750297
+              ],
+              "mean": -5.66966439e-06,
+              "n": 485
+            },
+            "projection_probability_increase": {
+              "ci95": [
+                0.002514131666,
+                0.005260120613
+              ],
+              "mean": 0.003718222047,
+              "n": 485
+            },
+            "projection_survival_SHAP_L1": {
+              "ci95": [
+                0.01072761817,
+                0.01405773512
+              ],
+              "mean": 0.01227340449,
+              "n": 485
+            },
+            "raw": {
+              "ap_ipcw": 0.294486592,
+              "auc_ipcw": 0.877028321,
+              "brier_ipcw": 0.05672795708,
+              "citl_offset": -0.0003576155698,
+              "ece_10_fixed_weighted": 0.01962980274,
+              "events": 34,
+              "joint_intercept": 0.2559146075,
+              "mean_pred": 0.07485551345,
+              "n": 485,
+              "n_known": 444,
+              "reliability_bins": [
+                [
+                  0,
+                  340,
+                  0.02564982718,
+                  0.01699984122
+                ],
+                [
+                  1,
+                  50,
+                  0.139312901,
+                  0.208477135
+                ],
+                [
+                  2,
+                  27,
+                  0.2421772418,
+                  0.2451797608
+                ],
+                [
+                  3,
+                  20,
+                  0.3417069674,
+                  0.384544789
+                ]
+              ],
+              "slope": 1.138741167,
+              "weighted_observed": 0.0722694859
+            }
+          }
+        },
+        "max_survival_efficiency_error": 4.440892099e-16
+      }
+    },
+    "people": 485,
+    "seed": 27181,
+    "sha256": "cdc0e0092934f73d1ab692a6f83b379c64943b4e0e76f8198d12aabdb1b76c58"
+  }
+}

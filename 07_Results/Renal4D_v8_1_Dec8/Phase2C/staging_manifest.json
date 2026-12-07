@@ -1,0 +1,39 @@
+{
+ "assets": {
+  "F1_architecture.mmd": "486682c01239a72047b54c3e92791ff83950237573be498988ea04e36d6b61bb",
+  "F1_architecture.png": "79c05214408ae9fbb288aec053e1553d458fc53b7ae1c05179df8dd26a15c436",
+  "F1_architecture.svg": "d7dfcc80f50d80eec96165d40cea268c895e0a134491e2c1a4f5301c01e4dfda",
+  "F1_architecture.tex": "16e529ab8c58842d7ebde650edaacdbb56d12b04ee29ed81735b798131c7138e",
+  "F2_molecular_points.png": "27688d9e1f2380728d16047a83e0845cb3cb3a58a764155e36de1869b4ce1380",
+  "F2_molecular_points.svg": "55f60c5572588dcc16c952d381f5d16d782204bf61ae57b7e10ab1e926dd08fa",
+  "F3_molecular_changes.png": "a834f980f01cfa89eae3702036f96869b50740c7d3c0027a37f04b53beb5dddb",
+  "F3_molecular_changes.svg": "d2b6b9bc8dcd878f35e3732e8913860aef037c2181157072d9797de72ed191b1",
+  "F4_uae_forest.png": "b38f49f7b2929e37f03ebec2b7e34098a5dcdda65e02d52aec07f4d2ef51e1d6",
+  "F4_uae_forest.svg": "5df1e214db32c5b839b8b2f4d9d217ee60362293fbf05a6019cd0ef2ffeca8f7",
+  "F5_uae_bands.png": "74638de5e6da46a8455cbbab1719227854634b7816aee18292f1920f3bcc2d28",
+  "F5_uae_bands.svg": "c7fe1ce872186ebecc430e2da1af93c75471c10eb4d1504e985695de63dc6e1b",
+  "F6_uci_audit.png": "8a2da45978bd0625eace73389f5ececbda670db9c0f0607e2615bb1fa7dbf3d7",
+  "F6_uci_audit.svg": "f0935ea5fb0861e8438c670fc45f63d8bf7ea26cabd46381458a9236f00b14ed",
+  "F7_worker_isolation.png": "878b57c2106caf6c64511e7fe2a633e98886901ca9220f3504ff6b9dce97fc5d",
+  "F7_worker_isolation.svg": "e92c5e3608760cf8f9e399f40255cf55131713b11d09e13b308699002a914004",
+  "Renal4D_Dec8_Staging.html": "a8281f1a082c57b5cc02651a2d401c402c303730c91f9f5efbc170369ebbac78",
+  "V8_1_GATES.md": "8a731723fc5c58d154d60625e178cdaf971917eaf5a1615ce15089be27c763c7",
+  "V8_1_METRICS.md": "a81f41c4db5619921b032c40040c34998862aa229635dfe66e5086e0bbf8c9cc",
+  "V8_1_METRICS.tex": "407cc29f7daeb6c8a4b03be9a01c8d6016eecd94d071b294f77b9910367b4536"
+ },
+ "bundle_sha256": "fefea69c779058cbaf52dcf227393366f832923c54ca008c54603b08539a4bbc",
+ "figures": [
+  "F1_architecture",
+  "F2_molecular_points",
+  "F3_molecular_changes",
+  "F4_uae_forest",
+  "F5_uae_bands",
+  "F6_uci_audit",
+  "F7_worker_isolation"
+ ],
+ "gates_passed": 14,
+ "receipt_sha256": "6513b0da8742c9084a0b7d582fb5a3c47bfc9e83b3976d63996e46ad7e74142c",
+ "schema": "renal4d-v8.1-public-staging",
+ "scope": "public",
+ "wall_seconds": 18.21380769996904
+}

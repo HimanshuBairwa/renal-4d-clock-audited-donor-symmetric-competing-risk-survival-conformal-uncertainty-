@@ -1,0 +1,71 @@
+{
+  "code_sha256": "ccb5b6878f698cd95acd0fe024c40b39f9117d03b2930d5da161c534fd081687",
+  "cohorts": {
+    "UAE": {
+      "metrics": {
+        "aipcw": {
+          "attainable_coverage_high": 0.9422680412371134,
+          "attainable_coverage_low": 0.8618556701030928,
+          "effective_support": 445.5141660564805,
+          "ipcw_coverage_supported": 0.939828307385884,
+          "mean_lower_time": 58.177040327119954,
+          "positive_fraction": 1.0,
+          "supported_known": 446
+        },
+        "audit": {
+          "competing": 0,
+          "eligible_people": 485,
+          "events": 56,
+          "source_people": 491,
+          "zero_time_excluded": 6
+        },
+        "proxy": {
+          "attainable_coverage_high": 0.9731958762886598,
+          "attainable_coverage_low": 0.9237113402061856,
+          "effective_support": 460.68546844363493,
+          "ipcw_coverage_supported": 0.9727768990307496,
+          "mean_lower_time": 44.934255979374484,
+          "positive_fraction": 0.9938144329896907,
+          "supported_known": 461
+        },
+        "raw": {
+          "attainable_coverage_high": 0.9567010309278351,
+          "attainable_coverage_low": 0.8865979381443299,
+          "effective_support": 450.5298415229785,
+          "ipcw_coverage_supported": 0.9552928885114829,
+          "mean_lower_time": 53.52975119490146,
+          "positive_fraction": 1.0,
+          "supported_known": 451
+        },
+        "risk_auc_supported": 0.8872543921627558,
+        "risk_brier_supported": 0.05701116059438173,
+        "risk_supported": 444,
+        "selected_factors": {
+          "factor:3": 5
+        },
+        "selected_regularizers": {
+          "ridge:0.01": 4,
+          "ridge:0.08": 1
+        }
+      },
+      "reason": null,
+      "source_sha256": "cdc0e0092934f73d1ab692a6f83b379c64943b4e0e76f8198d12aabdb1b76c58",
+      "status": "measured"
+    }
+  },
+  "kidpan": "NOT_SUPPLIED",
+  "schema": "v5.frontier.1",
+  "seed": 1729,
+  "track": "cpu_pilot",
+  "versions": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numba": "0.67.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}

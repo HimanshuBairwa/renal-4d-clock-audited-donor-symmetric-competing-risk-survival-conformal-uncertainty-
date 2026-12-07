@@ -1,0 +1,7 @@
+{
+  "include": ["05_Implementation", "06_Experiments"],
+  "exclude": ["**/__pycache__", "**/results", "**/logs"],
+  "extraPaths": ["05_Implementation", "C:/Users/kamle/research-project/.venv/Lib/site-packages"],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "basic"
+}

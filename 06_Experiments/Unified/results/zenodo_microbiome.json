@@ -1,0 +1,4111 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "zenodo_microbiome",
+  "results": {
+    "archive": {
+      "MAG_payload_requested": false,
+      "archive_bytes": 1258736229,
+      "members": {
+        "01_metadata/Sample_metadata.xlsx": {
+          "compressed_bytes": 25415,
+          "crc32": "ecdd1875",
+          "sha256": "e0ca9161d8c8d42f4335e6d4592dbf693295cc8ab2ac22b44e8acf368934d29b",
+          "uncompressed_bytes": 27225
+        },
+        "02_taxonomic_profiles/gut_species_relative_abundance.tsv": {
+          "compressed_bytes": 163870,
+          "crc32": "16969cd3",
+          "sha256": "ad2d427e705d41a4e710561254c26d6d7b9f72e87a6cec750b7fd6ab3fb4a56b",
+          "uncompressed_bytes": 1800351
+        },
+        "02_taxonomic_profiles/oral_species_relative_abundance.tsv": {
+          "compressed_bytes": 180458,
+          "crc32": "74597a90",
+          "sha256": "c1d10a1aeda08ce6b19f62e96b95a42d653e493050e580f344db2ef3dd8171c9",
+          "uncompressed_bytes": 1757361
+        }
+      },
+      "provider_md5_not_recomputed": "md5:ae9f01a055202574607a4f45f9264a96"
+    },
+    "design": {
+      "anchors": "At destination nominal day, other training recipients only. Euclidean = mean composition; spherical = squared normalized mean root (extrinsic chordal, not intrinsic squared-angle Frechet). Missing day: retain source.",
+      "arithmetic": "Both arithmetic predictors use the dual-regime FR-selected rate, not separately tuned; Arith_SphAnchor vs dual FR changes only the interpolation path.",
+      "bootstrap": {
+        "interval": "Percentile 95%, paired recipient means; conditional on fitted OOF predictions and observed schedule. Negative loss difference favors first method; marginal, not simultaneous.",
+        "resamples": 10000,
+        "seed": 27181
+      },
+      "half_lives_days": [
+        365,
+        90,
+        30,
+        14,
+        7,
+        4.6,
+        2.5,
+        1.5,
+        1.0
+      ],
+      "regime_cut_days": 3.0,
+      "selection": "All ordered transitions; outer/inner leave-one-recipient-out. Minimize within-regime recipient-macro squared Hellinger; pooled if no inner stratum. First minimum, null first.",
+      "theta_per_day": [
+        0.0,
+        0.001899033371,
+        0.00770163534,
+        0.02310490602,
+        0.0495105129,
+        0.09902102579,
+        0.1506841697,
+        0.2772588722,
+        0.4620981204,
+        0.6931471806
+      ]
+    },
+    "license": "CC BY 4.0",
+    "metadata_people": 144,
+    "metadata_rows": 474,
+    "scope": "Renal-transplant gut/oral compositional replication, separately refit by site. Not serum metabolomics, urinary EVs, clinical endpoints, or transfer of trained urine rates. Cohorts pooled within site; recipients never split. Numeric NominalDay required; Pre is not assigned day 0.",
+    "sites": {
+      "Gut": {
+        "adjacent_pairs": 61,
+        "audit": {
+          "all_zero_taxa_retained": 369,
+          "distinct_people_before_filter": 131,
+          "eligible_cohorts": {
+            "Cohort1": 28,
+            "Cohort2": 75
+          },
+          "eligible_days": {
+            "14.0": 21,
+            "180.0": 8,
+            "3.0": 15,
+            "30.0": 17,
+            "365.0": 10,
+            "7.0": 23,
+            "730.0": 3,
+            "90.0": 6
+          },
+          "eligible_people": 42,
+          "eligible_specimens": 103,
+          "eligible_stage_counts": {
+            "Post_1-3M": 23,
+            "Post_1M-": 59,
+            "Post_6M+": 21
+          },
+          "header_matches": 228,
+          "healthy_excluded": 43,
+          "metadata_rows": 228,
+          "missing_patient": 0,
+          "pre_missing_day": 49,
+          "preclosure_mass_range": [
+            0.999978,
+            1.000031
+          ],
+          "source_cohorts": {
+            "Cohort1": 72,
+            "Cohort2": 156
+          },
+          "source_days": {
+            "14.0": 24,
+            "180.0": 14,
+            "3.0": 18,
+            "30.0": 21,
+            "365.0": 14,
+            "7.0": 29,
+            "730.0": 6,
+            "90.0": 10,
+            "missing": 92
+          },
+          "source_groups": {
+            "Healthy": 43,
+            "Post_1-3M": 31,
+            "Post_1M-": 71,
+            "Post_6M+": 34,
+            "Pre": 49
+          },
+          "taxa": 2723,
+          "without_numeric_day": 92,
+          "zero_mass_specimens": 0
+        },
+        "benchmarks": {
+          "Post_1-3M->Post_1-3M": {
+            "metrics": {},
+            "pairs": 1,
+            "persons": 1,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Post_1-3M->Post_6M+": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.01387678372,
+                  "mean": 0.7190672976,
+                  "mean_ci95": [
+                    0.6809886878,
+                    0.7568377768
+                  ],
+                  "paired_delta_ci95": [
+                    -0.08824189174,
+                    0.06165001539
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.03033631783,
+                  "mean": 0.7172111968,
+                  "mean_ci95": [
+                    0.6680976703,
+                    0.7622717114
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1270215936,
+                    0.06512151056
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.0417255074,
+                  "mean": 0.6912185739,
+                  "mean_ci95": [
+                    0.6429148431,
+                    0.7358288606
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1200171545,
+                    0.03889882782
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.05893279277,
+                  "mean": 0.6886147218,
+                  "mean_ci95": [
+                    0.6300244643,
+                    0.7440200369
+                  ],
+                  "paired_delta_ci95": [
+                    -0.156762554,
+                    0.03773132954
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.04170027243,
+                  "mean": 0.6912438088,
+                  "mean_ci95": [
+                    0.6429404703,
+                    0.7358323771
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1200009652,
+                    0.03890155681
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.0589343446,
+                  "mean": 0.68861317,
+                  "mean_ci95": [
+                    0.6300235439,
+                    0.7440209237
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1567649782,
+                    0.03773308827
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.04170027243,
+                  "mean": 0.6912438088,
+                  "mean_ci95": [
+                    0.6429404703,
+                    0.7358323771
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1200009652,
+                    0.03890155681
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.0589343446,
+                  "mean": 0.68861317,
+                  "mean_ci95": [
+                    0.6300235439,
+                    0.7440209237
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1567649782,
+                    0.03773308827
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7329440813,
+                  "mean_ci95": [
+                    0.6616315655,
+                    0.8020846385
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7475475146,
+                  "mean_ci95": [
+                    0.6666230847,
+                    0.8234526351
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.01384752789,
+                  "mean": 0.7190965534,
+                  "mean_ci95": [
+                    0.681036071,
+                    0.756846468
+                  ],
+                  "paired_delta_ci95": [
+                    -0.08823422415,
+                    0.06169885475
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.03032463993,
+                  "mean": 0.7172228747,
+                  "mean_ci95": [
+                    0.6681079558,
+                    0.7622717786
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1270200329,
+                    0.0651359801
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.0416936942,
+                  "mean": 0.6912503871,
+                  "mean_ci95": [
+                    0.6429451116,
+                    0.7358344103
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1200009446,
+                    0.03890364334
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.05892841024,
+                  "mean": 0.6886191044,
+                  "mean_ci95": [
+                    0.6300322293,
+                    0.7440236754
+                  ],
+                  "paired_delta_ci95": [
+                    -0.156761739,
+                    0.03773859409
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04258652681,
+                    -0.01405469592
+                  ],
+                  "mean_delta": -0.02784872368
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04859807883,
+                    -0.009857994274
+                  ],
+                  "mean_delta": -0.02859647494
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    4.304558643e-07,
+                    6.962938217e-05
+                  ],
+                  "mean_delta": 2.523496262e-05
+                },
+                "TV": {
+                  "ci95": [
+                    -7.293967682e-06,
+                    2.599515091e-06
+                  ],
+                  "mean_delta": -1.551833903e-06
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04257915566,
+                    -0.01405457954
+                  ],
+                  "mean_delta": -0.02784616631
+                },
+                "TV": {
+                  "ci95": [
+                    -0.0486126825,
+                    -0.009858126639
+                  ],
+                  "mean_delta": -0.02860377031
+                }
+              }
+            },
+            "pairs": 9,
+            "persons": 8
+          },
+          "Post_1M-->Post_1-3M": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1559574576,
+                  "mean": 0.7286585431,
+                  "mean_ci95": [
+                    0.6921578089,
+                    0.7643614042
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1970784345,
+                    -0.1150438416
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1427261267,
+                  "mean": 0.7514590238,
+                  "mean_ci95": [
+                    0.705476976,
+                    0.7968835779
+                  ],
+                  "paired_delta_ci95": [
+                    -0.19238049,
+                    -0.0949906148
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1863994525,
+                  "mean": 0.6982165482,
+                  "mean_ci95": [
+                    0.6549350382,
+                    0.7396023995
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2338000164,
+                    -0.1431103361
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1638357438,
+                  "mean": 0.7303494067,
+                  "mean_ci95": [
+                    0.6743009395,
+                    0.7806843642
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2247977322,
+                    -0.1096504592
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1889504462,
+                  "mean": 0.6956655545,
+                  "mean_ci95": [
+                    0.6515674199,
+                    0.7372258419
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2415581575,
+                    -0.1414902898
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.163955248,
+                  "mean": 0.7302299026,
+                  "mean_ci95": [
+                    0.6735092913,
+                    0.7800310009
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2307801924,
+                    -0.1039720455
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1889504462,
+                  "mean": 0.6956655545,
+                  "mean_ci95": [
+                    0.6515674199,
+                    0.7372258419
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2415581575,
+                    -0.1414902898
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.163955248,
+                  "mean": 0.7302299026,
+                  "mean_ci95": [
+                    0.6735092913,
+                    0.7800310009
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2307801924,
+                    -0.1039720455
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8846160007,
+                  "mean_ci95": [
+                    0.8298030465,
+                    0.9301502882
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8941851506,
+                  "mean_ci95": [
+                    0.8259264291,
+                    0.9491990403
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1520873512,
+                  "mean": 0.7325286495,
+                  "mean_ci95": [
+                    0.6990623756,
+                    0.7658038511
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2039193645,
+                    -0.09865382296
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1435857604,
+                  "mean": 0.7505993901,
+                  "mean_ci95": [
+                    0.7074634377,
+                    0.7935596282
+                  ],
+                  "paired_delta_ci95": [
+                    -0.201572471,
+                    -0.08639910604
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1860295291,
+                  "mean": 0.6985864716,
+                  "mean_ci95": [
+                    0.6553026307,
+                    0.7388572012
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2451948962,
+                    -0.1303063716
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1690953023,
+                  "mean": 0.7250898482,
+                  "mean_ci95": [
+                    0.6665791669,
+                    0.7770893403
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2392061764,
+                    -0.1049669399
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04916255688,
+                    -0.0130464698
+                  ],
+                  "mean_delta": -0.0304419949
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04935656184,
+                    0.003784408178
+                  ],
+                  "mean_delta": -0.02110961712
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.008664667295,
+                    0.004427526025
+                  ],
+                  "mean_delta": -0.002550993698
+                },
+                "TV": {
+                  "ci95": [
+                    -0.006803778027,
+                    0.007645014752
+                  ],
+                  "mean_delta": -0.0001195041421
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.05491281962,
+                    -0.01476102785
+                  ],
+                  "mean_delta": -0.03394217788
+                },
+                "TV": {
+                  "ci95": [
+                    -0.05732704926,
+                    0.002395746116
+                  ],
+                  "mean_delta": -0.02550954189
+                }
+              }
+            },
+            "pairs": 26,
+            "persons": 19
+          },
+          "Post_1M-->Post_1M-": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.02021333577,
+                  "mean": 0.6706817553,
+                  "mean_ci95": [
+                    0.6200543992,
+                    0.7184988979
+                  ],
+                  "paired_delta_ci95": [
+                    -0.03043783777,
+                    0.07319726673
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.03357717709,
+                  "mean": 0.6721216814,
+                  "mean_ci95": [
+                    0.6007885959,
+                    0.7374498458
+                  ],
+                  "paired_delta_ci95": [
+                    -0.02488583885,
+                    0.09420345685
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.001344764111,
+                  "mean": 0.6518131836,
+                  "mean_ci95": [
+                    0.5979980726,
+                    0.7026356063
+                  ],
+                  "paired_delta_ci95": [
+                    -0.05344406814,
+                    0.05716270658
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.006339250133,
+                  "mean": 0.6448837545,
+                  "mean_ci95": [
+                    0.5709907104,
+                    0.7136997796
+                  ],
+                  "paired_delta_ci95": [
+                    -0.05557345435,
+                    0.07190390903
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.01817182917,
+                  "mean": 0.6322965903,
+                  "mean_ci95": [
+                    0.5669257547,
+                    0.6924648122
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06745792615,
+                    0.03257974185
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.0137797332,
+                  "mean": 0.6247647712,
+                  "mean_ci95": [
+                    0.535167142,
+                    0.7060921168
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06820559645,
+                    0.0457746805
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.01817182917,
+                  "mean": 0.6322965903,
+                  "mean_ci95": [
+                    0.5669257547,
+                    0.6924648122
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06745792615,
+                    0.03257974185
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.0137797332,
+                  "mean": 0.6247647712,
+                  "mean_ci95": [
+                    0.535167142,
+                    0.7060921168
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06820559645,
+                    0.0457746805
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6504684195,
+                  "mean_ci95": [
+                    0.5544509398,
+                    0.7409092904
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6385445044,
+                  "mean_ci95": [
+                    0.5210215267,
+                    0.7485675629
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.1453520266,
+                  "mean": 0.7958204461,
+                  "mean_ci95": [
+                    0.762995647,
+                    0.8299699148
+                  ],
+                  "paired_delta_ci95": [
+                    0.04078658254,
+                    0.254793703
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.1844613385,
+                  "mean": 0.8230058428,
+                  "mean_ci95": [
+                    0.7849203615,
+                    0.8623613386
+                  ],
+                  "paired_delta_ci95": [
+                    0.05161883896,
+                    0.3218684962
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.1120441185,
+                  "mean": 0.762512538,
+                  "mean_ci95": [
+                    0.7112961748,
+                    0.8125889215
+                  ],
+                  "paired_delta_ci95": [
+                    0.00148080952,
+                    0.2261377898
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.1388647327,
+                  "mean": 0.777409237,
+                  "mean_ci95": [
+                    0.7150169367,
+                    0.836796428
+                  ],
+                  "paired_delta_ci95": [
+                    0.0004812987521,
+                    0.2813107325
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.02943097863,
+                    -0.008963361597
+                  ],
+                  "mean_delta": -0.01886857166
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04278302026,
+                    -0.01246875357
+                  ],
+                  "mean_delta": -0.02723792696
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03352376002,
+                    -0.007753420045
+                  ],
+                  "mean_delta": -0.01951659328
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04038894776,
+                    -0.002189973853
+                  ],
+                  "mean_delta": -0.02011898333
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.05492465529,
+                    -0.01309316188
+                  ],
+                  "mean_delta": -0.03330790809
+                },
+                "TV": {
+                  "ci95": [
+                    -0.07772935051,
+                    -0.01658617278
+                  ],
+                  "mean_delta": -0.04559660583
+                }
+              }
+            },
+            "pairs": 25,
+            "persons": 19
+          },
+          "Post_1M-->Post_6M+": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2233140584,
+                  "mean": 0.7232442008,
+                  "mean_ci95": [
+                    0.6987815263,
+                    0.7482964956
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2637070229,
+                    -0.1769129978
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2394718853,
+                  "mean": 0.7233349253,
+                  "mean_ci95": [
+                    0.6898385917,
+                    0.7543026824
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2849940126,
+                    -0.1916587992
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2437060131,
+                  "mean": 0.7028522461,
+                  "mean_ci95": [
+                    0.6719926669,
+                    0.7314265629
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2883889791,
+                    -0.1947965412
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2642428442,
+                  "mean": 0.6985639664,
+                  "mean_ci95": [
+                    0.6564834218,
+                    0.7387517014
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3159595172,
+                    -0.212619154
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2437057248,
+                  "mean": 0.7028525344,
+                  "mean_ci95": [
+                    0.6719931305,
+                    0.7314267717
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2883885063,
+                    -0.1947963175
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2642428444,
+                  "mean": 0.6985639663,
+                  "mean_ci95": [
+                    0.6564834193,
+                    0.7387516985
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3159595189,
+                    -0.2126191515
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2437057248,
+                  "mean": 0.7028525344,
+                  "mean_ci95": [
+                    0.6719931305,
+                    0.7314267717
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2883885063,
+                    -0.1947963175
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2642428444,
+                  "mean": 0.6985639663,
+                  "mean_ci95": [
+                    0.6564834193,
+                    0.7387516985
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3159595189,
+                    -0.2126191515
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.9465582591,
+                  "mean_ci95": [
+                    0.9087316912,
+                    0.9750563525
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.9628068106,
+                  "mean_ci95": [
+                    0.9283441916,
+                    0.9882033416
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2233138275,
+                  "mean": 0.7232444316,
+                  "mean_ci95": [
+                    0.6987820009,
+                    0.7482966508
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2637068096,
+                    -0.1769126591
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2394718857,
+                  "mean": 0.7233349249,
+                  "mean_ci95": [
+                    0.6898385897,
+                    0.7543026855
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2849940145,
+                    -0.1916587961
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2437057235,
+                  "mean": 0.7028525356,
+                  "mean_ci95": [
+                    0.6719931319,
+                    0.7314267731
+                  ],
+                  "paired_delta_ci95": [
+                    -0.288388507,
+                    -0.1947963131
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2642428423,
+                  "mean": 0.6985639683,
+                  "mean_ci95": [
+                    0.6564834215,
+                    0.7387516999
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3159595185,
+                    -0.2126191469
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03061893235,
+                    -0.009916770159
+                  ],
+                  "mean_delta": -0.02039195467
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04228128434,
+                    -0.007899789298
+                  ],
+                  "mean_delta": -0.02477095892
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    6.20926648e-08,
+                    6.024834571e-07
+                  ],
+                  "mean_delta": 2.882902588e-07
+                },
+                "TV": {
+                  "ci95": [
+                    -2.788561597e-09,
+                    3.277599431e-09
+                  ],
+                  "mean_delta": -1.157952702e-10
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03061881979,
+                    -0.009916764605
+                  ],
+                  "mean_delta": -0.02039189595
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04228128292,
+                    -0.007899787464
+                  ],
+                  "mean_delta": -0.02477095659
+                }
+              }
+            },
+            "pairs": 22,
+            "persons": 14
+          },
+          "Post_6M+->Post_6M+": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.1159975611,
+                  "mean": 0.7795774638,
+                  "mean_ci95": [
+                    0.7478942736,
+                    0.8190138685
+                  ],
+                  "paired_delta_ci95": [
+                    -0.01811833541,
+                    0.2675349677
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0940656499,
+                  "mean": 0.7686813911,
+                  "mean_ci95": [
+                    0.7427069593,
+                    0.8093296358
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07337859913,
+                    0.2095334277
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.08738901075,
+                  "mean": 0.7509689134,
+                  "mean_ci95": [
+                    0.7284793736,
+                    0.7680881137
+                  ],
+                  "paired_delta_ci95": [
+                    -0.03753323534,
+                    0.2166092129
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0533390196,
+                  "mean": 0.7279547608,
+                  "mean_ci95": [
+                    0.7184395664,
+                    0.7361434581
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07994210026,
+                    0.1213158007
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0873896413,
+                  "mean": 0.750969544,
+                  "mean_ci95": [
+                    0.7284793747,
+                    0.7680900037
+                  ],
+                  "paired_delta_ci95": [
+                    -0.03753323431,
+                    0.2166111029
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.05333902049,
+                  "mean": 0.7279547617,
+                  "mean_ci95": [
+                    0.7184395691,
+                    0.7361434581
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07994210026,
+                    0.1213158007
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0873896413,
+                  "mean": 0.750969544,
+                  "mean_ci95": [
+                    0.7284793747,
+                    0.7680900037
+                  ],
+                  "paired_delta_ci95": [
+                    -0.03753323431,
+                    0.2166111029
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.05333902049,
+                  "mean": 0.7279547617,
+                  "mean_ci95": [
+                    0.7184395691,
+                    0.7361434581
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07994210026,
+                    0.1213158007
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6635799027,
+                  "mean_ci95": [
+                    0.5514789008,
+                    0.766012609
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6746157412,
+                  "mean_ci95": [
+                    0.599796208,
+                    0.8160855584
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.1159981543,
+                  "mean": 0.779578057,
+                  "mean_ci95": [
+                    0.7478942746,
+                    0.8190156465
+                  ],
+                  "paired_delta_ci95": [
+                    -0.01811833441,
+                    0.2675367457
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.09406565146,
+                  "mean": 0.7686813926,
+                  "mean_ci95": [
+                    0.7427069593,
+                    0.8093296404
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07337859913,
+                    0.2095334324
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.08738964294,
+                  "mean": 0.7509695456,
+                  "mean_ci95": [
+                    0.7284793747,
+                    0.7680900086
+                  ],
+                  "paired_delta_ci95": [
+                    -0.03753323431,
+                    0.2166111078
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.05333902139,
+                  "mean": 0.7279547626,
+                  "mean_ci95": [
+                    0.7184395718,
+                    0.7361434581
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07994210026,
+                    0.1213158007
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.05092575481,
+                    -0.01548499636
+                  ],
+                  "mean_delta": -0.02860855036
+                },
+                "TV": {
+                  "ci95": [
+                    -0.09089006934,
+                    -0.006563501135
+                  ],
+                  "mean_delta": -0.0407266303
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    6.906862859e-10,
+                    1.889931166e-06
+                  ],
+                  "mean_delta": 6.30548833e-07
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    2.67625877e-09
+                  ],
+                  "mean_delta": 8.920863307e-10
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.05092563792,
+                    -0.01548499634
+                  ],
+                  "mean_delta": -0.02860851139
+                },
+                "TV": {
+                  "ci95": [
+                    -0.09089006864,
+                    -0.006563501135
+                  ],
+                  "mean_delta": -0.04072663007
+                }
+              }
+            },
+            "pairs": 3,
+            "persons": 3
+          },
+          "Pre->Post_1-3M": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Pre->Post_1M-": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Pre->Post_6M+": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Pre->Pre": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "adjacent": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.07367319555,
+                  "mean": 0.710856396,
+                  "mean_ci95": [
+                    0.685072375,
+                    0.7360743436
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1119456741,
+                    -0.03554319246
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.07096626215,
+                  "mean": 0.7162980246,
+                  "mean_ci95": [
+                    0.6826887004,
+                    0.7490223409
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1129999898,
+                    -0.02904578757
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.09773952874,
+                  "mean": 0.6867900628,
+                  "mean_ci95": [
+                    0.6577766944,
+                    0.7154080723
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1392372792,
+                    -0.05770541587
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.09543176752,
+                  "mean": 0.6918325192,
+                  "mean_ci95": [
+                    0.6541416454,
+                    0.7284719
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1415343749,
+                    -0.05175068889
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1061815928,
+                  "mean": 0.6783479987,
+                  "mean_ci95": [
+                    0.6460245195,
+                    0.7099006744
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1474975258,
+                    -0.06762102565
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1038197405,
+                  "mean": 0.6834445463,
+                  "mean_ci95": [
+                    0.6401416763,
+                    0.724099152
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1490618408,
+                    -0.06157212822
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1061815928,
+                  "mean": 0.6783479987,
+                  "mean_ci95": [
+                    0.6460245195,
+                    0.7099006744
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1474975258,
+                    -0.06762102565
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1038197405,
+                  "mean": 0.6834445463,
+                  "mean_ci95": [
+                    0.6401416763,
+                    0.724099152
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1490618408,
+                    -0.06157212822
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7845295915,
+                  "mean_ci95": [
+                    0.731737335,
+                    0.835032378
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7872642868,
+                  "mean_ci95": [
+                    0.7263230635,
+                    0.8454128151
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.02495398798,
+                  "mean": 0.7595756036,
+                  "mean_ci95": [
+                    0.7384433684,
+                    0.7810534664
+                  ],
+                  "paired_delta_ci95": [
+                    -0.08293379154,
+                    0.03560684394
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.01341394489,
+                  "mean": 0.7738503419,
+                  "mean_ci95": [
+                    0.7478801473,
+                    0.8000580647
+                  ],
+                  "paired_delta_ci95": [
+                    -0.08133134549,
+                    0.0570914835
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.05547668118,
+                  "mean": 0.7290529104,
+                  "mean_ci95": [
+                    0.7002123476,
+                    0.7577420605
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1168112138,
+                    0.008050221299
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.04558215137,
+                  "mean": 0.7416821354,
+                  "mean_ci95": [
+                    0.706632004,
+                    0.7759049471
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1158072329,
+                    0.02544444865
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03239996668,
+                    -0.01639809349
+                  ],
+                  "mean_delta": -0.02406633318
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03572768923,
+                    -0.01378204791
+                  ],
+                  "mean_delta": -0.02446550536
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.01440504658,
+                    -0.002958026271
+                  ],
+                  "mean_delta": -0.008442064106
+                },
+                "TV": {
+                  "ci95": [
+                    -0.01673249193,
+                    -0.001041488308
+                  ],
+                  "mean_delta": -0.008387972946
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04225830126,
+                    -0.01956431037
+                  ],
+                  "mean_delta": -0.0305226932
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04830481309,
+                    -0.01707812923
+                  ],
+                  "mean_delta": -0.03216820648
+                }
+              }
+            },
+            "pairs": 61,
+            "persons": 42
+          },
+          "all_ordered": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.08862732597,
+                  "mean": 0.7162439151,
+                  "mean_ci95": [
+                    0.6914089586,
+                    0.7402634728
+                  ],
+                  "paired_delta_ci95": [
+                    -0.126355358,
+                    -0.05074753177
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.08553439553,
+                  "mean": 0.7219879503,
+                  "mean_ci95": [
+                    0.689514696,
+                    0.7528725921
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1276287871,
+                    -0.04362338998
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1126256939,
+                  "mean": 0.6922455471,
+                  "mean_ci95": [
+                    0.6638654678,
+                    0.7200836345
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1533725754,
+                    -0.07266322559
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1103230121,
+                  "mean": 0.6971993337,
+                  "mean_ci95": [
+                    0.6597277805,
+                    0.7329093226
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1561686424,
+                    -0.06639451725
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1203133893,
+                  "mean": 0.6845578517,
+                  "mean_ci95": [
+                    0.6530804088,
+                    0.7150538286
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1609314961,
+                    -0.0816635233
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1189781372,
+                  "mean": 0.6885442086,
+                  "mean_ci95": [
+                    0.6461401943,
+                    0.7283430057
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1641589643,
+                    -0.07683864524
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1203133893,
+                  "mean": 0.6845578517,
+                  "mean_ci95": [
+                    0.6530804088,
+                    0.7150538286
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1609314961,
+                    -0.0816635233
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1189781372,
+                  "mean": 0.6885442086,
+                  "mean_ci95": [
+                    0.6461401943,
+                    0.7283430057
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1641589643,
+                    -0.07683864524
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8048712411,
+                  "mean_ci95": [
+                    0.75476557,
+                    0.8520361693
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8075223458,
+                  "mean_ci95": [
+                    0.7493172619,
+                    0.8614651329
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.0465005792,
+                  "mean": 0.7583706619,
+                  "mean_ci95": [
+                    0.7375702703,
+                    0.7798502435
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1020234834,
+                    0.01152876237
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.03579334718,
+                  "mean": 0.7717289986,
+                  "mean_ci95": [
+                    0.745743455,
+                    0.79794274
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1009352315,
+                    0.03248101803
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.07626361304,
+                  "mean": 0.728607628,
+                  "mean_ci95": [
+                    0.6996565319,
+                    0.7570533911
+                  ],
+                  "paired_delta_ci95": [
+                    -0.134519246,
+                    -0.01586620847
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.06727511904,
+                  "mean": 0.7402472268,
+                  "mean_ci95": [
+                    0.7053305253,
+                    0.7744814341
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1344029243,
+                    0.001912655833
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03260349914,
+                    -0.01607942611
+                  ],
+                  "mean_delta": -0.02399836797
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03649768168,
+                    -0.01367810372
+                  ],
+                  "mean_delta": -0.02478861652
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.01343950749,
+                    -0.002531653986
+                  ],
+                  "mean_delta": -0.007687695398
+                },
+                "TV": {
+                  "ci95": [
+                    -0.01677856531,
+                    -0.001709320748
+                  ],
+                  "mean_delta": -0.008655125179
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04151222201,
+                    -0.01880672067
+                  ],
+                  "mean_delta": -0.02976303383
+                },
+                "TV": {
+                  "ci95": [
+                    -0.04762832707,
+                    -0.01644415927
+                  ],
+                  "mean_delta": -0.03148177186
+                }
+              }
+            },
+            "pairs": 86,
+            "persons": 42
+          }
+        },
+        "ordered_pairs": 86,
+        "outer_people": 42,
+        "outer_selections": {
+          "long": {
+            "0.09902102579427789": 42
+          },
+          "pooled": {
+            "0.09902102579427789": 42
+          },
+          "pooled_fallback_folds": {
+            "long": 0,
+            "short": 42
+          },
+          "short": {
+            "0.09902102579427789": 42
+          }
+        },
+        "pairs_without_training_day_anchor": 0
+      },
+      "Oral": {
+        "adjacent_pairs": 99,
+        "audit": {
+          "all_zero_taxa_retained": 1377,
+          "distinct_people_before_filter": 109,
+          "eligible_cohorts": {
+            "Cohort1": 57,
+            "Cohort2": 95
+          },
+          "eligible_days": {
+            "14.0": 29,
+            "180.0": 10,
+            "3.0": 36,
+            "30.0": 20,
+            "365.0": 9,
+            "7.0": 41,
+            "730.0": 1,
+            "90.0": 6
+          },
+          "eligible_people": 53,
+          "eligible_specimens": 152,
+          "eligible_stage_counts": {
+            "Post_1-3M": 26,
+            "Post_1M-": 106,
+            "Post_6M+": 20
+          },
+          "header_matches": 246,
+          "healthy_excluded": 18,
+          "metadata_rows": 246,
+          "missing_patient": 0,
+          "pre_missing_day": 47,
+          "preclosure_mass_range": [
+            0.999973,
+            1.000029
+          ],
+          "source_cohorts": {
+            "Cohort1": 79,
+            "Cohort2": 167
+          },
+          "source_days": {
+            "14.0": 30,
+            "180.0": 14,
+            "3.0": 44,
+            "30.0": 21,
+            "365.0": 13,
+            "7.0": 45,
+            "730.0": 6,
+            "90.0": 8,
+            "missing": 65
+          },
+          "source_groups": {
+            "Healthy": 18,
+            "Post_1-3M": 29,
+            "Post_1M-": 119,
+            "Post_6M+": 33,
+            "Pre": 47
+          },
+          "taxa": 2353,
+          "without_numeric_day": 65,
+          "zero_mass_specimens": 0
+        },
+        "benchmarks": {
+          "Post_1-3M->Post_1-3M": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.03914376276,
+                  "mean": 0.5569806825,
+                  "mean_ci95": [
+                    0.5452244579,
+                    0.5687369071
+                  ],
+                  "paired_delta_ci95": [
+                    0.02962536516,
+                    0.04866216036
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.06640322023,
+                  "mean": 0.6004691461,
+                  "mean_ci95": [
+                    0.5692264327,
+                    0.6317118595
+                  ],
+                  "paired_delta_ci95": [
+                    0.02208693087,
+                    0.1107195096
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.02225113376,
+                  "mean": 0.5400880535,
+                  "mean_ci95": [
+                    0.5245571735,
+                    0.5556189335
+                  ],
+                  "paired_delta_ci95": [
+                    0.008958080766,
+                    0.03554418675
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.05071582976,
+                  "mean": 0.5847817556,
+                  "mean_ci95": [
+                    0.5462733935,
+                    0.6232901177
+                  ],
+                  "paired_delta_ci95": [
+                    -0.0008661083204,
+                    0.1022977678
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.02337232262,
+                  "mean": 0.5412092424,
+                  "mean_ci95": [
+                    0.5260476158,
+                    0.5563708689
+                  ],
+                  "paired_delta_ci95": [
+                    0.010448523,
+                    0.03629612224
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0509539076,
+                  "mean": 0.5850198335,
+                  "mean_ci95": [
+                    0.5465690024,
+                    0.6234706645
+                  ],
+                  "paired_delta_ci95": [
+                    -0.0005704994137,
+                    0.1024783146
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.02337232262,
+                  "mean": 0.5412092424,
+                  "mean_ci95": [
+                    0.5260476158,
+                    0.5563708689
+                  ],
+                  "paired_delta_ci95": [
+                    0.010448523,
+                    0.03629612224
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0509539076,
+                  "mean": 0.5850198335,
+                  "mean_ci95": [
+                    0.5465690024,
+                    0.6234706645
+                  ],
+                  "paired_delta_ci95": [
+                    -0.0005704994137,
+                    0.1024783146
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.5178369197,
+                  "mean_ci95": [
+                    0.5155990928,
+                    0.5200747467
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.5340659259,
+                  "mean_ci95": [
+                    0.5209923499,
+                    0.5471395018
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.04094401822,
+                  "mean": 0.558780938,
+                  "mean_ci95": [
+                    0.547457982,
+                    0.5701038939
+                  ],
+                  "paired_delta_ci95": [
+                    0.03185888921,
+                    0.05002914724
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.06748843833,
+                  "mean": 0.6015543642,
+                  "mean_ci95": [
+                    0.5705996738,
+                    0.6325090546
+                  ],
+                  "paired_delta_ci95": [
+                    0.02346017198,
+                    0.1115167047
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.02424133896,
+                  "mean": 0.5420782587,
+                  "mean_ci95": [
+                    0.5271100476,
+                    0.5570464698
+                  ],
+                  "paired_delta_ci95": [
+                    0.01151095487,
+                    0.03697172305
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.05176116262,
+                  "mean": 0.5858270885,
+                  "mean_ci95": [
+                    0.5475772556,
+                    0.6240769213
+                  ],
+                  "paired_delta_ci95": [
+                    0.0004377538297,
+                    0.1030845714
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.02066728439,
+                    -0.01311797361
+                  ],
+                  "mean_delta": -0.016892629
+                },
+                "TV": {
+                  "ci95": [
+                    -0.02295303919,
+                    -0.008421741759
+                  ],
+                  "mean_delta": -0.01568739048
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0007519354878,
+                    0.001490442237
+                  ],
+                  "mean_delta": 0.001121188862
+                },
+                "TV": {
+                  "ci95": [
+                    0.0001805467773,
+                    0.0002956089067
+                  ],
+                  "mean_delta": 0.000238077842
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.02034793433,
+                    -0.01305742419
+                  ],
+                  "mean_delta": -0.01670267926
+                },
+                "TV": {
+                  "ci95": [
+                    -0.02302241815,
+                    -0.008432133271
+                  ],
+                  "mean_delta": -0.01572727571
+                }
+              }
+            },
+            "pairs": 2,
+            "persons": 2
+          },
+          "Post_1-3M->Post_6M+": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.116687941,
+                  "mean": 0.5220235989,
+                  "mean_ci95": [
+                    0.4479778592,
+                    0.5813699272
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2667737942,
+                    0.02181388216
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1188640772,
+                  "mean": 0.5277729069,
+                  "mean_ci95": [
+                    0.4479868018,
+                    0.5772471301
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2751257472,
+                    0.04127788033
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1347217215,
+                  "mean": 0.5039898184,
+                  "mean_ci95": [
+                    0.410598512,
+                    0.5646305975
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2831542839,
+                    0.007004027103
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1310170502,
+                  "mean": 0.5156199338,
+                  "mean_ci95": [
+                    0.4191358832,
+                    0.574060741
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2843505823,
+                    0.0281889928
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1347196962,
+                  "mean": 0.5039918436,
+                  "mean_ci95": [
+                    0.4106000393,
+                    0.5646323077
+                  ],
+                  "paired_delta_ci95": [
+                    -0.283153438,
+                    0.007006523642
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1310171852,
+                  "mean": 0.5156197989,
+                  "mean_ci95": [
+                    0.4191359188,
+                    0.5740605855
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2843507314,
+                    0.0281890452
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1347196962,
+                  "mean": 0.5039918436,
+                  "mean_ci95": [
+                    0.4106000393,
+                    0.5646323077
+                  ],
+                  "paired_delta_ci95": [
+                    -0.283153438,
+                    0.007006523642
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1310171852,
+                  "mean": 0.5156197989,
+                  "mean_ci95": [
+                    0.4191359188,
+                    0.5740605855
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2843507314,
+                    0.0281890452
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6387115399,
+                  "mean_ci95": [
+                    0.4657780236,
+                    0.8116450562
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.646636984,
+                  "mean_ci95": [
+                    0.4625994109,
+                    0.8306745572
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1166855249,
+                  "mean": 0.5220260149,
+                  "mean_ci95": [
+                    0.4479792159,
+                    0.5813725352
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2667730831,
+                    0.02181781035
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1188638714,
+                  "mean": 0.5277731126,
+                  "mean_ci95": [
+                    0.4479869269,
+                    0.5772475986
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2751256629,
+                    0.0412781342
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1347193183,
+                  "mean": 0.5039922216,
+                  "mean_ci95": [
+                    0.4106000836,
+                    0.5646330267
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2831534299,
+                    0.007007563613
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1310168737,
+                  "mean": 0.5156201103,
+                  "mean_ci95": [
+                    0.4191360014,
+                    0.5740608811
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2843504712,
+                    0.02818915369
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04022491273,
+                    0.001181474116
+                  ],
+                  "mean_delta": -0.01803378051
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03486062782,
+                    0.01171712432
+                  ],
+                  "mean_delta": -0.01215297304
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -5.260349494e-08,
+                    4.916003953e-06
+                  ],
+                  "mean_delta": 2.025216343e-06
+                },
+                "TV": {
+                  "ci95": [
+                    -4.963547807e-07,
+                    7.942826683e-08
+                  ],
+                  "mean_delta": -1.349574179e-07
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04022511475,
+                    0.001181525284
+                  ],
+                  "mean_delta": -0.01803379337
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03486070444,
+                    0.01171714822
+                  ],
+                  "mean_delta": -0.01215300233
+                }
+              }
+            },
+            "pairs": 8,
+            "persons": 5
+          },
+          "Post_1M-->Post_1-3M": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2793393601,
+                  "mean": 0.5530647704,
+                  "mean_ci95": [
+                    0.5107848274,
+                    0.6021159825
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3297861996,
+                    -0.2280047232
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2911355315,
+                  "mean": 0.5611396397,
+                  "mean_ci95": [
+                    0.5183516359,
+                    0.6105445289
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3462423371,
+                    -0.2351559593
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.3027210232,
+                  "mean": 0.5296831073,
+                  "mean_ci95": [
+                    0.485698624,
+                    0.5811823259
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3569775118,
+                    -0.246487509
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.3125674341,
+                  "mean": 0.5397077371,
+                  "mean_ci95": [
+                    0.4944151566,
+                    0.5921955042
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3707061039,
+                    -0.2532616563
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.311330219,
+                  "mean": 0.5210739114,
+                  "mean_ci95": [
+                    0.4751998916,
+                    0.5734423819
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3682260948,
+                    -0.2531164346
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.3193719972,
+                  "mean": 0.532903174,
+                  "mean_ci95": [
+                    0.4866821747,
+                    0.5855134691
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3793608952,
+                    -0.2587425968
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.311330219,
+                  "mean": 0.5210739114,
+                  "mean_ci95": [
+                    0.4751998916,
+                    0.5734423819
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3682260948,
+                    -0.2531164346
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.3193719972,
+                  "mean": 0.532903174,
+                  "mean_ci95": [
+                    0.4866821747,
+                    0.5855134691
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3793608952,
+                    -0.2587425968
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8324041305,
+                  "mean_ci95": [
+                    0.7899051282,
+                    0.872843018
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8522751712,
+                  "mean_ci95": [
+                    0.8086341882,
+                    0.8932072194
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2838853787,
+                  "mean": 0.5485187517,
+                  "mean_ci95": [
+                    0.5045094812,
+                    0.5978419415
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3395382998,
+                    -0.2276773915
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.295946015,
+                  "mean": 0.5563291562,
+                  "mean_ci95": [
+                    0.5113657493,
+                    0.6072091112
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3555779743,
+                    -0.2349004834
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.310005406,
+                  "mean": 0.5223987245,
+                  "mean_ci95": [
+                    0.4753331199,
+                    0.5753143405
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3698503635,
+                    -0.2488575578
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.316733172,
+                  "mean": 0.5355419993,
+                  "mean_ci95": [
+                    0.4879524095,
+                    0.5889237103
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3803385881,
+                    -0.2528074734
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03455234534,
+                    -0.01308630889
+                  ],
+                  "mean_delta": -0.02338166307
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03577887711,
+                    -0.00853506759
+                  ],
+                  "mean_delta": -0.02143190261
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.01317185377,
+                    -0.004624534689
+                  ],
+                  "mean_delta": -0.00860919589
+                },
+                "TV": {
+                  "ci95": [
+                    -0.0113956414,
+                    -0.002842071118
+                  ],
+                  "mean_delta": -0.006804563083
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.0386598473,
+                    -0.01447150021
+                  ],
+                  "mean_delta": -0.02612002724
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03714607424,
+                    -0.006057524898
+                  ],
+                  "mean_delta": -0.020787157
+                }
+              }
+            },
+            "pairs": 54,
+            "persons": 24
+          },
+          "Post_1M-->Post_1M-": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.03013038534,
+                  "mean": 0.6431317645,
+                  "mean_ci95": [
+                    0.5949513107,
+                    0.68949156
+                  ],
+                  "paired_delta_ci95": [
+                    -0.05423156052,
+                    -0.00690185753
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.03121026242,
+                  "mean": 0.6628245681,
+                  "mean_ci95": [
+                    0.6082473506,
+                    0.7153009886
+                  ],
+                  "paired_delta_ci95": [
+                    -0.05191875814,
+                    -0.01053165118
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.04187688835,
+                  "mean": 0.6313852615,
+                  "mean_ci95": [
+                    0.5802298965,
+                    0.6803579713
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06566189022,
+                    -0.01852181171
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.04087753583,
+                  "mean": 0.6531572947,
+                  "mean_ci95": [
+                    0.5979081358,
+                    0.7060632292
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06198945492,
+                    -0.01929566179
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.05131483362,
+                  "mean": 0.6219473163,
+                  "mean_ci95": [
+                    0.5690406017,
+                    0.6727521882
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07384967905,
+                    -0.028762864
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.0474561465,
+                  "mean": 0.646578684,
+                  "mean_ci95": [
+                    0.5899687762,
+                    0.7008189225
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06793255164,
+                    -0.02663884931
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.05131483362,
+                  "mean": 0.6219473163,
+                  "mean_ci95": [
+                    0.5690406017,
+                    0.6727521882
+                  ],
+                  "paired_delta_ci95": [
+                    -0.07384967905,
+                    -0.028762864
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.0474561465,
+                  "mean": 0.646578684,
+                  "mean_ci95": [
+                    0.5899687762,
+                    0.7008189225
+                  ],
+                  "paired_delta_ci95": [
+                    -0.06793255164,
+                    -0.02663884931
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6732621499,
+                  "mean_ci95": [
+                    0.6109573141,
+                    0.7321969788
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6940348305,
+                  "mean_ci95": [
+                    0.6306831179,
+                    0.7545807408
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.04794768981,
+                  "mean": 0.7212098397,
+                  "mean_ci95": [
+                    0.6875976926,
+                    0.7540872574
+                  ],
+                  "paired_delta_ci95": [
+                    -0.002211705665,
+                    0.09775647733
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.06052864221,
+                  "mean": 0.7545634727,
+                  "mean_ci95": [
+                    0.7190284231,
+                    0.7893906292
+                  ],
+                  "paired_delta_ci95": [
+                    0.008693687405,
+                    0.1131542215
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.02936219811,
+                  "mean": 0.702624348,
+                  "mean_ci95": [
+                    0.665651033,
+                    0.7397346938
+                  ],
+                  "paired_delta_ci95": [
+                    -0.01993526407,
+                    0.07802940225
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.04014653172,
+                  "mean": 0.7341813622,
+                  "mean_ci95": [
+                    0.6952942209,
+                    0.7720282487
+                  ],
+                  "paired_delta_ci95": [
+                    -0.01170423355,
+                    0.09313766656
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.0164607524,
+                    -0.006825518018
+                  ],
+                  "mean_delta": -0.01174650301
+                },
+                "TV": {
+                  "ci95": [
+                    -0.01386926822,
+                    -0.005452452389
+                  ],
+                  "mean_delta": -0.009667273413
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.01431324256,
+                    -0.004391928728
+                  ],
+                  "mean_delta": -0.009437945263
+                },
+                "TV": {
+                  "ci95": [
+                    -0.01163285358,
+                    -0.001425150035
+                  ],
+                  "mean_delta": -0.006578610665
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.02730659744,
+                    -0.009920052982
+                  ],
+                  "mean_delta": -0.0185854917
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03013197986,
+                    -0.01078441969
+                  ],
+                  "mean_delta": -0.02038211049
+                }
+              }
+            },
+            "pairs": 70,
+            "persons": 38
+          },
+          "Post_1M-->Post_6M+": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2654983038,
+                  "mean": 0.4516702626,
+                  "mean_ci95": [
+                    0.4156967852,
+                    0.4880533003
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3163858044,
+                    -0.2124806716
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2799953016,
+                  "mean": 0.4483086344,
+                  "mean_ci95": [
+                    0.4066998527,
+                    0.4894993926
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3376739966,
+                    -0.220194809
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2965984152,
+                  "mean": 0.4205701512,
+                  "mean_ci95": [
+                    0.3804091397,
+                    0.4623125718
+                  ],
+                  "paired_delta_ci95": [
+                    -0.354613388,
+                    -0.2367019013
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.3020008577,
+                  "mean": 0.4263030783,
+                  "mean_ci95": [
+                    0.3799172052,
+                    0.4735509069
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3668535613,
+                    -0.2336306441
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.296597894,
+                  "mean": 0.4205706724,
+                  "mean_ci95": [
+                    0.3804094052,
+                    0.4623142201
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3546133771,
+                    -0.2367009643
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.3020008573,
+                  "mean": 0.4263030787,
+                  "mean_ci95": [
+                    0.3799172052,
+                    0.4735509079
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3668535613,
+                    -0.2336306423
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.296597894,
+                  "mean": 0.4205706724,
+                  "mean_ci95": [
+                    0.3804094052,
+                    0.4623142201
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3546133771,
+                    -0.2367009643
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.3020008573,
+                  "mean": 0.4263030787,
+                  "mean_ci95": [
+                    0.3799172052,
+                    0.4735509079
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3668535613,
+                    -0.2336306423
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7171685664,
+                  "mean_ci95": [
+                    0.6576698299,
+                    0.7788657099
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.728303936,
+                  "mean_ci95": [
+                    0.6663295005,
+                    0.7922113261
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.2654977801,
+                  "mean": 0.4516707863,
+                  "mean_ci95": [
+                    0.4156970519,
+                    0.4880540504
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3163852707,
+                    -0.2124800013
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.2799952981,
+                  "mean": 0.4483086379,
+                  "mean_ci95": [
+                    0.4066998534,
+                    0.4894993985
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3376739921,
+                    -0.2201948048
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.296597892,
+                  "mean": 0.4205706744,
+                  "mean_ci95": [
+                    0.3804094071,
+                    0.4623142236
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3546133751,
+                    -0.2367009626
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.302000856,
+                  "mean": 0.42630308,
+                  "mean_ci95": [
+                    0.3799172044,
+                    0.4735509096
+                  ],
+                  "paired_delta_ci95": [
+                    -0.3668535585,
+                    -0.2336306387
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04199104618,
+                    -0.02012502286
+                  ],
+                  "mean_delta": -0.03110011138
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03316630322,
+                    -0.01044027115
+                  ],
+                  "mean_delta": -0.02200555608
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    1.327204e-08,
+                    1.236625451e-06
+                  ],
+                  "mean_delta": 5.211831848e-07
+                },
+                "TV": {
+                  "ci95": [
+                    -9.991253199e-10,
+                    1.888939666e-09
+                  ],
+                  "mean_delta": 4.278650898e-10
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.04199104571,
+                    -0.02012504094
+                  ],
+                  "mean_delta": -0.03110011187
+                },
+                "TV": {
+                  "ci95": [
+                    -0.03316630493,
+                    -0.01044027232
+                  ],
+                  "mean_delta": -0.02200555782
+                }
+              }
+            },
+            "pairs": 29,
+            "persons": 17
+          },
+          "Post_6M+->Post_6M+": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1025641198,
+                  "mean": 0.6732781825,
+                  "mean_ci95": [
+                    0.5005673705,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2051282395,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1234681955,
+                  "mean": 0.6790704427,
+                  "mean_ci95": [
+                    0.4929039899,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    -0.246936391,
+                    0.0
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1215021875,
+                  "mean": 0.6543401148,
+                  "mean_ci95": [
+                    0.462691235,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    -0.243004375,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1491829724,
+                  "mean": 0.6533556657,
+                  "mean_ci95": [
+                    0.441474436,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2983659449,
+                    0.0
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1215021801,
+                  "mean": 0.6543401221,
+                  "mean_ci95": [
+                    0.4626912498,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2430043603,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1491829731,
+                  "mean": 0.6533556651,
+                  "mean_ci95": [
+                    0.4414744348,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2983659461,
+                    0.0
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1215021801,
+                  "mean": 0.6543401221,
+                  "mean_ci95": [
+                    0.4626912498,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2430043603,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1491829731,
+                  "mean": 0.6533556651,
+                  "mean_ci95": [
+                    0.4414744348,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2983659461,
+                    0.0
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7758423023,
+                  "mean_ci95": [
+                    0.7056956101,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.8025386382,
+                  "mean_ci95": [
+                    0.7398403809,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1025641126,
+                  "mean": 0.6732781896,
+                  "mean_ci95": [
+                    0.5005673848,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2051282253,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1234681963,
+                  "mean": 0.6790704419,
+                  "mean_ci95": [
+                    0.4929039884,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2469363925,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1215021798,
+                  "mean": 0.6543401224,
+                  "mean_ci95": [
+                    0.4626912504,
+                    0.8459889945
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2430043597,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1491829737,
+                  "mean": 0.6533556645,
+                  "mean_ci95": [
+                    0.4414744336,
+                    0.8652368954
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2983659474,
+                    0.0
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.0378761355,
+                    0.0
+                  ],
+                  "mean_delta": -0.01893806775
+                },
+                "TV": {
+                  "ci95": [
+                    -0.05142955388,
+                    0.0
+                  ],
+                  "mean_delta": -0.02571477694
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    1.475177258e-08
+                  ],
+                  "mean_delta": 7.375886291e-09
+                },
+                "TV": {
+                  "ci95": [
+                    -1.255022919e-09,
+                    0.0
+                  ],
+                  "mean_delta": -6.275114595e-10
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.0378761344,
+                    0.0
+                  ],
+                  "mean_delta": -0.0189380672
+                },
+                "TV": {
+                  "ci95": [
+                    -0.05142955484,
+                    0.0
+                  ],
+                  "mean_delta": -0.02571477742
+                }
+              }
+            },
+            "pairs": 2,
+            "persons": 2
+          },
+          "Pre->Post_1-3M": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Pre->Post_1M-": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Pre->Post_6M+": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "Pre->Pre": {
+            "metrics": {},
+            "pairs": 0,
+            "persons": 0,
+            "status": "support <2: no individual scores or bootstrap interval released"
+          },
+          "adjacent": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1218723967,
+                  "mean": 0.5643607694,
+                  "mean_ci95": [
+                    0.5263130149,
+                    0.6031387453
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1637847488,
+                    -0.08232983566
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1288534414,
+                  "mean": 0.5703828914,
+                  "mean_ci95": [
+                    0.5299218738,
+                    0.6123458835
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1726293634,
+                    -0.08697195409
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1414605242,
+                  "mean": 0.5447726419,
+                  "mean_ci95": [
+                    0.5043113842,
+                    0.5867256362
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1871446743,
+                    -0.09911268697
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1444815405,
+                  "mean": 0.5547547923,
+                  "mean_ci95": [
+                    0.5129104748,
+                    0.5980121719
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1917322235,
+                    -0.1004689862
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1491966297,
+                  "mean": 0.5370365364,
+                  "mean_ci95": [
+                    0.4961175293,
+                    0.5797058002
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1948463683,
+                    -0.1070768308
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1499612401,
+                  "mean": 0.5492750927,
+                  "mean_ci95": [
+                    0.5068997885,
+                    0.5930128123
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1973478376,
+                    -0.1061219961
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1491966297,
+                  "mean": 0.5370365364,
+                  "mean_ci95": [
+                    0.4961175293,
+                    0.5797058002
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1948463683,
+                    -0.1070768308
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1499612401,
+                  "mean": 0.5492750927,
+                  "mean_ci95": [
+                    0.5068997885,
+                    0.5930128123
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1973478376,
+                    -0.1061219961
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6862331661,
+                  "mean_ci95": [
+                    0.6402709937,
+                    0.7322517615
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.6992363328,
+                  "mean_ci95": [
+                    0.6530360917,
+                    0.7452304363
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.0714573839,
+                  "mean": 0.6147757822,
+                  "mean_ci95": [
+                    0.5751024433,
+                    0.6538606025
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1269210765,
+                    -0.0174304389
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.06882288484,
+                  "mean": 0.6304134479,
+                  "mean_ci95": [
+                    0.5876139248,
+                    0.673332379
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1278517951,
+                    -0.01079270826
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.09611476694,
+                  "mean": 0.5901183992,
+                  "mean_ci95": [
+                    0.5471437659,
+                    0.6327903121
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1544438057,
+                    -0.0399732559
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.09042141191,
+                  "mean": 0.6088149209,
+                  "mean_ci95": [
+                    0.5637156793,
+                    0.6535249362
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1517614723,
+                    -0.03089256393
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.02513902463,
+                    -0.01427422604
+                  ],
+                  "mean_delta": -0.01958812749
+                },
+                "TV": {
+                  "ci95": [
+                    -0.02101169455,
+                    -0.01056555138
+                  ],
+                  "mean_delta": -0.01562809908
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.01111551444,
+                    -0.004482616355
+                  ],
+                  "mean_delta": -0.007736105519
+                },
+                "TV": {
+                  "ci95": [
+                    -0.009072441844,
+                    -0.002098184511
+                  ],
+                  "mean_delta": -0.005479699572
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03144817453,
+                    -0.01785562241
+                  ],
+                  "mean_delta": -0.02465738303
+                },
+                "TV": {
+                  "ci95": [
+                    -0.02864997135,
+                    -0.01495384212
+                  ],
+                  "mean_delta": -0.02159852707
+                }
+              }
+            },
+            "pairs": 99,
+            "persons": 53
+          },
+          "all_ordered": {
+            "metrics": {
+              "Arith_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1535857571,
+                  "mean": 0.5631254206,
+                  "mean_ci95": [
+                    0.5255526238,
+                    0.6010266758
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1947612575,
+                    -0.1145385375
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1623083848,
+                  "mean": 0.5700063619,
+                  "mean_ci95": [
+                    0.5299050608,
+                    0.6112606982
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2054802304,
+                    -0.1215304162
+                  ]
+                }
+              },
+              "Arith_SphAnchor": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1744953616,
+                  "mean": 0.542215816,
+                  "mean_ci95": [
+                    0.5023239302,
+                    0.5834544311
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2190506136,
+                    -0.1328215897
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1798191274,
+                  "mean": 0.5524956193,
+                  "mean_ci95": [
+                    0.5115544602,
+                    0.5950236182
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2258794642,
+                    -0.1368757351
+                  ]
+                }
+              },
+              "FR_OU_dual_regime": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1820161428,
+                  "mean": 0.5346950348,
+                  "mean_ci95": [
+                    0.4944854605,
+                    0.5763342469
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2266897625,
+                    -0.1399294593
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1854180615,
+                  "mean": 0.5468966852,
+                  "mean_ci95": [
+                    0.5055547243,
+                    0.5894844231
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2319185387,
+                    -0.1425579156
+                  ]
+                }
+              },
+              "FR_OU_pooled": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1820161428,
+                  "mean": 0.5346950348,
+                  "mean_ci95": [
+                    0.4944854605,
+                    0.5763342469
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2266897625,
+                    -0.1399294593
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1854180615,
+                  "mean": 0.5468966852,
+                  "mean_ci95": [
+                    0.5055547243,
+                    0.5894844231
+                  ],
+                  "paired_delta_ci95": [
+                    -0.2319185387,
+                    -0.1425579156
+                  ]
+                }
+              },
+              "LOCF": {
+                "Hellinger": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7167111776,
+                  "mean_ci95": [
+                    0.6716840309,
+                    0.7604742812
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": 0.0,
+                  "mean": 0.7323147467,
+                  "mean_ci95": [
+                    0.6868578671,
+                    0.776323401
+                  ],
+                  "paired_delta_ci95": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "Pop_Euclidean": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1162697404,
+                  "mean": 0.6004414372,
+                  "mean_ci95": [
+                    0.5607514466,
+                    0.6391700171
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1697388236,
+                    -0.06414717119
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1179525649,
+                  "mean": 0.6143621817,
+                  "mean_ci95": [
+                    0.5717266418,
+                    0.6565036415
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1746059677,
+                    -0.06215827879
+                  ]
+                }
+              },
+              "Pop_Spherical": {
+                "Hellinger": {
+                  "delta_vs_LOCF": -0.1413430196,
+                  "mean": 0.575368158,
+                  "mean_ci95": [
+                    0.5329777215,
+                    0.6173587219
+                  ],
+                  "paired_delta_ci95": [
+                    -0.197256432,
+                    -0.0871172207
+                  ]
+                },
+                "TV": {
+                  "delta_vs_LOCF": -0.1397170178,
+                  "mean": 0.5925977288,
+                  "mean_ci95": [
+                    0.5481022792,
+                    0.6365593785
+                  ],
+                  "paired_delta_ci95": [
+                    -0.1985708359,
+                    -0.08206465526
+                  ]
+                }
+              }
+            },
+            "paired_contrasts": {
+              "Arith_SphAnchor minus Arith_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.02677506534,
+                    -0.01517573324
+                  ],
+                  "mean_delta": -0.02090960453
+                },
+                "TV": {
+                  "ci95": [
+                    -0.0235934336,
+                    -0.01179642912
+                  ],
+                  "mean_delta": -0.01751074261
+                }
+              },
+              "FR_OU_dual_regime minus Arith_SphAnchor": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.01056883937,
+                    -0.004632192776
+                  ],
+                  "mean_delta": -0.007520781209
+                },
+                "TV": {
+                  "ci95": [
+                    -0.008847175701,
+                    -0.002580289385
+                  ],
+                  "mean_delta": -0.005598934047
+                }
+              },
+              "FR_OU_dual_regime minus FR_OU_pooled": {
+                "Hellinger": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                },
+                "TV": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mean_delta": 0.0
+                }
+              },
+              "Pop_Spherical minus Pop_Euclidean": {
+                "Hellinger": {
+                  "ci95": [
+                    -0.03196037555,
+                    -0.01820220458
+                  ],
+                  "mean_delta": -0.0250732792
+                },
+                "TV": {
+                  "ci95": [
+                    -0.0291403071,
+                    -0.01473306781
+                  ],
+                  "mean_delta": -0.02176445291
+                }
+              }
+            },
+            "pairs": 165,
+            "persons": 53
+          }
+        },
+        "ordered_pairs": 165,
+        "outer_people": 53,
+        "outer_selections": {
+          "long": {
+            "0.09902102579427789": 53
+          },
+          "pooled": {
+            "0.09902102579427789": 53
+          },
+          "pooled_fallback_folds": {
+            "long": 0,
+            "short": 53
+          },
+          "short": {
+            "0.09902102579427789": 53
+          }
+        },
+        "pairs_without_training_day_anchor": 1
+      }
+    },
+    "source": "https://doi.org/10.5281/zenodo.22580950"
+  }
+}

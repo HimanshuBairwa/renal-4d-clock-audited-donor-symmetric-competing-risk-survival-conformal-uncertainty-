@@ -1,0 +1,50 @@
+query_id,date,provider,operation,exact_query_or_identifiers,limit,reported_hits,returned_records_or_state,note
+Q01,2026-11-14,EuropePMC,core_search,(TITLE_ABS:"kidney transplant" OR TITLE_ABS:"renal transplant") AND (TITLE_ABS:"extracellular vesicle" OR TITLE_ABS:exosomal) AND FIRST_PDATE:[2024-01-01 TO 2026-11-14],20,11,11,Narrow recentEVquery;not exhaustive
+Q02,2026-11-14,EuropePMC,core_search,(TITLE_ABS:"kidney transplant" OR TITLE_ABS:"renal transplant") AND TITLE_ABS:complement AND FIRST_PDATE:[2024-01-01 TO 2026-11-14],20,171,20,Onlyfirstpage retrieved
+Q03,2026-11-14,EuropePMC,core_search,TITLE_ABS:"kidney transplant" AND (TITLE_ABS:"machine learning" OR TITLE_ABS:calibration OR TITLE_ABS:multimodal) AND FIRST_PDATE:[2024-01-01 TO 2026-11-14],20,224,20,Onlyfirstpage retrieved
+Q04,2026-11-14,PubMed,esearch,"""kidney transplantation"" AND ""urinary extracellular vesicles""",5,24,5,IDs42991337;42625257;42606903;42537598;42020801
+Q05,2026-11-14,Exa,search,peer reviewed study urinary extracellular vesicle complement proteomics kidney transplant rejection 2024 2025 2026,5,,5,Originalandadjacentstudiesdistinguished
+Q06,2026-11-14,Tavily,advanced_search,CTOT-04 CTOT-08 kidney transplant urine biomarkers ImmPort dataset,5,,5,SDY479leadverifiedoriginalpage
+Q07,2026-11-14,Exa,search,original study kidney transplantation urinary exosomes complement proteomics miRNA 2024 2025 2026 ExoTRU rejection,8,,8,Recentdirectandreview/conferencecategories separated
+Q08,2026-11-14,Tavily,advanced_search,urinary exosomal proteomics kidney transplant rejection complement Jung 2024 2025,8,,8,SecondaryParkcitationquarantined
+Q09,2026-11-14,Firecrawl_paper_index,papers_search,kidney transplant urinary extracellular vesicle complement proteins miRNA graft rejection multimodal prediction,12,,12,From2024-01-01to2026-11-14;indexnotoriginalclaimverification
+Q10,2026-11-14,Exa,search,Park 2020 complement related urinary exosomal proteins acute T cell mediated rejection JASN 31 2023 2037,6,,6,Original matchingcitation notestablished
+Q11,2026-11-14,Tavily,advanced_search,"""ExoTRU"" ""2025"" rejection urinary exosomal mRNA",5,,5,PMID40303229thenoriginalpaperverified
+Q12,2026-11-14,Exa,search,Loupy iBox prediction kidney allograft loss BMJ 2019 l4923 2024 2025 validation non invasive,5,,5,2019and2026primaryprognosispapers
+Q13,2026-11-14,Tavily,advanced_search,SRTR standard analysis files kidney transplant data request donor recipient variables genomics,5,,5,Firstpartypolicythenread
+Q14,2026-11-14,Tavily,advanced_search,CTOT-01 CTOT-08 ImmPort SDY kidney transplant 280 307 cohort data,6,,6,SDY557andSDY1402verified
+Q15,2026-11-14,Exa,search,United States kidney transplant urinary exosome proteomics GEO PRIDE dataset Sigdel El Fekih dbGaP CTOT genomics,6,,6,EXORTpooledcohortandNIHarchiveidentified
+Q16,2026-11-14,Exa,search,dbGaP DeKAF Genomics kidney transplant GEN03 accession complement C3 CFH United States,6,,6,phs001667andUSCanadacohort verified
+Q17,2026-11-14,Tavily,advanced_search,GEO urinary exosome kidney transplantation rejection GSE El Fekih Sigdel United States miRNA,5,,5,GSE230858Korean;unverifiedgenericjournalhitexcluded
+Q18,2026-11-14,Exa,search,"""E-MTAB-16238"" ""Tajima"" urinary",5,,2,OfficialrepositoryAPIverifiedaccession
+Q19,2026-11-14,Exa,search,site:hrsa.gov OPTN data request STAR files data research patient level,5,,5,HRSArequestandSRTRoverlap
+Q20,2026-11-14,Exa,search,TRIPOD AI 2024 PROBAST AI 2025 Riley sample size prediction models calibration clinical validation BMJ,5,,5,OriginalguidanceandDOIsverified
+Q21,2026-11-14,Tavily,advanced_search,"""urinary properdin"" ""sC5b-9"" 2019 639 graft failure",5,,5,OriginalFrontiersmethodsresultsread
+Q22,2026-11-14,Exa,search,site:repository.niddk.nih.gov kidney transplant cohort data samples APOLLO DeKAF,4,,4,FAVORITlead;nativeCKD/donorstudiesexcluded
+Q23,2026-11-14,Exa,search,APOLLO kidney transplantation network US APOL1 donor recipient genotype data NIH,4,,4,CurrentregistryAPIusednotolderplannedcounts
+Q24,2026-11-14,Tavily,advanced_search,CTOT-08 ClinicalTrials.gov NCT PROGENI KI,3,,3,DidnotindependentlyverifyNCTidentifierfromquery
+Q25,2026-11-14,Tavily,advanced_search,CTOT-01 ClinicalTrials.gov NCT noninvasive monitoring 280,3,,3,SDYmetadataused;notguessedtrialID
+Q26,2026-11-14,Exa,search,kidney transplant urinary extracellular vesicle complement miRNA clinical dataset site:synapse.org OR site:zenodo.org OR site:proteomexchange.org,4,,4,Unrelatedtumor/healthyEV/tissuehitsrejected;notproofabsence
+Q27,2026-11-14,Tavily,advanced_search,FAVORIT trial 4110 United States Canada Brazil kidney transplant trial 2011,3,,3,Sourcegeographyrequiresoriginaltrial/siteauditenrichment
+Q28,2026-11-14,Exa,search,"""methods review"" ""kidney transplant"" ""prediction"" ""Yinghui""",3,,Blocked_classifier_timeout,Notexecuted;noresultsclaimed
+Q29,2026-11-14,GitHub,repository_search,kidney transplant prediction,5,30,5,Repositorymetadataonly;nocodevalidation
+R01,2026-11-14,EuropePMC,identifier_core,EXT_ID:40303229 AND SRC:MED;EXT_ID:42067915 AND SRC:MED;EXT_ID:38791177 AND SRC:MED;EXT_ID:42020801 AND SRC:MED;EXT_ID:31530561 AND SRC:MED,1each,,5,MetadataabstractOAurlverification
+R02,2026-11-14,Crossref,doi_lookup,10.1038/s41390-026-04866-z;10.3390/ijms25105139;10.1111/cts.70572;10.1097/TP.0000000000005880;10.1136/bmj.l4923,1each,,5,Titleauthoronlineprintmetadata matched
+R03,2026-11-14,Crossref,doi_lookup,10.1016/j.ekir.2025.01.036;10.1136/bmjmed-2025-002088;10.1136/bmj-2023-078378;10.1136/bmj-2024-082505;10.1038/s41551-020-0587-0;10.1016/j.jclinepi.2019.02.004,1each,,5success1HTTP404,Guessed404DOIexcluded
+R04,2026-11-14,EuropePMC,selected_OA_XML,PMC12034883;PMC13134950;PMC11121528,,,3,Methodsresultsselectednotallfulltextsread
+R05,2026-11-14,EuropePMC,metadata_XML,PMC12106283;PMC10788734;PMC3809079,,,2success1HTTP500,PrimerandvalidationDOIsenriched;JHUXMLpending
+R06,2026-11-14,ClinicalTrials.gov,api_v2_records,NCT00337220;NCT00270712;NCT01714440;NCT03615235,,,4,Actualvsestimatedcountsandgeography
+R07,2026-11-14,NCBI_GEO,SOFT_metadata,GSE230858,,,HTTP200,HTMLextractfailed;SOFTworked;no rawdownload
+R08,2026-11-14,BioStudies,API_metadata,E-MTAB-16238,,,HTTP200,Sixarrayfilenamesandreleaseverified;SPAfetchonlyshell
+R09,2026-11-14,OpenAlex,DOI_filter_lookup,doi:https://doi.org/10.1111/cts.70572,1,,HTTP200,Anonymoussinglelookupnotbroadcoverage
+R10,2026-11-14,SemanticScholar,DOI_lookup,DOI:10.1111/cts.70572 fields title year,1,,HTTP200,Anonymoussinglelookupnotbroadcoverage
+R11,2026-11-14,Firecrawl,SRTR_targeted_original_quotes,https://srtr.hrsa.gov/requesting-data/data-requests,,,HTTP200,Fivecreditsreported;DUAcostlinkagequotes
+R12,2026-11-14,Tavily,original_page_extractions,SDY479;SDY557;SDY1402;SRTRoverview;dbGaPphs001667;FAVORIT,,,Selectedpassages,ExactURLsstoredinSource_Provenance.csv
+R13,2026-11-14,Tavily,original_paper_extractions,PMC11349041;PMC11121528;PMC13134950;Naturepediatric2026;ExoTRU2025;BMJ2019/2026;properdin2019,,,Selectedpassages,Accessdepthinmatrix;nosupplementclaims
+R14,2026-11-14,Context7,resolve_and_docs,scikit-learn leakage nestedCV;calibration FrozenEstimator;SHAP TreeExplainer,,,Working,Currentdocsreturned;noinstalledpackageversionclaim
+R15,2026-11-14,Context7,booster_documentation,XGBoostresolve;XGBoostquery;LightGBMresolve;CatBoostresolve,,,XGBoostresolvedothercallsblocked,NoverifiedboosterAPIsimplemented
+R16,2026-11-14,Exa,fulltext_fetch,https://www.nature.com/articles/s41390-026-04866-z;https://doi.org/10.1097/tp.0000000000005880,,,Blocked_classifier_timeout,Notauthenticationdiagnosis;Tavily/originalAPIalternative
+R17,2026-11-14,Native_source_copy,file_copy,AutomaticOAresponsecapture toprojectroot,,,Blocked_permission_classifier,Notcopied;no bypass;PDF/sourcecaptureacquisitionpending
+R18,2026-11-14,context_mode,CLI_introspection_batch,Installedresearch_client helpandpriorreportinspection,,,Blocked_permission_classifier,DeniedbatchnottunneledthroughanotherCLItool
+R19,2026-11-14,EuropePMC,metadata_enrichment,TITLE:"Application of systems biology principles to protein biomarker discovery";DOI:10.1056/NEJMoa1215555;DOI:10.3389/fimmu.2019.02511;DOI:10.3389/fmed.2021.775280,2each,1each,4,ExacttitleDOIPMIDauthorsverified
+R20,2026-11-14,EuropePMC,selected_XML,PMC8961224,,,HTTP500,FAVORITcountrymethodsextractionfailed;nofulltextreadclaimed

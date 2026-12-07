@@ -1,0 +1,21 @@
+{
+  "primary_exactly_reproduced":true,"post_hoc":true,"n_people":33,"bootstrap_draws":10000,"seed":20261129,
+  "metrics":{
+    "TV":{
+      "middle_carry_mean":0.31856738,"last_carry_mean":0.28349698,
+      "middle_true_two_sided":{"mean":0.25006527,"mean_delta_vs_carry":-0.06850212,"paired_conditional_95_bootstrap":[-0.09017535,-0.04543786],"wins_ties_losses":[31,0,2]},
+      "middle_other_person_future":{"mean":0.37676777,"mean_delta_vs_carry":0.05820038,"wins_ties_losses":[3,0,30]},
+      "mean_delta_true_vs_other_future":-0.1267025,
+      "last_past_average":{"mean":0.30113433,"mean_delta_vs_carry":0.01763735,"paired_conditional_95_bootstrap":[0.00094119,0.03542223],"wins_ties_losses":[14,0,19]},
+      "last_extrapolate":{"mean":0.36609999,"mean_delta_vs_carry":0.08260301,"paired_conditional_95_bootstrap":[0.06545067,0.10078932],"wins_ties_losses":[1,0,32]}
+    },
+    "Hellinger":{
+      "middle_carry_mean":0.35410546,"last_carry_mean":0.31757362,
+      "middle_true_two_sided":{"mean":0.29234399,"mean_delta_vs_carry":-0.06176148,"paired_conditional_95_bootstrap":[-0.08265102,-0.03844545],"wins_ties_losses":[29,0,4]},
+      "middle_other_person_future":{"mean":0.40955318,"mean_delta_vs_carry":0.05544772,"wins_ties_losses":[2,0,31]},
+      "mean_delta_true_vs_other_future":-0.11720919,
+      "last_past_average":{"mean":0.33091127,"mean_delta_vs_carry":0.01333764,"paired_conditional_95_bootstrap":[-0.00537404,0.03231315],"wins_ties_losses":[15,0,18]},
+      "last_extrapolate":{"mean":0.41297352,"mean_delta_vs_carry":0.0953999,"paired_conditional_95_bootstrap":[0.07759225,0.1127885],"wins_ties_losses":[1,0,32]}
+    }
+  }
+}

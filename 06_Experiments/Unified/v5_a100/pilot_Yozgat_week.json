@@ -1,0 +1,52 @@
+{
+  "code_sha256": "d404cb803d15c02fed3e36b609b8c1a88257847e6b493ddaf6194ab55d44a91e",
+  "cohorts": {
+    "Yozgat_week": {
+      "metrics": {
+        "directional_subject_coverage": 0.9180327868852459,
+        "directional_tv_envelope": 1.0,
+        "features": 2901,
+        "focus_ci95": [
+          -0.016121304407239315,
+          0.003513335577431965
+        ],
+        "focus_paired_tv_delta": -0.005944473777688866,
+        "focus_people": 41,
+        "full_simplex_folds": 0,
+        "isotropic_subject_coverage": 0.9016393442622951,
+        "isotropic_tv_radius": 0.790542171362045,
+        "lopo_tv": 0.3876871251466305,
+        "paired_tv_delta": -0.1397694447796606,
+        "paired_tv_delta_ci95": [
+          -0.1567098931490425,
+          -0.12382431890212033
+        ],
+        "pairs": 1845,
+        "people": 61,
+        "persistence_tv": 0.5274565699262911,
+        "profiles": 475,
+        "selected_counts": {
+          "linear:5": 61
+        }
+      },
+      "reason": null,
+      "source_sha256": "61fb33da960530160599aa298ac02761e73d99baa72e11805bd11009a74703f1",
+      "status": "measured"
+    }
+  },
+  "kidpan": "NOT_SUPPLIED",
+  "schema": "v5.frontier.1",
+  "seed": 1729,
+  "track": "cpu_pilot",
+  "versions": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numba": "0.67.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}

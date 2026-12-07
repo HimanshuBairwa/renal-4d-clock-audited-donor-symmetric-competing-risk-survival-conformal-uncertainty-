@@ -1,0 +1,9 @@
+{
+  "schema": "pan-optn-v7",
+  "stage": "a100",
+  "scope": "registry-private",
+  "status": "pending",
+  "cohorts": {},
+  "verification": {"registry": "not run"},
+  "message": "[A100 EXECUTION PENDING] No accelerator results are present."
+}

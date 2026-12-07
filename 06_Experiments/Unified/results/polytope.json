@@ -1,0 +1,109 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "polytope",
+  "results": {
+    "LP_tolerance": "SciPy HiGHS default; resolution margin 1e-8",
+    "ambiguous_logistic_bounds": [
+      0.119202922,
+      0.880797078
+    ],
+    "assays": {
+      "C1q_10pct_lectin_crossresponse": {
+        "Brier_gain_contrast_sensitive_design_risk": 0.0594188998,
+        "Brier_gain_invariant_risk": 0.0,
+        "assumed_response": [
+          1,
+          0.1,
+          0,
+          0
+        ],
+        "equal_weight_score": 0.9426903043,
+        "expected_posterior_width": 0.2089552243,
+        "expected_width_drop": 1.791044776,
+        "strict_sign_resolved_prior_mass": 0.776119403
+      },
+      "duplicate_common_C3": {
+        "Brier_gain_contrast_sensitive_design_risk": 0.0,
+        "Brier_gain_invariant_risk": 0.0,
+        "assumed_response": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "equal_weight_score": 0.0,
+        "expected_posterior_width": 2.0,
+        "expected_width_drop": 0.0,
+        "strict_sign_resolved_prior_mass": 0.0
+      },
+      "ideal_Bb": {
+        "Brier_gain_contrast_sensitive_design_risk": 0.0,
+        "Brier_gain_invariant_risk": 0.0,
+        "assumed_response": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "equal_weight_score": 0.0,
+        "expected_posterior_width": 2.0,
+        "expected_width_drop": 0.0,
+        "strict_sign_resolved_prior_mass": 0.0
+      },
+      "ideal_C1q_C4d_contrast": {
+        "Brier_gain_contrast_sensitive_design_risk": 0.05953167461,
+        "Brier_gain_invariant_risk": 0.0,
+        "assumed_response": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "equal_weight_score": 0.9484804071,
+        "expected_posterior_width": 0.1895522392,
+        "expected_width_drop": 1.810447761,
+        "strict_sign_resolved_prior_mass": 0.9004975124
+      },
+      "ideal_MASP2": {
+        "Brier_gain_contrast_sensitive_design_risk": 0.05953167461,
+        "Brier_gain_invariant_risk": 0.0,
+        "assumed_response": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "equal_weight_score": 0.9484804071,
+        "expected_posterior_width": 0.1895522392,
+        "expected_width_drop": 1.810447761,
+        "strict_sign_resolved_prior_mass": 0.9004975124
+      }
+    },
+    "interpretation": "Analytical instrument design example, not clinical training or real assay sensitivity. Uniform 201-point C prior; L=1-C; A=.4; T=.2; quantized readings step .1; equal unit costs; gain=Var(E[p|bin]); risk=expit(2(C-L)). Ties not physiological preferences. Width is for continuous polytope.",
+    "invariant_logistic_bounds": [
+      0.7772998612,
+      0.7772998612
+    ],
+    "prior_variance": 0.06002768736,
+    "prior_width": 2.0,
+    "rank": 3,
+    "ranking": [
+      "ideal_C1q_C4d_contrast",
+      "ideal_MASP2",
+      "C1q_10pct_lectin_crossresponse",
+      "ideal_Bb",
+      "duplicate_common_C3"
+    ]
+  }
+}

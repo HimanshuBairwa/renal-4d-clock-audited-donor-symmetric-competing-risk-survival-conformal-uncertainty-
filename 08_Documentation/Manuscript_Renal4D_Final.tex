@@ -1,0 +1,162 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,graphicx,microtype,url}
+\IfFileExists{figures/F1_architecture.png}{\graphicspath{{figures/}}}{%
+  \graphicspath{{../07_Results/Renal4D_v8_1_Dec8/Final/}{07_Results/Renal4D_v8_1_Dec8/Final/}}}
+\newcommand{\rfigure}[3]{\begin{figure*}[!t]\centering
+\includegraphics[width=.92\textwidth]{#1}\caption{#3}\label{#2}\end{figure*}}
+\title{Renal-4D v8.1: Retrospective Renal Evidence and a Guarded Kidney-Transplant Registry Protocol}
+\author{\IEEEauthorblockN{Renal-4D Research Team}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\textbf{Objective:} Separate evidence for concurrent biopsy diagnosis, native chronic kidney disease (CKD) risk prediction, and a restricted post-transplant prediction protocol. \textbf{Methods:} We replayed the locked v8.1 public recipes on previously used partitions. Molecular comparisons used recipient-grouped splits; the native-CKD comparison used matched inverse-censoring weights. We evaluated lower time bounds separately from point risk and tested worker isolation on synthetic data. The transplant protocol requires independently supported feature availability, donor-component splitting and a competing-risk likelihood. \textbf{Results:} All nine molecular point-score gates passed. In the UAE cohort, both paired 95\% intervals met the registered non-inferiority margins against Ridge. The legacy Mondrian gate failed because 2 of 122 high-risk lower bounds collapsed to the 60-month cap. No exact-rank Mondrian bound was cap-only, although 143 bounds were one month wide. Evaluation-only masking of two UCI laboratory fields reduced empirical label-set coverage more in the clinical-plus-lab model than in the full panel. Synthetic worker isolation reduced median peak resident memory from 339.17 to 153.57 MiB with byte-identical output. \textbf{Conclusions:} Fourteen of fifteen public gates passed; the release remains staging-only. The exact-rank diagnostics do not replace the failed gate. This report contains no transplant performance results. Evidence from a new center or forward period, and native five-seed A100 verification, remain needed.
+\end{abstract}
+\begin{IEEEkeywords}
+Kidney transplantation, chronic kidney disease, competing risks, conformal prediction, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A molecular assay collected with an allograft biopsy can help discriminate a concurrent pathology label. That is not the same as forecasting graft failure before a decision is made. In native CKD, a model can rank patients well at 60 months yet return lower time bounds too narrow to be useful. For transplant recipients, death can preclude the renal event itself; ascertainment and the time at which a result becomes available can also change which information a model is allowed to use.
+
+Renal-4D treats these as three evidence lanes rather than combining their scores. The public claim is limited to a retrospective replay against matched controls. We ask whether improvements survive a locked release rule that includes an uncertainty check, not just discrimination. Separately, we specify a transplant protocol that tests shared-donor cancellation, uses the information available at the index, and keeps restricted evidence out of the public release (Fig.~\ref{fig:arch}).
+
+\section{Related Work}
+Censoring-adjusted categorical scores for competing events distinguish event-free survival from the cause of failure \cite{alberge}. Clinical competing-risk models can incorporate donor and recipient age jointly \cite{coemans}. Our donor term is an additive contribution in a working model, not an estimate of a donor's biological effect. Conformalized survival analysis and conformalized quantile regression (CQR) motivate the rank construction and lab prediction intervals \cite{candes,romano}. Model-assisted censoring adjustment relies on additional assumptions \cite{farina}; it does not supply an exact finite-rank argument for these coarsened records. We use the treatment-odds sensitivity framework of Dorn et al.\ \cite{dorn} for a recorded-regimen association, not to estimate a clinically actionable treatment rule.
+
+\section{Methods}
+\subsection{Public molecular diagnosis and cross-sectional CKD}
+Molecular comparisons reuse recipient-grouped proper, calibration and test roles. On GSE131179, a three-base probability mixture uses a monotone temperature estimated on proper out-of-fold predictions. On GSE230858, a 20\% opposite-tail log-ratio base augments the locked three-base mixture. GSE275824 retains the protected native-array recipe. AUROC and Brier score use specimens; log loss first averages within recipient. Pooled AUROC includes within-fold and cross-fold positive--negative pairs, with half credit for ties. Paired intervals resample recipients and hold fitted predictions fixed.
+
+The canonical UCI CKD control replays its frozen cross-sectional task. A separate inner audit compares clinically available predictor subsets and the full panel with split-calibrated label sets. Serum creatinine and the deposited ordinal urine-albumin field are masked at evaluation only in the capture stress. The stress does not refit either model or change the canonical gate.
+
+\subsection{UAE time-to-event analysis and lower bands}
+The point-risk fit adds fixed eGFR hinges and two clinical interactions to a piecewise exponential event model. At elapsed month 60 the risk is $1-\exp[-H(60)]$, where $H$ is the cumulative event hazard. The matched Ridge comparison shares held-out outcomes and inverse probability of censoring weights (IPCW). The Horvitz--Thompson (HT) Brier estimator retains zero-weight unresolved observations in the row denominator. The paired 95\% AUROC lower endpoint must be at least $-0.005$ and the Brier upper endpoint at most $+0.002$, using 3,999 paired component draws.
+
+The exact-rank diagnostics fit a separate, unexpanded six-feature event model on the proper role. For $U=\min(\lceil T\rceil,60)$, the restricted mass is $S(j-1)-S(j)$ in month $j=1,\ldots,59$, with $S(59)$ in the terminal bin. That last mass includes events in the last recorded month and times beyond the cap. Accumulate this distribution once. Let $L_0(x)$ be the first month whose CDF reaches $1-10^{-9}$, capped at 59. For a calibration record with feasible interval $[a_i,b_i]$,
+\begin{equation}
+\label{eq:score}
+  L_0(x_i)-a_i \ \ge\ L_0(x_i)-U_i.
+\end{equation}
+Use the $k=\lceil(m+1)(1-\alpha)\rceil$ order statistic $q$ of the left-hand scores for $m$ calibration records and $\alpha=0.10$. The lower endpoint is $\lfloor L_0(x)-\max(0,q)\rfloor$, clipped to $[0,59]$; $k>m$ gives full support instead of an imputed finite rank. The pooled diagnostic uses one bank. Mondrian rank strata use the proper-fit 0.25 quantile of cap mass, not a cutoff fitted to calibration or test data. With exchangeability of the latent scores within a stratum, the rank argument and the score dominance in~\eqref{eq:score} give a marginal coverage statement. Neither implies individual conditional coverage or validity under a temporal shift.
+
+Certain coverage counts records whose entire feasible interval lies within the predicted band; possible coverage counts records with a nonempty overlap. They bound empirical coverage under coarsening and are not confidence intervals. The locked legacy Mondrian lane uses a model-assisted, censoring-adjusted calibration procedure and its own proper-fit strata. Its high-risk cap-only count, not an exact-rank result, determines the public gate.
+
+\subsection{Registry protocol: event and availability clocks}
+Before selecting organ families, a global graph connects donors and recipients. Each connected component keeps the same fold ticket across all tasks. Proper, calibration and test roles are disjoint by component. The primary fit uses only kidney, living-donor follow-up and recovery tasks. Kidney-first and balanced variants vary auxiliary supervision and sampling but score the same renal tickets. Selection among the registered A0--A3 candidates occurs in development roles only. A fixed-exposure compatibility Poisson offset is diagnostic, not another eligible candidate.
+
+A specimen collection date, the time its result becomes visible, and the prediction index are different quantities. For a verified event time $E$, independently supported availability time $A$, and index $t_0$, strict history requires $E\le A<t_0$ and admits at most 32 tokens. For example, a pre-index blood draw reported after $t_0$ cannot contribute to a strict creatinine slope. A visit date without independent availability evidence is only a date proxy; proxy results cannot change a strict gate.
+
+The thoracic calcineurin inhibitor (CNI) lane (\texttt{thoracic\_cni}) is separate from primary training and selection. A medication or measurement assembled at a follow-up visit cannot be backdated to establish a known baseline regimen. The strict lane requires independently admitted timing, treats unresolved same-day order explicitly, and remains blocked if clock or support checks fail. The date-proxy lane tests sensitivity to a weaker clock and is labeled non-primary; it cannot establish that a value was visible at the visit. For the same reason, sources with unverified grouping are quarantined rather than split as if their records were independent. Quarantine prevents a favorable retrospective score from hiding unresolved availability or group leakage.
+
+\subsection{Shared-donor decomposition and mate contrasts}
+For task $k$, cause $c$, and elapsed time $t$, let $\eta_{ic}(t)=\log\lambda_{ic}(t)$. With a shared donor log-rate term $d_k$ and a clamped cubic B-spline basis $B(t)$, the model is
+\begin{equation}
+\label{eq:decomp}
+\eta_{ic}(t)=B(t)^\top\beta_{kc}+d_k(D_i)
+ + r_{ikc}(t)+u_{ikc}(t),
+\end{equation}
+where $r$ is the recipient contribution and $u$ is the compatibility contribution. The designated donor term is a scalar across causes, time and ensemble members. It uses canonical donor inputs, not a mate-specific recipient or compatibility record. For mates $i,j$ sharing the same canonical donor in task $k$,
+\begin{equation}
+\label{eq:cancel}
+\eta_{ic}(t)-\eta_{jc}(t)=(r_{ikc}-r_{jkc})(t)+(u_{ikc}-u_{jkc})(t).
+\end{equation}
+The donor and common bias cancel exactly in this contrast. In a discordant event--event assignment at a common day, the model log odds of assigning causes $(a,b)$ rather than $(b,a)$ are $[\eta_{ia}-\eta_{ib}]-[\eta_{ja}-\eta_{jb}]$. The common per-person normalization cancels before taking the mate difference, so the training contrast can use donor-free relative logits. A category of no event does not share this property with a positive cause. On a one-day exposure, $\log(p_c/p_0)$ equals $\log\lambda_c+\log[(\exp(\Lambda)-1)/\Lambda]$, so its contrast uses the actual daily logits. Neither cumulative incidence nor actual event-versus-no-event odds need be invariant to the donor scalar.
+
+For prediction attribution, Shapley values use replacements from a proper-reference distribution over the three designated blocks of~\eqref{eq:decomp}. The signed covariance of each block value with risk allocates within-fold variance by additivity; between-fold variance is kept separate. Neither those allocations nor exact mate cancellation identifies a cause of graft outcomes or a modifiable biological contribution.
+
+\subsection{Clamped-spline competing-risk likelihood}
+The basis is clamped at the end knots, with phase boundaries at 0, 30, 90, 365 and 1,825 elapsed days. The implementation evaluates the continuous log-rate spline at the midpoint of each locked observation bin and holds the resulting rate fixed inside that bin. This is a piecewise-constant working likelihood, not exact integration of the continuous spline. For bin $b$ let $\Lambda_b=\sum_c\lambda_{bc}$, $\Delta_b(h)$ be completed exposure in days through horizon $h$, and $\ell_b=-\Lambda_b\Delta_b(h)$. Then
+\begin{align}
+\label{eq:surv}
+S(h) &= \exp\!\left(\sum_b\ell_b\right),\\
+\label{eq:cif}
+F_c(h) &= \sum_b\exp\!\left(\sum_{a<b}\ell_a\right)
+          [-\operatorname{expm1}(\ell_b)]\frac{\lambda_{bc}}{\Lambda_b}.
+\end{align}
+Only exposure within horizon $h$ enters the sum. With no active causes, survival is one and cause mass is zero. For an observed event, the likelihood multiplies survival through the preceding completed days by the day's cause probability; censoring contributes only its completed event-free exposure. The registry convention includes day zero and does not add that exposure to the UAE month calculation. Member probabilities, not log rates, are averaged after~\eqref{eq:surv}--\eqref{eq:cif}. Matched Ridge and Boost references share eligible observations and IPCW at 365 and 1,825 days. The auxiliary categorical log score is weight-normalized within supported task/horizon cells, distinguishing errors that move probability from survival to a competing cause without changing cause-1 incidence.
+
+\subsection{Ancillary estimands}
+Primary serum creatinine (SCr) intervals use pooled component-max CQR on observed labs. Secondary predicted-SCr tiers use proper fit cutpoints and a pooled fallback when calibration support is sparse. Neither lane covers unobserved SCr trajectories. The prevalent recorded-CNI association distinguishes renal events, competing death and unresolved order. The incident donor control refits on its own clocked and linked subset; unsupported overlap remains blocked. Recovery reports $[K,K+m]$ for $K$ observed positives and $m$ unresolved outcomes separately from an overlap-based sensitivity estimate. Recipient-SCr transfer uses a separate source fit excluding target components and does not modify the primary weights.
+
+\subsection{CPU process isolation and publication boundary}
+The CPU coordinator checks the 2,228,224 KiB physical-memory floor, frozen hashes and executable fingerprint before opening restricted inputs. Admission emits immutable typed shards, and each fit child opens only its registered arm and fold. A scoring child loads final weights, prepared calibration/test inputs and matched references without refitting. A subsequent process merges folds without loading training state. Ancillary evaluation and rendering run separately. Native resident set size (RSS) is sampled every 250 ms; the 1.5 GiB hard stop and 1,100 MiB per-worker acceptance ceiling stay fixed. Only explicitly allowlisted aggregates and resource receipts feed the restricted renderer. Its files do not enter the public bundle.
+
+\rfigure{F1_architecture.png}{fig:arch}{Study and release paths. The global component lock and verified availability check precede renal task selection. The registry branch is a methods diagram, not evidence of registry performance.}
+
+\section{Experimental Setup}
+GSE131179 has 34 allograft biopsies from 34 recipients \cite{gse13}; GSE230858 has 108 urine-exosome specimens from 108 recipients \cite{gse23}. GSE275824 has 61 labeled biopsies from 22 recipients, with contemporaneous microvascular inflammation as the endpoint \cite{gse27}. UAE includes 485 people in the native-CKD survival analysis \cite{uae}. The UCI control contains 400 cross-sectional observations \cite{uci}. GSE142667, GSE75693 and Serum remain quarantined for unverified grouping. Frozen v6 scores are taken from matched replays, not separate studies. Earlier outer results informed v8.1 design, so none of the public comparisons is a new external validation.
+
+For systems validation, three public synthetic replays used the same fixture and compared a monolithic path with serial audit, fit, score, association and publish children. The measurements are process-lifetime peaks and launch-to-exit times, not a total RAM allocation or an estimate of accelerator use. The test separately compares output bytes and checks that the score child does not refit.
+
+\section{Results}
+\IfFileExists{V8_1_METRICS.tex}{\input{V8_1_METRICS.tex}}{%
+  \IfFileExists{../07_Results/Renal4D_v8_1_Dec8/Final/V8_1_METRICS.tex}{%
+    \input{../07_Results/Renal4D_v8_1_Dec8/Final/V8_1_METRICS.tex}}{%
+    \input{07_Results/Renal4D_v8_1_Dec8/Final/V8_1_METRICS.tex}}}
+\subsection{Molecular scores and matched improvements}
+All nine molecular point gates passed (Table~\ref{tab:geo}, Fig.~\ref{fig:points}). In GSE131179, AUROC 0.972222 represents 280 of 288 concordance credits; a high point score in a small set does not establish a reliable operating threshold. GSE230858 and GSE275824 have lower absolute AUROC than GSE131179 and differ in assays and labels. The fixed-fit paired intervals, and the simultaneous AUROC intervals where recorded, are separate from the point-gate decision (Fig.~\ref{fig:changes}).
+
+\subsection{Native CKD: point risk and the lower-bound failure}
+At 60 months the UAE event model had IPCW AUROC 0.910086 and HT Brier 0.049469. The candidate-minus-Ridge 95\% intervals were $[-0.003295,+0.018281]$ for AUROC and $[-0.003607,-0.000513]$ for HT Brier, meeting the two registered margins (Fig.~\ref{fig:uae}). These intervals address matched non-inferiority, not performance on a future center.
+
+The legacy Mondrian gate failed: 2 of 122 high-risk lower bounds were exactly 60 months, where the rule allows zero. Exact-rank Mondrian produced zero cap-only bounds over all 485 held-out predictions and therefore zero among those same 122 legacy high-risk rows. This is not a comparison of the sizes of two independently defined high-risk tiers. The 59-month ceiling prevents cap-only rank intervals by construction, and 143 exact-rank Mondrian bands were only one month wide. Thus avoiding the cap does not establish sharpness or clinical usability. Both rank diagnostics are wider on average than the legacy band (Table~\ref{tab:bands}, Fig.~\ref{fig:bands}).
+
+\begin{table*}[t]
+\centering\small
+\caption{UAE lower-band behavior. Coverage bounds are overall feasible fractions, not confidence intervals. The high-risk denominator refers to the legacy tier, not the rank diagnostic's own tier.}
+\label{tab:bands}
+\begin{tabular}{lcccc}
+\toprule
+Lane & Certain--possible coverage & Mean width (mo) & One month, overall & Cap-only (legacy high risk) \\
+\midrule
+Legacy model-assisted Mondrian & .907216--.971134 & 9.509 & Not reported & 2/122 \\
+Pooled exact rank & .913402--.954639 & 18.200 & 0 & 0/122 \\
+Mondrian exact rank & .938144--.979381 & 19.097 & 143 & 0/122 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Measurement stress and synthetic resource validation}
+UCI's canonical control was unchanged. In the separate inner audit, 30\% evaluation-only masking of creatinine and urine albumin reduced empirical label-set coverage by about 0.100 for clinical-plus-lab predictors and 0.003 for the full panel (Fig.~\ref{fig:uci}). This indicates different reliance on those measurements under the specified stress; it does not measure prospective screening performance.
+
+The split synthetic path preserved byte-identical output. Its median largest child peak RSS was 153.57 MiB, compared with a median monolithic peak of 339.17 MiB (Fig.~\ref{fig:workers}). Process splitting adds launch and serialization overhead; its purpose is to reduce overlap in the lifetime of large objects, not speed up the workload. This comparison is synthetic only. No STAR outcome, resource measurement or gate disposition is reported here.
+
+\rfigure{F2_molecular_points.png}{fig:points}{Molecular point scores on the matched samples. Facets have different axis ranges. Lower Brier and recipient-weighted log loss are better; higher AUROC is better.}
+\rfigure{F3_molecular_changes.png}{fig:changes}{Paired candidate-minus-v6 differences at fixed fits. Intervals resample recipients; simultaneous AUROC intervals are shown separately when recorded.}
+\rfigure{F4_uae_forest.png}{fig:uae}{Matched UAE 60-month non-inferiority analysis. Dashed lines mark the locked margins. The paired Brier and AUROC intervals use the same outcomes and weights as their Ridge comparator.}
+\rfigure{F5_uae_bands.png}{fig:bands}{Feasible coverage and lower-band degeneracy. The legacy cap-only count in the right panel is high-risk only; rank counts are overall. A lower endpoint of 59 months leaves a one-month interval, whereas 60 is cap-only.}
+\rfigure{F6_uci_audit.png}{fig:uci}{Cross-sectional UCI label-set coverage and the evaluation-only laboratory masking stress. This inner audit is separate from the frozen canonical gate.}
+\rfigure{F7_worker_isolation.png}{fig:workers}{Native process resource measurements on the public synthetic fixture. The acceptance line is an operational limit, not a result on the registry.}
+
+\section{Limitations and Accelerator Plan}
+The molecular cohorts differ in specimen type, biopsy indication, assay scale and target. Native CKD is not a validation cohort for transplant outcomes. Fixed-fit resampling captures paired sampling variation but not uncertainty from retraining, site selection or prior use of the outer folds. Conformal rank validity depends on exchangeability; a valid marginal rank can still produce an uninformative bound. Availability, measured laboratory capture and transportability require evidence at a new site or forward period before any clinical use.
+
+\textbf{[PENDING A100 EXECUTION]} The planned restricted run uses an approved Linux host with a native BF16 A100 80 GB device and five registered seeds. Synthetic preflight covers the active TabM path, spline incidence, dependence, optimizer replay and checkpoint continuation. The target host must pass that preflight before archive admission, retain the same fold tickets and strict clocks, and report seed-level support and matched scores without substituting an unsupported ancillary lane. Any completed aggregate-only report remains restricted. CPU tests and a public replay do not demonstrate accelerator determinism, device memory use or transplant performance.
+
+\section{Conclusion and Reproducibility}
+The public replay passed 14 of 15 locked gates. The failure of the legacy UAE high-risk band leaves v8.1 in \textbf{NO-GO, public staging only}. The exact-rank alternatives help distinguish cap collapse from interval width but do not repair the locked gate. The public bundle stages the unrounded receipt, the generated \path{V8_1_METRICS.tex}, figures and a verified Edge proof. The earlier v8 receipt and frozen comparators are preserved. The Overleaf package contains this manuscript, the generated tables and seven public PNGs. The ZIP digest is provided alongside the archive rather than inside it.
+
+\subsection*{Public SHA-256 provenance}
+\noindent Executable bundle\par\noindent{\scriptsize\texttt{329446174f4cec7741e33b5121d96374a9026d6c51c9fa8b12fd35c4c7376eb2}}\par
+\noindent Locked v8.1 protocol\par\noindent{\scriptsize\texttt{8f7b82bdeeb7722c5a02566ab911505744c3e0ab0ddb430dee8c9e3e3b2c0a89}}\par
+\noindent Public receipt\par\noindent{\scriptsize\texttt{b0c953eb4185f9172838d1bbc1a796f740924d58d209acfc8a439c1798272679}}\par
+\noindent Staging manifest\par\noindent{\scriptsize\texttt{3d024d05164d2154506180ee4628f2f879adbf5bc484215f6f84ed85995dba99}}\par
+\noindent Edge proof PDF\par\noindent{\scriptsize\texttt{b2d25d74d0ffdcd3520fc5f4cc965498ff5ce6672c48fee33671ec3975e0c352}}\par
+\noindent Print verification receipt\par\noindent{\scriptsize\texttt{bde11ca176cca7e5ea88eb1c22bc869489fd8afdbcc0f22aee5febe9d36ba42d}}\par
+\noindent Generated tables\par\noindent{\scriptsize\texttt{9e391cc17493cd1b8de9566f0fc37056359b6e4a960c7466b737affd19ec67f3}}\par
+
+\begin{thebibliography}{11}
+\bibitem{alberge} J. Alberge et al., ``Survival Models: Proper Scoring Rule and Stochastic Optimization with Competing Risks,'' AISTATS, 2025. \url{https://proceedings.mlr.press/v258/alberge25a.html}
+\bibitem{coemans} M. Coemans et al., ``A competing risks model to estimate the risk of graft failure and patient death after kidney transplantation using continuous donor-recipient age combinations,'' AJT, 2025. DOI: \path{10.1016/j.ajt.2024.07.029}.
+\bibitem{candes} E. Cand\`es, L. Lei, and Z. Ren, ``Conformalized survival analysis,'' JRSS B, 2023. DOI: \path{10.1093/jrsssb/qkac004}.
+\bibitem{romano} Y. Romano, E. Patterson, and E. Cand\`es, ``Conformalized Quantile Regression,'' NeurIPS, 2019.
+\bibitem{farina} R. Farina, E. Tchetgen Tchetgen, and A. K. Kuchibhotla, ``Doubly robust and efficient calibration of prediction sets for right-censored time-to-event outcomes,'' Biometrika, 2026. DOI: \path{10.1093/biomet/asag036}.
+\bibitem{dorn} J. Dorn, K. Guo, and N. Kallus, ``Doubly-Valid/Doubly-Sharp Sensitivity Analysis for Causal Inference with Unmeasured Confounding,'' JASA, 2025. DOI: \path{10.1080/01621459.2024.2335588}.
+\bibitem{gse13} NCBI Gene Expression Omnibus, GSE131179. \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131179}
+\bibitem{gse23} NCBI Gene Expression Omnibus, GSE230858. \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230858}
+\bibitem{gse27} NCBI Gene Expression Omnibus, GSE275824. \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE275824}
+\bibitem{uae} S. Al-Shamsi, D. Regmi, and R. D. Govender, PLOS ONE, 2018. DOI: \path{10.1371/journal.pone.0199920}.
+\bibitem{uci} UCI Machine Learning Repository, ``Chronic Kidney Disease,'' dataset 336. \url{https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease}
+\end{thebibliography}
+\end{document}

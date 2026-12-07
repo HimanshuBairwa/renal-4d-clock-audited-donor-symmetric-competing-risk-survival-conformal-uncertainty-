@@ -1,0 +1,55 @@
+# Python & tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.serena/
+.claude/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Private local directories (never stored inside BTP PROJECT, guarded for safety)
+pan_optn_private_work/
+defense-deck/
+btp-report/
+
+# Historical STAR / OPTN schema inventories & unapproved v3-v6 aggregate registry artifacts
+# (Kept intact locally for verify_frozen()==120/120; excluded from public GitHub push)
+03_Dataset_Research/STAR_Part002_Audit.md
+03_Dataset_Research/STAR_Part002_Inventory.csv
+06_Experiments/Unified/RESULTS.md
+06_Experiments/Unified/V4_TABLES.md
+06_Experiments/Unified/V6_PAN_OPTN_SPEC.md
+06_Experiments/Unified/results/thoracic*.json
+06_Experiments/Unified/results/renal_esrd_v4.json
+06_Experiments/Unified/results/unified_semigroup_v3.json
+06_Experiments/Unified/v6_a100/V6_METRICS.md
+06_Experiments/Unified/v6_a100/V6_REGISTRY_METRICS.tex
+06_Experiments/Unified/v6_a100/results_cpu_v6.json
+06_Experiments/Unified/v6_a100/registry_cpu_*
+
+# Historical draft manuscripts & session handoff archives containing pre-v8.1 registry counts
+08_Documentation/Manuscript_Draft.*
+08_Documentation/Manuscript_v2.*
+08_Documentation/Manuscript_v3.*
+08_Documentation/Manuscript_v5_Frontier.*
+08_Documentation/Manuscript_v6_PanOPTN.*
+08_Documentation/Manuscript_v7_SOTA.*
+08_Documentation/Scientific_Report.md
+08_Documentation/Flagship_Research_Recommendation.md
+08_Documentation/Temporal_Reconstruction_and_Data_Sufficiency.md
+10_Session_Continuity/
+docs/COMPLETE_CONVERSATION_AND_RESEARCH_ARCHIVE_2026-12-03.md
+docs/SESSION_HANDOFF_2026-12-03.md
+SESSION_RESUME.md
+NEXT_SESSION_PROMPT.md

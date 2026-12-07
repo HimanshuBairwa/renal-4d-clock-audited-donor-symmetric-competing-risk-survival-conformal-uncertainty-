@@ -1,0 +1,10 @@
+flowchart TD
+    F1-A["F1-A: Global donor-recipient graph<br/>Immutable tickets over all linked families"]
+    F1-B["F1-B: Event and availability clocks<br/>Admit only observations with E &lt;= A &lt; t0"]
+    F1-C["F1-C: Donor | Recipient | Compatibility<br/>Cubic-spline log rates, binned score"]
+    F1-D["F1-D: Risk and uncertainty<br/>Competing-event simplex; mate and attribution branches"]
+    F1-E["F1-E: Aggregate-only release<br/>Public staging and private review stay separate"]
+    F1-A --> F1-B
+    F1-B --> F1-C
+    F1-C --> F1-D
+    F1-D --> F1-E

@@ -1,0 +1,12 @@
+% Include with \usepackage{tikz}.
+\begin{tikzpicture}[nodebox/.style={draw, rounded corners, minimum height=10mm, text width=12cm, align=left}]
+  \node[nodebox] (F1-A) at (0,6.10) {\textbf{F1-A: Global donor-recipient graph}\\Immutable tickets over all linked families};
+  \node[nodebox] (F1-B) at (0,4.86) {\textbf{F1-B: Event and availability clocks}\\Admit only observations with E \textless{}= A \textless{} t0};
+  \node[nodebox] (F1-C) at (0,3.62) {\textbf{F1-C: Donor \textbar{} Recipient \textbar{} Compatibility}\\Cubic-spline log rates, binned score};
+  \node[nodebox] (F1-D) at (0,2.38) {\textbf{F1-D: Risk and uncertainty}\\Competing-event simplex; mate and attribution branches};
+  \node[nodebox] (F1-E) at (0,1.14) {\textbf{F1-E: Aggregate-only release}\\Public staging and private review stay separate};
+  \draw[->] (F1-A.south) -- (F1-B.north);
+  \draw[->] (F1-B.south) -- (F1-C.north);
+  \draw[->] (F1-C.south) -- (F1-D.north);
+  \draw[->] (F1-D.south) -- (F1-E.north);
+\end{tikzpicture}

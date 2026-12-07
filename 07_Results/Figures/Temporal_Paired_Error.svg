@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" role="img" aria-labelledby="title desc">
+  <title id="title">Hindsight improves recovery of a missing urine profile. It is not a forecast.</title>
+  <desc id="desc">Three participant-paired mean total variation error differences versus carry-forward in 33 kidney transplant recipients. For day 5, using days 4 and 6 reduces error by 0.06850 (95% exploratory bootstrap interval minus 0.09018 to minus 0.04544). Forecasting day 6, averaging both past days increases error by 0.01764 (0.00094 to 0.03542); extrapolation increases it by 0.08260 (0.06545 to 0.10079). Whiskers are conditional percentile bootstrap intervals; these are spectra, not clinical outcomes.</desc>
+  <rect width="980" height="440" fill="white"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#20252a">
+    <text x="28" y="36" font-size="24" font-weight="bold">Hindsight helped recover a missing urine profile</text>
+    <text x="28" y="62" font-size="16">Paired change in total variation error versus the last observed profile; lower is better.</text>
+    <text x="28" y="87" font-size="14" fill="#454a50">33 recipients with nominal post-transplant days 4, 5 and 6. One difference per person, not per feature.</text>
+    <path d="M365 114V309 M465 114V309 M665 114V309 M765 114V309" fill="none" stroke="#d5d7da" stroke-width="1"/>
+    <path d="M565 111V310" stroke="#50565d" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="824" y="109" font-size="13" fill="#50565d">Mean difference</text>
+    <text x="28" y="127" font-size="13" font-weight="bold">RECONSTRUCTION · DAY 5</text>
+    <text x="28" y="158" font-size="17">Interpolate days 4 and 6</text>
+    <g id="middle_true_two_sided" tabindex="0"><title>Mean −0.06850; 95% interval [−0.09018, −0.04544]. Future day 6 was available.</title><rect x="350" y="135" width="445" height="34" fill="white" fill-opacity="0"/><path d="M384.649 152H474.124 M384.649 147V157 M474.124 147V157" fill="none" stroke="#23282d" stroke-width="2"/><circle cx="427.996" cy="152" r="5.5" fill="#23282d" stroke="white" stroke-width="1.5"/></g>
+    <text x="824" y="158" font-size="17">−0.0685</text>
+    <text x="28" y="206" font-size="13" font-weight="bold">FORECAST · DAY 6</text>
+    <text x="28" y="240" font-size="17">Average days 4 and 5</text>
+    <g id="last_past_average" tabindex="0"><title>Mean +0.01764; 95% interval [+0.00094, +0.03542]. No future profile available.</title><rect x="350" y="217" width="445" height="34" fill="white" fill-opacity="0"/><path d="M566.882 234H635.844 M566.882 229V239 M635.844 229V239" fill="none" stroke="#23282d" stroke-width="2"/><circle cx="600.275" cy="234" r="5.5" fill="#23282d" stroke="white" stroke-width="1.5"/></g>
+    <text x="824" y="240" font-size="17">+0.0176</text>
+    <text x="28" y="283" font-size="17">Extrapolate day-4→5 change</text>
+    <g id="last_extrapolate" tabindex="0"><title>Mean +0.08260; 95% interval [+0.06545, +0.10079]. No future profile available.</title><rect x="350" y="260" width="445" height="34" fill="white" fill-opacity="0"/><path d="M695.901 277H766.579 M695.901 272V282 M766.579 272V282" fill="none" stroke="#23282d" stroke-width="2"/><circle cx="730.206" cy="277" r="5.5" fill="#23282d" stroke="white" stroke-width="1.5"/></g>
+    <text x="824" y="283" font-size="17">+0.0826</text>
+    <path d="M350 310H805" fill="none" stroke="#6c7075"/>
+    <g text-anchor="middle" font-size="13"><text x="365" y="331">−0.10</text><text x="465" y="331">−0.05</text><text x="565" y="331">0</text><text x="665" y="331">+0.05</text><text x="765" y="331">+0.10</text></g>
+    <text x="357" y="355" font-size="14">Lower error</text><text x="794" y="355" text-anchor="end" font-size="14">Higher error</text>
+    <text x="28" y="386" font-size="14">Whiskers: exploratory 95% percentile intervals from 10,000 paired participant resamples; conditional on these visits.</text>
+    <text x="28" y="411" font-size="13" fill="#454a50">Data: Yozgat et al., Figshare v1, doi:10.6084/m9.figshare.24988658.v1 (CC BY 4.0). New aggregate analysis; no clinical outcome.</text>
+  </g>
+</svg>

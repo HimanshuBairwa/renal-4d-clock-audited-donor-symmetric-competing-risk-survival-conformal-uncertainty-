@@ -1,0 +1,345 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "geo_v2",
+  "results": {
+    "accessions": {
+      "GSE142667": {
+        "accession": "GSE142667",
+        "class1_samples": 30,
+        "diagnosis_counts": {
+          "Antibody Mediated Rejection": 8,
+          "No Rejection": 27,
+          "T- cell mediated rejection": 22
+        },
+        "feature_stability": {
+          "jaccard": 0.3696969697,
+          "k_including_cutoff_ties": 3,
+          "pairs": 66,
+          "tau": 0.3252185796,
+          "tau_defined": 66
+        },
+        "features_in_order": [
+          "C1QA",
+          "C1QB",
+          "C1QC",
+          "CFH",
+          "CFI",
+          "C3",
+          "CD3E",
+          "GZMB",
+          "PRF1",
+          "CXCL9",
+          "CXCL10",
+          "STAT1"
+        ],
+        "features_per_file_minmax": [
+          60448,
+          60466
+        ],
+        "file_sha256": "88266c233c808eac2bfc8a27bae807380d2b0f73c495f29a5e067f5f6d205fc6",
+        "folds_or_perturbations": 12,
+        "group_stability": {
+          "abs_signed_sum": {
+            "observed": {
+              "jaccard": 0.3333333333,
+              "k_including_cutoff_ties": 1,
+              "pairs": 66,
+              "tau": 0.07070707071,
+              "tau_defined": 66
+            },
+            "permuted": {
+              "defined_mean_taus": 64,
+              "jaccard": 0.5089962121,
+              "permutations": 64,
+              "tau": 0.3377525253,
+              "tau_reference_quantiles_025_975": [
+                0.09318181818,
+                0.6196969697
+              ]
+            }
+          },
+          "total_magnitude": {
+            "observed": {
+              "jaccard": 0.2878787879,
+              "k_including_cutoff_ties": 1,
+              "pairs": 66,
+              "tau": 0.03535353535,
+              "tau_defined": 66
+            },
+            "permuted": {
+              "defined_mean_taus": 64,
+              "jaccard": 0.4881628788,
+              "permutations": 64,
+              "tau": 0.3343592172,
+              "tau_reference_quantiles_025_975": [
+                0.02310606061,
+                0.6412878788
+              ]
+            }
+          }
+        },
+        "group_strength_and_cancellation": {
+          "C1q_recognition_transcripts": {
+            "abs_signed_sum": 0.514650185,
+            "fraction_canceled": 0.1193305148,
+            "total_magnitude": 0.584385168
+          },
+          "complement_regulation_and_common": {
+            "abs_signed_sum": 0.4371125676,
+            "fraction_canceled": 0.3113136604,
+            "total_magnitude": 0.6347048613
+          },
+          "cytotoxic_T_context": {
+            "abs_signed_sum": 0.8095898484,
+            "fraction_canceled": 0.08440158152,
+            "total_magnitude": 0.8842193609
+          },
+          "interferon_chemokines": {
+            "abs_signed_sum": 0.4990258368,
+            "fraction_canceled": 0.1161351347,
+            "total_magnitude": 0.5645951733
+          }
+        },
+        "grouping": "57 specimens from 53 recipients; published matrix lacks verified recipient crosswalk. Descriptive positive-weight perturbations only: NO patient CV or performance claim.",
+        "max_additivity_error_raw_margin": 2.442490654e-15,
+        "median_within_vs_between_group_abs_spearman": [
+          0.8727772881,
+          0.6163156523
+        ],
+        "metadata_sha256": "b6b316f0f1923fd61c01b1c0cbfade9292b75160e7ebcdc2507500e1a56c72c6",
+        "n_samples": 57,
+        "oof_model_comparison": null,
+        "panel": {
+          "C1q_recognition_transcripts": {
+            "ENSG00000159189": "C1QC",
+            "ENSG00000173369": "C1QB",
+            "ENSG00000173372": "C1QA"
+          },
+          "complement_regulation_and_common": {
+            "ENSG00000000971": "CFH",
+            "ENSG00000125730": "C3",
+            "ENSG00000205403": "CFI"
+          },
+          "cytotoxic_T_context": {
+            "ENSG00000100453": "GZMB",
+            "ENSG00000180644": "PRF1",
+            "ENSG00000198851": "CD3E"
+          },
+          "interferon_chemokines": {
+            "ENSG00000115415": "STAT1",
+            "ENSG00000138755": "CXCL9",
+            "ENSG00000169245": "CXCL10"
+          }
+        },
+        "panel_features": 12,
+        "scaling": null,
+        "scope": "57 specimens / 53 recipients; no verified patient crosswalk. Descriptive positive-weight perturbations of same specimens. No OOF performance.",
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142667/suppl/GSE142667_RAW.tar"
+      },
+      "GSE230858": {
+        "accession": "GSE230858",
+        "class1_samples": 60,
+        "diagnosis_counts": {
+          "LTGS": 29,
+          "NP": 19,
+          "TCMR": 40,
+          "aABMR": 20
+        },
+        "feature_stability": {
+          "jaccard": 0.38,
+          "k_including_cutoff_ties": 3,
+          "pairs": 10,
+          "tau": 0.3222222222,
+          "tau_defined": 10
+        },
+        "features_in_order": [
+          "let-7a-5p",
+          "let-7b-5p",
+          "let-7c",
+          "miR-29a-3p",
+          "miR-29b-3p",
+          "miR-29c-3p",
+          "miR-200a-3p",
+          "miR-200b-3p",
+          "miR-200c-3p"
+        ],
+        "file_sha256": "bd5557217cf89bb06190f98860cbbbbab364b01b9cb1b395323d4e72c808f22c",
+        "folds_or_perturbations": 5,
+        "group_stability": {
+          "abs_signed_sum": {
+            "observed": {
+              "jaccard": 0.3,
+              "k_including_cutoff_ties": 1,
+              "pairs": 10,
+              "tau": -0.06666666667,
+              "tau_defined": 10
+            },
+            "permuted": {
+              "defined_mean_taus": 64,
+              "jaccard": 0.53125,
+              "permutations": 64,
+              "tau": 0.3666666667,
+              "tau_reference_quantiles_025_975": [
+                -0.2,
+                0.7333333333
+              ]
+            }
+          },
+          "total_magnitude": {
+            "observed": {
+              "jaccard": 0.4,
+              "k_including_cutoff_ties": 1,
+              "pairs": 10,
+              "tau": 0.2,
+              "tau_defined": 10
+            },
+            "permuted": {
+              "defined_mean_taus": 64,
+              "jaccard": 0.5484375,
+              "permutations": 64,
+              "tau": 0.375,
+              "tau_reference_quantiles_025_975": [
+                -0.2,
+                0.7333333333
+              ]
+            }
+          }
+        },
+        "group_strength_and_cancellation": {
+          "let7_RAS_family": {
+            "abs_signed_sum": 0.5186629435,
+            "fraction_canceled": 0.3724652501,
+            "total_magnitude": 0.826508721
+          },
+          "miR200_ZEB_EMT_family": {
+            "abs_signed_sum": 0.4672230152,
+            "fraction_canceled": 0.4376271415,
+            "total_magnitude": 0.8308064802
+          },
+          "miR29_ECM_family": {
+            "abs_signed_sum": 0.3210011797,
+            "fraction_canceled": 0.3762164962,
+            "total_magnitude": 0.5146035086
+          }
+        },
+        "grouping": "108 distinct Patient titles in 108-recipient discovery cohort; explicit RCC stem -> GSM join, no positional matching",
+        "input_features": 828,
+        "mapping_sha256": "1f55b4a584d4a30eff17eee7ee63688f1789403c0f2515a0cad6157a655584cb",
+        "max_additivity_error_raw_margin": 1.776356839e-15,
+        "median_within_vs_between_group_abs_spearman": [
+          0.223136542,
+          0.1367146409
+        ],
+        "metadata_sha256": "7cebe4dca4a5fff5d21b54132401d520d4a8ad79190902048c5b2bdc0ec7eb94",
+        "n_samples": 108,
+        "oof_model_comparison": {
+          "Robust_ElasticNet": {
+            "ci95": [
+              0.5215190972,
+              0.7329947917
+            ],
+            "delta_vs_unscaled_same_model": 0.09097222222,
+            "oof_auc": 0.6302083333,
+            "paired_delta_ci95": [
+              0.03090277778,
+              0.1510416667
+            ]
+          },
+          "Robust_HistGB": {
+            "ci95": [
+              0.4798524306,
+              0.6941059028
+            ],
+            "delta_vs_unscaled_same_model": 0.0,
+            "oof_auc": 0.5888888889,
+            "paired_delta_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Standard_ElasticNet": {
+            "ci95": [
+              0.5298611111,
+              0.7388888889
+            ],
+            "delta_vs_unscaled_same_model": 0.09756944444,
+            "oof_auc": 0.6368055556,
+            "paired_delta_ci95": [
+              0.034375,
+              0.1611111111
+            ]
+          },
+          "Standard_HistGB": {
+            "ci95": [
+              0.4798524306,
+              0.6941059028
+            ],
+            "delta_vs_unscaled_same_model": 0.0,
+            "oof_auc": 0.5888888889,
+            "paired_delta_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Unscaled_ElasticNet": {
+            "ci95": [
+              0.4270833333,
+              0.6486197917
+            ],
+            "delta_vs_unscaled_same_model": 0.0,
+            "oof_auc": 0.5392361111,
+            "paired_delta_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Unscaled_HistGB": {
+            "ci95": [
+              0.4798524306,
+              0.6941059028
+            ],
+            "delta_vs_unscaled_same_model": 0.0,
+            "oof_auc": 0.5888888889,
+            "paired_delta_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "panel": {
+          "let7_RAS_family": {
+            "MIMAT0000062": "let-7a-5p",
+            "MIMAT0000063": "let-7b-5p",
+            "MIMAT0000064": "let-7c"
+          },
+          "miR200_ZEB_EMT_family": {
+            "MIMAT0000318": "miR-200b-3p",
+            "MIMAT0000617": "miR-200c-3p",
+            "MIMAT0000682": "miR-200a-3p"
+          },
+          "miR29_ECM_family": {
+            "MIMAT0000086": "miR-29a-3p",
+            "MIMAT0000100": "miR-29b-3p",
+            "MIMAT0000681": "miR-29c-3p"
+          }
+        },
+        "panel_features": 9,
+        "scaling": "Same log1p prespecified panel and folds; scaling fit on training data only. ElasticNet logistic C=.5, l1_ratio=.5, saga, tol=1e-6; fixed HistGB as baseline. AUROC CIs and scale contrasts stratify 10000 paired held-out recipient resamples, conditional on fitted predictions.",
+        "scope": "Grouped five-fold OOF; concurrent diagnostic class only.",
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230858/suppl/GSE230858_processed_data.txt.gz"
+      }
+    },
+    "interpretation": "Raw-margin TreeSHAP; mean |within-person sum| vs mean within-person sum of magnitudes, not squared energy. Same 64 size-preserving permutations in both controls. Coarse tau over 3 or 4 groups. Neither expression correlation nor attribution stability identifies pathway activation."
+  }
+}

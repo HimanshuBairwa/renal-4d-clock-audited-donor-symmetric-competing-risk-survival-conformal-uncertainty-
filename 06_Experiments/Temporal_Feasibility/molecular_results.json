@@ -1,0 +1,25 @@
+{
+  "scope": "Exploratory public urine relative-profile masking only; no clinical target",
+  "data_doi": "10.6084/m9.figshare.24988658.v1",
+  "sha256": "61fb33da960530160599aa298ac02761e73d99baa72e11805bd11009a74703f1",
+  "python": "3.11.3", "numpy": "1.26.4", "defusedxml": "0.7.1", "tie_tolerance": 1e-12,
+  "audit": {
+    "all_distinct_patient_tokens":61,"day_label_patient_counts":{"1":26,"2":25,"3":39,"4":44,"5":52,"6":46,"7":20},
+    "distinct_feature_labels":2901,"first_week_day_columns":257,"first_week_distinct_tokens":60,"n_feature_rows":2901,
+    "negative_selected_entries":0,"non_first_week_day_columns":244,"nonfinite_selected_entries":0,"replicate_columns_collapsed":0,
+    "sample_columns":501,"selected_cached_formulas":0,"selected_sample_columns":99,"triplet_complete_keys":33,"triplet_nominal_days":[4,5,6]
+  },
+  "scores": {
+    "middle": {
+      "canonical_shift":{"mean_TV":0.32024349,"median_TV":0.31720333,"n_people":33,"paired_mean_delta_vs_carry":0.00167611,"wins_ties_losses_vs_carry":[19,0,14]},
+      "carry_forward":{"mean_TV":0.31856738,"median_TV":0.31744019,"n_people":33,"paired_mean_delta_vs_carry":0.0,"wins_ties_losses_vs_carry":[0,33,0]},
+      "other_people_reference":{"mean_TV":0.43973941,"median_TV":0.41156146,"n_people":33,"paired_mean_delta_vs_carry":0.12117203,"wins_ties_losses_vs_carry":[1,0,32]},
+      "two_sided_linear":{"mean_TV":0.25006527,"median_TV":0.23623754,"n_people":33,"paired_mean_delta_vs_carry":-0.06850212,"wins_ties_losses_vs_carry":[31,0,2]}
+    },
+    "last": {
+      "canonical_shift":{"mean_TV":0.29563237,"median_TV":0.287598,"n_people":33,"paired_mean_delta_vs_carry":0.01213539,"wins_ties_losses_vs_carry":[5,0,28]},
+      "carry_forward":{"mean_TV":0.28349698,"median_TV":0.27954693,"n_people":33,"paired_mean_delta_vs_carry":0.0,"wins_ties_losses_vs_carry":[0,33,0]},
+      "other_people_reference":{"mean_TV":0.45992253,"median_TV":0.43846699,"n_people":33,"paired_mean_delta_vs_carry":0.17642555,"wins_ties_losses_vs_carry":[0,0,33]}
+    }
+  }
+}

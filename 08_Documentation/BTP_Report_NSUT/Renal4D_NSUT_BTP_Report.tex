@@ -1,0 +1,470 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small\textit{Renal-4D v8.1 --- NSUT B.Tech. Project Report}}
+\lhead{\small\textit{Department of Computer Science and Engineering}}
+\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+
+% === EDIT STUDENT AND SUPERVISOR DETAILS BEFORE COMPILING ===
+\newcommand{\StudentOne}{[Student Name 1] (Roll No.: \_\_\_\_\_\_\_\_\_\_)}
+\newcommand{\StudentTwo}{[Student Name 2] (Roll No.: \_\_\_\_\_\_\_\_\_\_)}
+\newcommand{\SupervisorName}{[Supervisor Name, Designation]}
+% ==============================================================
+
+\begin{document}
+
+% ---------------- FRONT PAGE ----------------
+\begin{titlepage}
+\centering
+\vspace*{0.2cm}
+{\Large\textbf{NETAJI SUBHAS UNIVERSITY OF TECHNOLOGY}}\\[0.15cm]
+{\normalsize\textbf{DWARKA, NEW DELHI -- 110078}}\\[0.7cm]
+\includegraphics[width=3.0cm]{Nsut_logo.png}\\[0.7cm]
+{\small A Project Report submitted in partial fulfillment of the requirements for the award of the degree of}\\[0.25cm]
+{\large\textbf{Bachelor of Technology}}\\[0.1cm]
+{\normalsize in}\\[0.1cm]
+{\large\textbf{Computer Science and Engineering}}\\[0.8cm]
+\rule{\linewidth}{0.6pt}\\[0.35cm]
+{\LARGE\textbf{Renal-4D v8.1: Multimodal Evidence Lanes, Conformal Uncertainty Quantification, and Guarded Competing-Risk Protocol for Renal Allograft Surveillance}}\\[0.35cm]
+\rule{\linewidth}{0.6pt}\\[0.9cm]
+{\normalsize\textbf{Submitted by:}}\\[0.35cm]
+{\large \StudentOne}\\[0.2cm]
+{\large \StudentTwo}\\[0.9cm]
+{\normalsize\textbf{Under the Supervision of:}}\\[0.3cm]
+{\large \textbf{\SupervisorName}}\\[0.2cm]
+{\normalsize Department of Computer Science and Engineering}\\[0.9cm]
+\vfill
+{\large\textbf{Department of Computer Science and Engineering}}\\
+{\normalsize Netaji Subhas University of Technology, New Delhi -- 110078}\\
+{\normalsize December 2026}
+\end{titlepage}
+
+% ---------------- CERTIFICATE ----------------
+\pagenumbering{roman}
+\section*{CERTIFICATE}
+\addcontentsline{toc}{section}{Certificate}
+\vspace{0.3cm}
+This is to certify that the project report entitled ``\textbf{Renal-4D v8.1: Multimodal Evidence Lanes, Conformal Uncertainty Quantification, and Guarded Competing-Risk Protocol for Renal Allograft Surveillance}'' submitted by \textbf{\StudentOne} and \textbf{\StudentTwo} in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Technology in Computer Science and Engineering} at Netaji Subhas University of Technology, New Delhi, embodies original work carried out under my supervision during the academic session 2026--2027. To the best of my knowledge, the matter embodied in this report has not been submitted elsewhere for the award of any other degree or diploma.
+\vspace{1.8cm}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+\underline{\hspace{5.8cm}} & \underline{\hspace{4.2cm}} \\
+\textbf{\SupervisorName} & \textbf{Date} \\
+Department of CSE, NSUT & New Delhi -- 110078 \\
+\end{tabular*}
+\vspace{1.5cm}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+\underline{\hspace{5.8cm}} & \underline{\hspace{4.2cm}} \\
+\textbf{Head of Department / BTP Coordinator} & \textbf{Internal / External Examiner} \\
+\end{tabular*}
+\newpage
+
+% ---------------- TABLE OF CONTENTS ----------------
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+% ---------------- ABSTRACT ----------------
+\pagenumbering{arabic}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+Non-invasive biomarkers in urinary extracellular vesicles (uEVs), biopsy transcriptomics, and routine clinical registries are frequently conflated in kidney transplantation research. A molecular classifier measured at the time of an indication biopsy measures contemporaneous histologic injury rather than prospective multi-year graft survival, while survival models trained on observational registries can achieve strong discrimination yet fail external probability calibration or emit clinically uninformative lower bounds. Moreover, multi-institution datasets rarely contain matched patient-level profiles across clinical records, uEV complement proteomics, host/donor complement genetics, and uEV microRNAs simultaneously.
+
+This B.Tech. Project delivers Renal-4D v8.1, a reproducible, uncertainty-aware research architecture and protocol built around strict evidentiary isolation across three independent lanes: (1) retrospective molecular diagnosis and cross-sectional Chronic Kidney Disease (CKD) calibration stress tests (GSE131179, GSE230858, GSE275824, and UCI CKD), (2) native-CKD competing-horizon survival benchmarking with conformal lower time bounds (UAE cohort, n = 485), and (3) a memory-isolated, guarded competing-risk registry protocol designed for OPTN/SRTR transplant surveillance.
+
+Replaying the locked public protocol passed 14 of 15 registered validation gates, including all 9 molecular diagnostic gates (GSE131179 AUROC 0.9722, GSE230858 AUROC 0.7976, GSE275824 AUROC 0.7778), paired 60-month UAE non-inferiority versus Ridge (Brier delta -0.002031, AUROC delta +0.007870), canonical UCI control parity, and a 54.7\% reduction in peak worker resident memory on synthetic multi-process isolation (339.17 MiB down to 153.57 MiB with byte-identical artifacts). One locked gate failed transparently: 2 of 122 legacy Mondrian high-risk lower bounds collapsed to the 60-month horizon cap, leaving the public release at NO-GO (staging only). Alongside exact-rank conformal alternatives and UCI laboratory masking diagnostics, the local guarded evaluation completed all 36 non-publish CPU compute stages, establishing exact zero donor log-rate leakage over 19,853 shared-donor pairs and >= 0.9004 simultaneous conformal coverage while keeping A100 BF16 execution and strict CNI composites explicitly reported as pending.
+
+\newpage
+\section{Introduction}
+\subsection{Background and Clinical Context}
+Kidney transplantation offers the longest survival and highest quality of life for patients with end-stage kidney disease (ESKD), yet late immune-mediated injury, interstitial fibrosis, tubular atrophy, and competing recipient mortality continue to erode long-term graft survival. Non-invasive urinary extracellular vesicle (uEV) proteomics, urinary exosomal microRNAs (miRNAs), biopsy transcriptomics, and donor/recipient complement genetics hold strong diagnostic promise, but clinical machine learning studies frequently blend distinct clinical tasks into a single unspecified prediction pipeline.
+
+Specifically, a molecular assay obtained concurrently with a clinically indicated renal allograft biopsy discriminates an active pathology state at the time of tissue sampling \cite{suthanthiran2013,elfekih2025}. By contrast, forecasting future renal graft failure requires an explicit prediction landmark t0, verified feature visibility before t0, horizon-specific absolute risk calibration, and explicit accounting for competing recipient death \cite{loupy2019,coemans2025,truchot2025}. Similarly, a high area under the receiver operating characteristic curve (AUROC) on retrospective native chronic kidney disease (CKD) data does not guarantee well-calibrated risk probabilities or informative time-to-event uncertainty intervals \cite{raynaud2026,candes2023}.
+
+\subsection{Motivation}
+Four concrete clinical and methodological gaps motivate the design of Renal-4D v8.1:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Molecular-to-Prognostic Conflation:} Prior uEV studies predominantly enroll small single-center diagnostic cohorts (for example, Lim et al. 2024 with 40 enrollees and 3 acute rejection cases; Levy Erez et al. 2026 with 29 pediatric recipients; Tajima et al. 2026 with 6 discovery and 70 validation patients) rather than prospective matched four-modality prognostic cohorts \cite{lim2024,levyerez2026,tajima2026}.
+\item \textbf{Complement Convergence and Compartment Ambiguity:} Classical (C1q/C4d), lectin (MBL/MASP), and alternative complement pathways converge at shared C3 cleavage and terminal C5b-9 membrane attack assembly \cite{santarsiero2023,murata2009}. Total urinary EV protein abundance cannot by itself prove an active initiating pathway without compartment topology and activation-specific neoepitope evidence \cite{isaksson2021,welsh2024misev}.
+\item \textbf{Uncertainty Degeneracy Under Censoring and Coarsening:} Even when 60-month point discrimination is strong (AUROC > 0.90), model-assisted conformal survival bands under right censoring can collapse high-risk lower time bounds to the horizon cap, hiding failure modes unless inspected by explicit safety gates \cite{farina2026,candes2023}.
+\item \textbf{Data Leakage, Availability Clocks, and Consumer RAM Limits:} Real electronic health and transplant registry tables record follow-up events, lab collections, and reporting dates separately. Joining future-reported values, breaking shared-donor clusters across cross-validation folds, or fitting monolithic arrays inside an 8 GiB RAM machine produces silent leakage or memory exhaustion.
+\end{itemize}
+\subsection{Objective}
+The overarching objective of this B.Tech. Project is to build, verify, and audit Renal-4D v8.1---a scientifically honest, reproducibly gated, and memory-isolated multi-lane evaluation framework. Rather than overclaiming an unverified four-modality classifier, Renal-4D separates retrospective public molecular/CKD evidence (Lane 1 \& Lane 2) from a guarded transplant registry protocol (Lane 3) that enforces strict availability clocks, exact algebraic shared-donor cancellation, competing-risk splines, distribution-free conformal bounds, and hard computational invariants.
+
+\section{Literature Survey and Problem Statement}
+To establish an empirically defensible engineering contract, we conducted a structured multi-source evidence synthesis covering non-invasive urinary/EV rejection biomarkers, complement pathway immunobiology, competing-risk transplant survival modeling, distribution-free conformal prediction, and explainable AI identifiability limits \cite{collins2024tripod,lundberg2017}. Table 2.1 summarizes representative flagship works alongside the specific evidentiary ceilings addressed by Renal-4D.
+
+\subsection{Urinary \& Extracellular Vesicle Biomarkers in Kidney Rejection}
+Landmark multicenter validation by Suthanthiran et al. (CTOT-04, 2013) demonstrated that a three-gene urinary-cell mRNA signature detects acute T-cell-mediated rejection (TCMR) at biopsy \cite{suthanthiran2013}. More recently, El Fekih et al. (ExoTRU, 2025) translated an exosomal urinary mRNA signature across 226 samples from 214 patients to an independent validation cohort (n = 36), achieving AUROC 0.838 for any-cause rejection (94\% sensitivity, 52\% specificity, 62\% PPV) and 0.756 for six-gene TCMR/ABMR discrimination \cite{elfekih2025}. In Korea, Lim et al. (2024) conducted a randomized pilot combining blood mRNA, urinary-cell mRNA, uEV miRNA (miR-21-5p, miR-31-5p, miR-4532), and uEV proteins (hemopexin, tetraspanin-1) across 40 enrolled (35 completing) high-immunologic-risk recipients; although protocol biopsies declined (12.5\% vs 47.4\%, p = 0.027), only 3 acute rejection episodes occurred and equal-weight component sums were uncalibrated \cite{lim2024}.
+
+On the discovery transcriptomic and proteomic side, Seo et al. (2023) assembled a 108-recipient uEV discovery cohort (GSE230858) and 260-recipient validation panel for TCMR \cite{seo2023}, while Tajima et al. (2026) screened 6 discovery specimens and 103 serial validation samples from 70 recipients, reporting miR-7975 validation AUROC 0.825 (95\% CI 0.698--0.953) alongside in vitro TGF-beta1 tubular EV experiments \cite{tajima2026}. Levy Erez et al. (2026) analyzed uEV proteomics in 29 pediatric recipients plus 3 controls, identifying 192 differentially abundant proteins and 125 Gene Ontology biological processes including classical complement enrichment \cite{levyerez2026}. Ambarsari et al. (2026) synthesized 16 heterogeneous uEV rejection studies, confirming persistent standardization and sample-size gaps \cite{ambarsari2026}. Crucially, across all reviewed repositories, no matched US cohort containing concurrent clinical, uEV complement proteomics, genotype, and uEV miRNA profiles was verified.
+
+\subsection{Complement Cascade Convergence, Compartment Specificity \& Genetics}
+In renal allograft injury, classical antibody-triggered C1 complexes, lectin recognition molecules (MBL/MASP), and spontaneous alternative tick-over share C4/C2 and C3 convertase machinery before converging on downstream C3b amplification, anaphylatoxins (C3a, C5a), and C5b-9 membrane attack complexes \cite{santarsiero2023,murata2009}. Consequently, Banff 2022 and KDIGO 2024 guidelines treat peritubular capillary C4d deposition, microvascular inflammation, donor-specific antibodies (DSA), and molecular transcripts as orthogonal diagnostic inputs rather than attributing an active initiating arm from total soluble C3/C4 levels \cite{naesens2024banff,vivarelli2024kdigo}. Under MISEV2023 and the ISEV Urine Task Force position paper, bottom-up proteomics of crude urinary pellets can reflect filtered plasma albumin, uromodulin, or external protein corona rather than intravesicular complement activation unless neoepitope and compartment controls are performed \cite{welsh2024misev,erdbruegger2021,isaksson2021}. Likewise, complement genetic associations remain non-deterministic: an early donor C3 allotype report \cite{brown2006} did not replicate in a larger cohort \cite{varagunam2009}, and rare variants require careful functional curation to avoid false pathogenic scoring \cite{ren2021}.
+
+\subsection{Competing-Risk Survival, Calibration Transportability \& Mate Contrasts}
+At registry scale, Loupy et al. (2019) derived the multimodal iBox survival score across 7,557 recipients \cite{loupy2019}. However, Raynaud et al. (2026) externally evaluated iBox variants across 12,683 recipients in 21 centers and demonstrated that even with C-index 0.79--0.87 and Brier scores 0.08--0.11, probability calibration deteriorated across external cohorts \cite{raynaud2026}. Proper scoring rules and continuous competing-risk formulations explicitly separating graft failure from death with a functioning graft are essential for unbiased risk estimation \cite{alberge2025,coemans2025,truchot2025}. Furthermore, paired mate-kidney studies isolate shared deceased-donor quality from recipient-specific risk factors \cite{matsuura2026,husain2024}, though standard nonlinear models entangle donor and recipient covariates unless structured algebraically.
+
+\subsection{Conformal Uncertainty, Censoring Sensitivity \& Noncausal Attribution}
+Cand\`es et al. (2023) established distribution-free Conformalized Survival Analysis for right-censored times, while Romano et al. (2019) introduced Conformalized Quantile Regression (CQR) for finite-sample regression intervals \cite{candes2023,romano2019}. Farina et al. (2026) extended conformal calibration via model-assisted doubly robust inverse censoring adjustment \cite{farina2026}. Separately, Dorn et al. (2025) formalized doubly sharp sensitivity bounds for treatment confounding \cite{dorn2025}, and Lundberg and Lee (2017) introduced Shapley additive attributions (SHAP), which quantify model prediction allocation rather than biochemical or causal pathway reactivity \cite{lundberg2017}.
+
+\begin{table}[H]
+\centering
+\caption{Table 2.1: Comparative summary of prioritized prior literature and evidence boundaries}
+\small
+\begin{tabular}{p{0.24\textwidth} p{0.20\textwidth} p{0.22\textwidth} p{0.24\textwidth}}
+\toprule
+\textbf{Study / Method} & \textbf{Modalities Studied} & \textbf{Scale \& Reported Metric} & \textbf{Key Evidentiary Gap Addressed} \\
+\midrule
+Suthanthiran et al. (2013) [CTOT-04] & Urinary-cell 3-gene mRNA (qPCR) & Biopsy-paired diagnostic signature for TCMR & Diagnostic signature at biopsy; does not output calibrated graft-loss survival probabilities \\
+Lim et al. (2024) & Blood/urinary mRNA, uEV miRNA \& EV protein & 40 enrolled / 35 completers (3 AR); p=0.027 fewer biopsies & Arbitrary equal-weight summation; no calibrated probabilities; ascertainment effect of biopsy disclosure \\
+El Fekih et al. (2025) [ExoTRU] & Urinary EV 4-gene / 6-gene mRNA (qPCR) & 226 samples / 214 patients; validation n=36, AUC 0.838 & For-cause enriched EV mRNA only; missing complement proteomics, genotypes, and calibrated risk \\
+Levy Erez et al. (2026) & Urinary EV LC/MS proteomics & 29 pediatric recipients + 3 controls (192 DAPs; 125 GO) & Abundance enrichment only; no activation neoepitope proof or cross-center ML validation \\
+Tajima et al. (2026) & Urinary EV miRNA (microarray + qRT-PCR) & 6 discovery + 70 validation (103 samples); miR-7975 AUC 0.825 & Single-center Japanese diagnosis; TGF-$\beta$1 in vitro response without direct complement rescue \\
+Loupy (2019) \& Raynaud (2026) [iBox] & Clinical, functional, immunologic \& biopsy scores & 7,557 -> 12,683 recipients (21 centers); C-index 0.79--0.87 & Includes invasive biopsy variables; external calibration varied across centers despite high AUROC \\
+Cand\`es et al. (2023) \& Farina (2026) & Conformalized Survival Analysis / AIPCW & Distribution-free prediction lower bounds under censoring & Model-assisted censoring adjustment can collapse high-risk bounds to horizon cap under coarsening \\
+Renal-4D v8.1 (This Project) & Three isolated evidence lanes + guarded registry protocol & 14/15 public gates + 36 OPTN/SRTR CPU receipts verified & Public NO-GO staging enforced honestly; A100 5-seed BF16 GPU run and strict CNI quarantine pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Problem Statement}
+Given (a) small, heterogeneous public molecular and native-CKD cohorts lacking cross-cohort patient linkages, (b) longitudinal post-transplant registry histories subject to competing mortality, administrative coarsening, and asynchronous laboratory reporting delays, and (c) strict memory ceilings (8 GiB physical host RAM), design and audit a verified machine learning architecture that: (1) isolates diagnostic, native-CKD, and registry evidence lanes with automated cohort quarantine; (2) quantifies matched diagnostic/survival deltas and exact finite-rank vs model-assisted conformal uncertainty; (3) guarantees exact algebraic shared-donor cancellation in paired mate-kidney contrasts under strict pre-index availability clocks (E <= A < t0); and (4) executes deterministically inside isolated child worker processes under fail-closed physical-memory and SHA-256 provenance checks.
+
+\section{Objective and Methodology}
+\subsection{Specific Technical Objectives}
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Evidentiary Lane Isolation \& Leakage Quarantine:} Eliminate cross-cohort target conflation by separating biopsy diagnosis (Lane 1), native CKD survival (Lane 2), and transplant registry forecasting (Lane 3), while quarantining unlinked cohorts (GSE142667, GSE75693, Serum) and post-index clinical measurements.
+\item \textbf{Calibrated Survival \& Distribution-Free Conformal Uncertainty:} Replace point-risk-only reporting with inverse-probability-of-censoring weighted (IPCW) calibration checks, non-inferiority paired bootstraps, exact-rank Mondrian survival lower bounds, and component-simultaneous Conformalized Quantile Regression (CQR) for serum creatinine intervals.
+\item \textbf{Exact Shared-Donor Decomposition \& Competing-Risk Likelihood:} Formulate an additive clamped cubic B-spline competing-risk log-rate model decomposing hazard into donor, recipient, and compatibility blocks so canonical donor effects cancel algebraically in mate-kidney contrasts.
+\item \textbf{Strict Clock Ordering \& Three-Block Attribution:} Enforce verified observation ordering E <= A < t0 separating specimen collection from clinical result visibility, paired with proper-reference Shapley variance decomposition across donor, recipient, and compatibility blocks.
+\item \textbf{Memory-Bounded Worker Isolation \& Cryptographic Reproducibility:} Architect a fail-closed multi-process worker coordinator enforcing a 2,228,224 KiB host memory floor, per-worker 1,100 MiB acceptance cap (1.5 GiB abort), immutable v1--v6 file verification (120/120 files), and SHA-256 digest-bound reporting.
+\end{enumerate}
+\subsection{Three-Lane System Architecture and Evidentiary Separation}
+As depicted in Figure 1, Renal-4D v8.1 rejects naive cross-dataset concatenation. Instead, it constructs a global donor-recipient connected-component graph prior to task selection so that every linked donor, recipient, and follow-up episode stays strictly inside one cross-validation fold ticket across all tasks. Public diagnostic benchmarks (GSE131179, GSE230858, GSE275824, UCI CKD), public native-CKD survival (UAE), and restricted OPTN/SRTR evaluation remain decoupled through independent scoring and release gates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F1_architecture.png}
+\caption{Figure 1: Renal-4D v8.1 study architecture and guarded release boundary separating public benchmarks from restricted registry workers.}
+\end{figure}
+\subsection{Lane 1 --- Public Molecular Diagnostics \& Cross-Sectional Audit}
+Molecular benchmarks reuse recipient-grouped proper, calibration, and test splits to eliminate same-patient inflation. On GSE131179 (biopsy RNA-seq, FPKM), a three-base probability mixture is calibrated via a monotone temperature parameter estimated on proper out-of-fold logits. On GSE230858 (uEV miRNA panel), a 20\% opposite-tail log-ratio component augments the locked three-base mixture, whereas GSE275824 (native-array MVI biopsies) retains the frozen native-array recipe. Pooled AUROC decomposes concordances strictly into within-fold and cross-fold pairs, while paired confidence intervals resample recipients with fitted predictions held fixed. Separately, an inner UCI CKD audit compares clinical-only (5 features), clinical + serum creatinine/albumin (7 features), and full 24-feature panels under 30\% evaluation-only creatinine/albumin masking to expose shortcut reliance without modifying the canonical gate.
+
+\subsection{Lane 2 --- UAE Survival Benchmark \& Exact-Rank Conformal Lower Bounds}
+On the UAE native-CKD cohort (n = 485, 60-month horizon), the point-risk model extends a piecewise exponential baseline hazard H(t) with fixed eGFR hinges and two clinical interactions, outputting risk = 1 - exp[-H(60)]. Matched comparisons against Ridge share identical held-out outcomes and inverse probability of censoring weights (IPCW), reporting Horvitz-Thompson (HT) Brier scores and 3,999 paired component bootstrap draws against locked margins (AUROC lower >= -0.005, Brier upper <= +0.002).
+
+To diagnose horizon-cap degeneracy observed in model-assisted conformal calibration, Renal-4D evaluates exact-rank distribution-free lower bounds using an unexpanded six-feature proper event fit. Discretizing survival mass S(j-1) - S(j) over integer months j = 1..59 with terminal tail S(59), let L\_0(x) denote the earliest month where the cumulative distribution reaches 1 - 10\textasciicircum{}-9 capped at 59. For calibration records with observed feasible interval [a\_i, b\_i] and censored observation time U\_i = min(ceil(T\_i), 60), conformal score dominance holds:
+
+\begin{equation}
+L_0(x_i) - a_i \;\ge\; L_0(x_i) - U_i
+\end{equation}
+Extracting the empirical k = ceil((m + 1)(1 - alpha)) order statistic q at alpha = 0.10 yields the predicted lower time bound floor(L\_0(x) - max(0, q)) clipped to [0, 59]. Stratification by proper-fit 0.25 cap-mass quantiles gives Mondrian exact-rank intervals, evaluated with feasible certain-to-possible empirical coverage intervals.
+
+\subsection{Lane 3 --- Guarded Registry Protocol, Shared-Donor Cancellation \& Spline Likelihood}
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Strict Event \& Availability Clocks:} Every historical clinical input must satisfy verified event time E <= independently supported availability time A < prediction index t0 (at most 32 history tokens). Follow-up visit dates lacking independent report timestamps are isolated into non-primary sensitivity lanes; thoracic CNI cohorts lacking pre-index order resolution remain strictly blocked.
+\item \textbf{Shared-Donor Log-Rate Decomposition \& Exact Cancellation:} For task k, cause c, and elapsed time t, log hazard eta\_ic(t) = log lambda\_ic(t) decomposes with a clamped cubic B-spline basis B(t) into a donor-only scalar d\_k(D\_i), recipient term r\_ikc(t), and compatibility term u\_ikc(t):
+\end{itemize}
+\begin{equation}
+\eta_{ic}(t) = B(t)^{\top}\beta_{kc} + d_k(D_i) + r_{ikc}(t) + u_{ikc}(t)
+\end{equation}
+For two mate recipients i and j transplanted from the same canonical donor D\_i = D\_j, subtracting log hazards cancels d\_k identically across causes and ensemble members:
+
+\begin{equation}
+\eta_{ic}(t) - \eta_{jc}(t) = \bigl(r_{ikc} - r_{jkc}\bigr)(t) + \bigl(u_{ikc} - u_{jkc}\bigr)(t)
+\end{equation}
+Compounded over clamped spline knot intervals with boundaries [0, 30, 90, 365, 1825] elapsed days, evaluating midpoint log-rates across bin exposure Delta\_b(h) with total rate Lambda\_b = sum\_c lambda\_bc and ell\_b = -Lambda\_b * Delta\_b(h) produces proper survival and cause-specific cumulative incidence:
+
+\begin{equation}
+S(h) = \exp\!\left(\sum_b \ell_b\right), \qquad F_c(h) = \sum_b \exp\!\left(\sum_{a<b} \ell_a\right)\bigl[-\operatorname{expm1}(\ell_b)\bigr]\frac{\lambda_{bc}}{\Lambda_b}
+\end{equation}
+Candidate architectures (A0 wide\_linear plus A1--A3 neural and parameter-efficient TabM ensembles \cite{gorishniy2025tabm} on a fixed Poisson offset inner grid) are screened strictly inside outer development folds over a registered 96-step CPU budget, retaining A0 unless validation loss improves by > 0.5 * paired\_se. Uncertainty and explainability combine component-simultaneous CQR intervals for observed serum creatinine, coarsened lower-bound survival conformal sets, and exact three-block Shapley variance covariance decomposition.
+
+\section{Simulation Platform and Requirements}
+Renal-4D v8.1 is engineered to execute deterministically both on resource-constrained academic laptops (8 GiB physical RAM) and, when provisioned, on Linux GPU nodes equipped with NVIDIA A100 80 GB accelerators. Large observational registries easily exceed single-process physical memory if feature construction, multi-fold optimization, calibration, and HTML/PDF publishing coexist in one long-lived Python heap. As demonstrated in the synthetic isolation control, monolithic execution reached a median peak resident set size (RSS) of 339.17 MiB on a 128,000-row x 96-column fixture, whereas splitting execution across sequential single-purpose child processes cut peak RSS by 54.7\% to 153.57 MiB with exact byte-for-byte output parity.
+
+To guarantee safe, repeatable execution without silent swapping or OOM crashes, the coordinator sets OMP\_NUM\_THREADS=1, OPENBLAS\_NUM\_THREADS=1, MKL\_NUM\_THREADS=1, and NUMEXPR\_NUM\_THREADS=1, checks that free physical memory exceeds 2,228,224 KiB (\textasciitilde{}2.13 GiB) before opening restricted archives, and polls child worker RSS every 250 ms against a 1,100 MiB acceptance limit and 1.5 GiB hard abort ceiling. Every stage reads immutable typed shards and emits a SHA-256 digest-verified JSON receipt bound to a single code bundle fingerprint.
+
+\begin{table}[H]
+\centering
+\caption{Table 4.1: Host hardware, memory governance \& accelerator scaling requirements}
+\small
+\begin{tabular}{p{0.25\textwidth} p{0.28\textwidth} p{0.38\textwidth}}
+\toprule
+\textbf{Component / Specification} & \textbf{Configuration / Constraint} & \textbf{Operational Purpose} \\
+\midrule
+Host Operating System \& CPU & Windows 10/11 (x86\_64), Intel64 Family 6 Model 142 Stepping 12 & Local CPU development, unit verification \& edge PDF staging \\
+Host Physical Memory \& Guard & 8 GiB (\textasciitilde{}8,232,668 KiB total); locked admission floor 2,228,224 KiB & Fail-closed preflight blocks private reads under memory pressure \\
+Thread \& BLAS Constraints & OMP / OPENBLAS / MKL / NUMEXPR threads pinned to 1 & Eliminates multi-thread memory spikes and preserves worker parity \\
+Worker RSS Monitoring Policy & 250 ms polling; <= 1,100 MiB acceptance limit; 1.5 GiB hard stop & Observed public max 153.57 MiB (split); private max 599.8 MiB \\
+Planned Accelerator Node & Approved Linux host with NVIDIA A100 80 GB (native BF16) & [PENDING A100 EXECUTION] 5-seed TabM training (seeds 1729--1733) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Table 4.2: Verified software stack and verification toolchain}
+\small
+\begin{tabular}{p{0.25\textwidth} p{0.28\textwidth} p{0.38\textwidth}}
+\toprule
+\textbf{Subsystem} & \textbf{Verified Packages \& Versions} & \textbf{Role in Pipeline} \\
+\midrule
+Core Runtime \& Scientific Stack & Python 3.11.3, NumPy 2.4.6, SciPy 1.17.1, Pandas 3.0.6, Scikit-Learn 1.9.1 & Public benchmark replay, spline optimization, bootstrap \& conformal scoring \\
+Visualization \& Typesetting & Matplotlib 3.11.2, Microsoft Edge Headless (Chromium), Overleaf pdfLaTeX & Deterministic SVG/PNG figure emission, CSS A4 PDF proof, manuscript \\
+Verification \& Static Typing & pytest (isolated cache-free runs), Pyright static checker, py\_compile & 31/31 defense/render tests, 133 compiled files, 0 Pyright errors \\
+Document \& PDF Inspection & python-docx, pypdf, PyMuPDF (fitz), ReportLab, Git Bash shell check & Automated schema checks, page-count verification \& byte parity audit \\
+Deep Tabular Backend (Gated) & PyTorch + TabM encoder (torch: null on local CPU runner) & Pre-registered GPU path gated on synthetic CUDA preflight before admission \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Cryptographic Provenance \& Fail-Closed Admission Rules}
+Every execution begins by checking 120 frozen v1--v6 implementation and validation artifacts (verify\_frozen() == 120/120: 68 v4 files, 22 v5\_frontier, 12 v6\_pan\_optn, 14 v5\_a100, and 4 v6\_a100 experiment files) alongside the locked protocol SHA-256 and executable bundle fingerprint (329446174f4cec7741e33b5121d96374a9026d6c51c9fa8b12fd35c4c7376eb2). No private registry archive is opened if available host RAM falls below 2,228,224 KiB, and only allowlisted aggregate JSON receipts feed downstream defense rendering outside cloud-synced storage.
+
+\section{Results and Discussion}
+\subsection{Public Cohort Inventory and Automated Quarantines}
+Table 5.1 inventories the five measured public cohorts alongside three explicitly blocked cohorts (GSE142667, GSE75693, and Serum), which remain quarantined because specimen-to-recipient groupings could not be independently linked---preventing repeated-specimen data leakage \cite{datasets_pub}.
+
+\begin{table}[H]
+\centering
+\caption{Table 5.1: Public cohort inventory and cryptographic source digests}
+\small
+\begin{tabular}{p{0.21\textwidth} p{0.18\textwidth} p{0.16\textwidth} p{0.14\textwidth} p{0.21\textwidth}}
+\toprule
+\textbf{Cohort} & \textbf{Source SHA-256} & \textbf{People / Rows} & \textbf{Specimens} & \textbf{Admission Status} \\
+\midrule
+GSE131179 & 16ff557f2f9c & 34 & 34 & Measured (FPKM biopsy RNA-seq) \\
+GSE230858 & d9ac918bf5a4 & 108 & 108 & Measured (uEV miRNA panel) \\
+GSE275824 & ac3c25b6f51e & 22 & 61 & Measured (Native array MVI) \\
+UAE & cdc0e0092934 & 485 & -- & Measured (60-month survival) \\
+UCI\_CKD & a5ea96369b85 & 400 & -- & Measured (Cross-sectional control) \\
+GSE142667 & -- & Not measured & -- & Blocked (Unverified grouping) \\
+GSE75693 & -- & Not measured & -- & Blocked (Unverified grouping) \\
+Serum & -- & Not measured & -- & Blocked (Unverified grouping) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Molecular Diagnostic Performance vs Frozen v6}
+Across all three measured molecular datasets, Renal-4D v8.1 surpassed all 9 locked AUROC, Brier score, and recipient-averaged log-loss thresholds (Table 5.2, Figure 2). On GSE131179 (biopsy FPKM RNA-seq, n = 34), AUROC rose from 0.9271 to 0.9722 (280 of 288 concordance credits) while Brier error fell from 0.1162 to 0.0735. On GSE230858 (uEV miRNA, n = 108), augmenting the mixture with 20\% opposite-tail log-ratio features improved AUROC from 0.7802 to 0.7976 and log loss from 0.5573 to 0.5354. Paired recipient-resampled improvements over frozen v6 are strictly positive on GSE131179 ([+0.0035, +0.1182]) and GSE230858 ([+0.0003, +0.0372]), whereas GSE275824 (22 recipients, 61 biopsies) keeps the protected native-array fit cleanly above locked thresholds (Figure 3).
+
+\begin{table}[H]
+\centering
+\caption{Table 5.2: Molecular diagnostic point scores and paired v8.1 - v6 AUROC intervals}
+\scriptsize
+\begin{tabular}{l r r r r r r p{0.20\textwidth}}
+\toprule
+\textbf{Cohort} & \textbf{AUROC v6} & \textbf{AUROC v8.1} & \textbf{Brier v6} & \textbf{Brier v8.1} & \textbf{LogLoss v6} & \textbf{LogLoss v8.1} & \textbf{95\% AUROC Delta CI} \\
+\midrule
+GSE131179 & 0.927083 & 0.972222 & 0.116181 & 0.073532 & 0.356459 & 0.251328 & [+0.0035, +0.1182] \\
+GSE230858 & 0.780208 & 0.797569 & 0.183313 & 0.175454 & 0.557285 & 0.535432 & [+0.0003, +0.0372] \\
+GSE275824 & 0.766150 & 0.777778 & 0.165529 & 0.157623 & 0.497574 & 0.482264 & [-0.0390, +0.0562] \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F2_molecular_points.png}
+\caption{Figure 2: Matched molecular point discrimination, Brier score, and recipient-weighted log loss (v8.1 vs v6).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F3_molecular_changes.png}
+\caption{Figure 3: Fixed-fit paired recipient-resampled candidate-minus-v6 deltas with simultaneous intervals.}
+\end{figure}
+\subsection{UAE 60-Month Survival Non-Inferiority \& Conformal Lower-Band Analysis}
+On the UAE native-CKD cohort (n = 485, 34 events by month 60, effective IPCW support 443.66), the expanded survival model attained 60-month IPCW AUROC 0.910086 and Horvitz-Thompson Brier score 0.049469. In matched 3,999-draw component bootstraps against Ridge (Figure 4), both registered non-inferiority margins were satisfied: paired Brier delta -0.002031 (95\% CI [-0.003607, -0.000513], upper <= +0.002) and paired AUROC delta +0.007870 (95\% CI [-0.003295, +0.018281], lower >= -0.005).
+
+However, inspecting uncertainty intervals revealed a critical failure mode (Table 5.3, Figure 5): the locked legacy model-assisted Mondrian lower gate (G\_UAE\_MONDRIAN) FAILED because 2 of 122 high-risk lower time bounds collapsed to the 60-month horizon cap (365/485 cap-only across all tiers), violating the zero-tolerance cap rule. Evaluating finite-sample exact-rank diagnostics resolved cap-only collapse (0/122 cap-only rows via the 59-month clipping limit), achieving empirical feasible coverage [0.9134, 0.9546] (pooled) and [0.9381, 0.9794] (Mondrian). Nonetheless, Mondrian exact-rank produced 143 narrow one-month intervals and wider mean bands (19.10 vs 9.51 months), confirming that exact-rank diagnostics inform future redesign without overriding the locked gate failure.
+
+\begin{table}[H]
+\centering
+\caption{Table 5.3: UAE 60-month survival lower-band comparison across calibration lanes}
+\small
+\begin{tabular}{p{0.21\textwidth} p{0.18\textwidth} p{0.16\textwidth} p{0.14\textwidth} p{0.21\textwidth}}
+\toprule
+\textbf{Conformal Lane} & \textbf{Feasible Coverage [Certain, Possible]} & \textbf{Mean Width (mo)} & \textbf{1-mo Intervals} & \textbf{High-Risk Cap-Only} \\
+\midrule
+Legacy model-assisted Mondrian (lower) & [0.907216, 0.971134] & 9.509 & Not reported & 2 / 122 (FAIL) \\
+Legacy coarsened & [0.917526, 0.958763] & 18.423 & -- & 0 / 122 \\
+Legacy coarsened-quantile & [0.927835, 0.981443] & 14.491 & -- & 192 (overall) \\
+Exact-rank pooled lower & [0.913402, 0.954639] & 18.200 & 0 & 0 / 122 \\
+Exact-rank Mondrian lower & [0.938144, 0.979381] & 19.097 & 143 & 0 / 122 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F4_uae_forest.png}
+\caption{Figure 4: UAE 60-month matched non-inferiority intervals against Ridge comparator and locked margins.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F5_uae_bands.png}
+\caption{Figure 5: UAE feasible empirical coverage bounds and lower-bound cap degeneracy vs exact-rank bands.}
+\end{figure}
+\subsection{UCI CKD Masking Stress Audit \& Synthetic Worker Isolation}
+In the canonical UCI CKD control (n = 400; 250 CKD, 150 non-CKD; frozen Ridge AUROC 0.99981, Boost AUROC 0.99989), parity was maintained identically. Under evaluation-only 30\% laboratory masking of serum creatinine (sc) and urine albumin (al) (Table 5.4, Figure 6), clinical+sc/al AUROC fell from 0.9553 to 0.8994 and empirical label-set coverage dropped \textasciitilde{}0.100 (0.9251 to 0.8252; non-CKD subgroup 0.9600 to 0.6667), whereas the full 24-feature panel preserved AUROC 0.9913 and coverage 0.9001 due to redundant hematologic and urinary correlates. Separately, synthetic process isolation (Table 5.5, Figure 7) cut median peak RSS from 339.17 MiB (monolithic) to 153.57 MiB (split fit child), keeping coordinator RSS at 19.14 MiB and guaranteeing exact byte parity.
+
+\begin{table}[H]
+\centering
+\caption{Table 5.4: UCI CKD cross-sectional feature subsets and 30\% evaluation-only masking stress}
+\scriptsize
+\begin{tabular}{p{0.28\textwidth} p{0.11\textwidth} p{0.11\textwidth} p{0.11\textwidth} p{0.12\textwidth} p{0.11\textwidth}}
+\toprule
+\textbf{Predictor Panel} & \textbf{AUROC} & \textbf{Brier} & \textbf{Coverage} & \textbf{Mean Set Size} & \textbf{Empty Rate} \\
+\midrule
+Clinical only (5 predictors) & 0.866940 & 0.136335 & 0.925109 & 1.3249 & 0.0000 \\
+Clinical + SCr / Albumin (7 predictors) & 0.955335 & 0.080806 & 0.925109 & 1.0752 & 0.0025 \\
+Clinical + SCr / Albumin (30\% masked) & 0.899431 & 0.143643 & 0.825192 & 1.0829 & 0.0323 \\
+Full panel (24 predictors) & 0.991796 & 0.021029 & 0.902646 & 0.9102 & 0.0898 \\
+Full panel (30\% masked SCr / Albumin) & 0.991324 & 0.022945 & 0.900121 & 0.9101 & 0.0899 \\
+Full without SCr / Albumin proxies (18) & 0.988300 & 0.028792 & 0.919946 & 0.9350 & 0.0650 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Table 5.5: Synthetic worker isolation benchmark (128,000 rows x 96 cols, 3 repeats)}
+\small
+\begin{tabular}{p{0.24\textwidth} p{0.20\textwidth} p{0.22\textwidth} p{0.24\textwidth}}
+\toprule
+\textbf{Execution Path / Child Stage} & \textbf{Median Peak RSS (MiB)} & \textbf{Median Wall Time} & \textbf{Invariant / Note} \\
+\midrule
+Monolithic baseline (median, 3 repeats) & 339.17 & 2.863 s & Reference run \\
+Split: audit child & 30.09 & 1.636 s & Byte-identical staging \\
+Split: fit child (largest worker peak) & 153.57 & 1.632 s & 54.7\% peak RSS reduction vs monolithic \\
+Split: score child (no refit) & 145.54 & 1.174 s & Loads weights without training state \\
+Split: association child & 74.80 & 0.946 s & Aggregate output only \\
+Split: publish child & 28.71 & 0.822 s & Cumulative split wall: 6.222 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F6_uci_audit.png}
+\caption{Figure 6: UCI CKD label-conditional coverage and 30\% creatinine/albumin evaluation-only masking stress.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{F7_worker_isolation.png}
+\caption{Figure 7: Synthetic multi-process worker RSS reduction (339.17 MiB down to 153.57 MiB) vs acceptance limit.}
+\end{figure}
+\subsection{Locked Release Gate Disposition}
+Table 5.9 summarizes all 15 locked public gates. Fourteen passed strictly; the lone failure on G\_UAE\_MONDRIAN (2/122 high-risk cap-only rows) correctly holds the public v8.1 release at NO-GO (staging only) rather than silently altering the registered threshold.
+
+\begin{table}[H]
+\centering
+\caption{Table 5.9: Complete locked public v8.1 release gate ledger (14/15 PASS -> NO-GO staging only)}
+\small
+\begin{tabular}{p{0.24\textwidth} p{0.20\textwidth} p{0.22\textwidth} p{0.24\textwidth}}
+\toprule
+\textbf{Locked Gate ID} & \textbf{Disposition} & \textbf{Observed Metric} & \textbf{Registered Threshold} \\
+\midrule
+G\_DIAG\_GSE131179\_AUC & PASS & 0.972222 & >= 0.968800 \\
+G\_DIAG\_GSE131179\_BRIER & PASS & 0.073532 & <= 0.079100 \\
+G\_DIAG\_GSE131179\_LOGLOSS & PASS & 0.251328 & <= 0.376459 \\
+G\_DIAG\_GSE230858\_AUC & PASS & 0.797569 & >= 0.775208 \\
+G\_DIAG\_GSE230858\_BRIER & PASS & 0.175454 & <= 0.188313 \\
+G\_DIAG\_GSE230858\_LOGLOSS & PASS & 0.535432 & <= 0.577285 \\
+G\_DIAG\_GSE275824\_AUC & PASS & 0.777778 & >= 0.761150 \\
+G\_DIAG\_GSE275824\_BRIER & PASS & 0.157623 & <= 0.170529 \\
+G\_DIAG\_GSE275824\_LOGLOSS & PASS & 0.482264 & <= 0.517574 \\
+G\_FROZEN & PASS & 120 files & 120 files unchanged \\
+G\_QUARANTINE & PASS & Verified & GSE142667, GSE75693, Serum blocked \\
+G\_UAE\_AUC\_NONINF & PASS & +0.007870 [-0.003295, +0.018281] & Lower CI >= -0.005 \\
+G\_UAE\_BRIER\_NONINF & PASS & -0.002031 [-0.003607, -0.000513] & Upper CI <= +0.002 \\
+G\_UAE\_MONDRIAN & FAIL & 2 / 122 cap-only rows & 0 / 122 allowed (NO-GO) \\
+G\_UCI\_CONTROL & PASS & Parity verified & Canonical control unchanged \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Conclusion and Future Work}
+\subsection{Conclusion}
+Renal-4D v8.1 establishes an auditable, fail-closed engineering and statistical foundation for non-invasive renal biomarker and transplant registry modeling. Across the locked public replay, 14 of 15 validation gates passed cleanly---confirming consistent improvements across GSE131179 (AUROC 0.9722), GSE230858 (AUROC 0.7976), and GSE275824 (AUROC 0.7778), matched 60-month UAE non-inferiority against Ridge (Brier delta -0.002031, AUROC delta +0.007870), canonical UCI CKD parity under lab-masking stress diagnostics, and a 54.7\% reduction in peak worker RSS under process isolation (339.17 MiB down to 153.57 MiB). Rather than masking failure modes, the gate framework transparently flags legacy UAE high-risk cap collapse (2/122) as NO-GO for deployment and isolates exact-rank finite-sample diagnostics alongside verified cryptographic receipts.
+
+Complementarily, the public codebase defines and unit-verifies the entire guarded transplant registry protocol---shared-donor exact cancellation, clamped B-spline competing risks, strict availability ordering E <= A < t0, and fail-closed worker orchestration---while keeping all restricted registry outputs strictly separated inside local aggregate evaluation dossiers outside cloud synchronization.
+
+\subsection{Limitations and Future Work}
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Repairing Conformal High-Risk Calibration:} Develop adaptive-cutoff or non-degeneracy-constrained censoring-adjusted Mondrian calibration \cite{farina2026} to resolve both the 2/122 legacy cap collapse and the 143/485 one-month exact-rank interval concentration.
+\item \textbf{Native Five-Seed A100 Execution ([PENDING A100 EXECUTION]):} Execute the pre-registered 16-epoch native BF16 TabM training protocol across seeds 1729--1733 on an NVIDIA A100 80 GB Linux host after synthetic CUDA preflight verification, testing whether richer non-linear compatibility interactions close the deceased-donor Kidney AUROC margin against Boost.
+\item \textbf{Prospective Matched Four-Modality \& Complement Neoepitope Assay Collection:} Acquire an ethically approved, single-patient-matched prospective cohort combining clinical EHR, activation-specific uEV complement fragment/topology panels (e.g., C4d, C3b/iC3b, C5b-9 with albumin/uromodulin negative controls under MISEV2023), host/donor genotypes, and uEV miRNA.
+\item \textbf{Orthogonal Biological \& Silent Prospective Clinical Validation:} Validate prioritized miRNA-complement candidates via target-site luciferase reporter mutations and mimic/inhibitor rescue assays, followed by multi-center external recalibration and silent shadow-mode evaluation before clinical decision-curve deployment.
+\end{itemize}
+\subsection{Verified Public SHA-256 Provenance}
+\begin{table}[H]
+\centering
+\caption{Cryptographic SHA-256 digests of locked public bundle artifacts}
+\small
+\begin{tabular}{p{0.36\textwidth} p{0.58\textwidth}}
+\toprule
+\textbf{Artifact} & \textbf{SHA-256 Digest} \\
+\midrule
+v8.1 executable bundle & \texttt{329446174f4cec7741e33b5121d96374a9026d6c51c9fa8b12fd35c4c7376eb2} \\
+Locked v8.1 protocol & \texttt{8f7b82bdeeb7722c5a02566ab911505744c3e0ab0ddb430dee8c9e3e3b2c0a89} \\
+Public CPU receipt JSON & \texttt{b0c953eb4185f9172838d1bbc1a796f740924d58d209acfc8a439c1798272679} \\
+Staging manifest JSON & \texttt{3d024d05164d2154506180ee4628f2f879adbf5bc484215f6f84ed85995dba99} \\
+Generated LaTeX metrics (V8\_1\_METRICS.tex) & \texttt{9e391cc17493cd1b8de9566f0fc37056359b6e4a960c7466b737affd19ec67f3} \\
+Edge proof PDF (Staging) & \texttt{b2d25d74d0ffdcd3520fc5f4cc965498ff5ce6672c48fee33671ec3975e0c352} \\
+Print verification receipt & \texttt{bde11ca176cca7e5ea88eb1c22bc869489fd8afdbcc0f22aee5febe9d36ba42d} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{suthanthiran2013} M. Suthanthiran, J. E. Schwartz, R. Ding, M. Abecassis, D. Dadhania, et al., "Urinary-cell mRNA profile and acute cellular rejection in kidney allografts," New England Journal of Medicine, vol. 369, no. 1, pp. 20--31, 2013. DOI: 10.1056/NEJMoa1215555.
+\bibitem{lim2024} J.-H. Lim, B. H. Chung, S.-H. Lee, J. S. Lee, Y. H. Kim, et al., "Efficacy of Integrated Risk Score Using Omics-Based Biomarkers for the Prediction of Acute Rejection in Kidney Transplantation: A Randomized Prospective Pilot Study," Int. J. Mol. Sci., vol. 25, no. 10, p. 5139, 2024. DOI: 10.3390/ijms25105139.
+\bibitem{elfekih2025} R. El Fekih, K. Franzen, J. Hurley, B. C. Haynes, T. Merhej, et al., "An Exosomal mRNA Urine Test for Detection and Risk Stratification of Human Kidney Transplant Rejection," Kidney Int. Rep., 2025. DOI: 10.1016/j.ekir.2025.01.036.
+\bibitem{levyerez2026} D. Levy Erez, S. Eisner, E. Issa, I. Sabah, L. Levin, et al., "Detecting hidden threats: proteomic changes in urinary extracellular vesicles are associated with pediatric kidney allograft rejection," Pediatric Research, vol. 100, pp. 856--862, 2026. DOI: 10.1038/s41390-026-04866-z.
+\bibitem{tajima2026} S. Tajima, M. Ono, Y. Kawazoe, H. Noguchi, T. Shigematsu, et al., "Identification of Urinary Exosomal microRNAs Associated With Subclinical Acute T-Cell-Mediated Rejection in Kidney Transplant Recipients," Clinical and Translational Science, vol. 19, no. 5, e70572, 2026. DOI: 10.1111/cts.70572.
+\bibitem{seo2023} J. W. Seo, Y. H. Lee, D. H. Tae, Y. G. Kim, J. Y. Moon, et al., "Development and validation of urinary exosomal microRNA biomarkers for acute T-cell-mediated rejection (GSE230858)," Frontiers in Immunology, 2023. DOI: 10.3389/fimmu.2023.1190576.
+\bibitem{ambarsari2026} C. G. Ambarsari, N. I. David, D.-H. Kim, A. M. Piccinini, M. W. Taal, and J. J. Kim, "Urinary Extracellular Vesicles as a Source of Biomarkers in Kidney Transplant Rejection," Transplantation, 2026. DOI: 10.1097/TP.0000000000005880.
+\bibitem{loupy2019} A. Loupy, O. Aubert, B. J. Orandi, M. Naesens, Y. Bouatou, et al., "Prediction system for risk of allograft loss in patients receiving kidney transplants: international derivation and validation study," BMJ, vol. 366, l4923, 2019. DOI: 10.1136/bmj.l4923.
+\bibitem{raynaud2026} M. Raynaud, A. Truchot, S. Naser, O. Aubert, G. Divard, et al., "Qualified prediction system for allograft failure in real world settings: external validation and calibration assessment," BMJ Medicine, 2026. DOI: 10.1136/bmjmed-2025-002088.
+\bibitem{santarsiero2023} D. Santarsiero and S. Aiello, "The Complement System in Kidney Transplantation," Cells, vol. 12, no. 5, p. 791, 2023. DOI: 10.3390/cells12050791.
+\bibitem{murata2009} K. Murata and W. M. Baldwin, "Mechanisms of complement activation, C4d deposition, and their contribution to the pathogenesis of antibody-mediated rejection," Transplantation Reviews, vol. 23, no. 3, pp. 139--150, 2009. DOI: 10.1016/j.trre.2009.02.005.
+\bibitem{isaksson2021} G. L. Isaksson, M. B. Nielsen, G. R. Hinrichs, et al., "Activation-specific urinary EV/tubular complement biomarkers," Am. J. Physiol. Renal Physiol., 2021. DOI: 10.1152/ajprenal.00300.2021.
+\bibitem{welsh2024misev} J. A. Welsh, D. C. I. Goberdhan, L. O'Driscoll, E. I. Buzas, et al., "Minimal information for studies of extracellular vesicles (MISEV2023)," J. Extracell. Vesicles, 2024. DOI: 10.1002/jev2.12404.
+\bibitem{erdbruegger2021} U. Erdbr\"ugger, C. J. Blijdorp, I. V. Bijnsdorp, et al., "Urinary extracellular vesicles: A position paper by the Urine Task Force of ISEV," J. Extracell. Vesicles, 2021. DOI: 10.1002/jev2.12093.
+\bibitem{brown2006} K. M. Brown, E. Kondeatis, R. W. Vaughan, et al., "Influence of donor C3 allotype on late renal-transplantation outcome," New England Journal of Medicine, 2006. DOI: 10.1056/NEJMoa052825.
+\bibitem{varagunam2009} M. Varagunam, M. M. Yaqoob, B. D\"ohler, and G. Opelz, "C3 polymorphisms and allograft outcome in renal transplantation," New England Journal of Medicine, 2009. DOI: 10.1056/NEJMoa0801861.
+\bibitem{ren2021} Z. Ren, S. J. Perkins, L. Love-Gregory, J. P. Atkinson, and A. Java, "Clinicopathologic Implications of Complement Genetic Variants in Kidney Transplantation," Frontiers in Medicine, 2021. DOI: 10.3389/fmed.2021.775280.
+\bibitem{vivarelli2024kdigo} M. Vivarelli, J. Barratt, L. H. Beck, F. Fakhouri, D. P. Gale, et al., "The role of complement in kidney disease: conclusions from a KDIGO Controversies Conference," Kidney International, 2024. DOI: 10.1016/j.kint.2024.05.015.
+\bibitem{naesens2024banff} M. Naesens, C. Roufosse, M. Haas, C. Lefaucheur, R. B. Mannon, et al., "The Banff 2022 Kidney Meeting Report: Reappraisal of microvascular inflammation and role of biopsy transcripts," Am. J. Transplant., 2024. DOI: 10.1016/j.ajt.2023.10.016.
+\bibitem{alberge2025} J. Alberge, V. Maladiere, O. Grisel, J. Ab\'ecassis, and G. Varoquaux, "Survival Models: Proper Scoring Rule and Stochastic Optimization with Competing Risks," Proc. AISTATS, PMLR vol. 258, pp. 3619--3627, 2025.
+\bibitem{coemans2025} M. Coemans et al., "A Competing Risks Model to Estimate the Risk of Graft Failure and Patient Death After Kidney Transplantation Using Continuous Donor-Recipient Age Combinations," Am. J. Transplant., 2025. DOI: 10.1016/j.ajt.2024.07.029.
+\bibitem{truchot2025} A. Truchot et al., "Competing and Noncompeting Risk Models for Predicting Kidney Allograft Failure," J. Am. Soc. Nephrol., 2025. DOI: 10.1681/ASN.0000000517.
+\bibitem{matsuura2026} M. Matsuura, M. Nemati, D. Bekbolsynov, S. M. Stepkowski, and K. S. Xu, "Paired Recipient-based Evaluation of Survival Prediction for Deceased Donor Kidney Transplants," Proc. Mach. Learn. Healthc. (MLHC), vol. 340, 2026.
+\bibitem{husain2024} S. A. Husain, S. Khanna, M. Yu, J. T. Adler, D. C. Cron, et al., "Cold Ischemia Time and Delayed Graft Function in Kidney Transplantation: A Paired Kidney Analysis," Transplantation, 2024. DOI: 10.1097/TP.0000000000005006.
+\bibitem{candes2023} E. J. Cand\`es, L. Lei, and Z. Ren, "Conformalized Survival Analysis," J. Royal Statistical Society Series B, vol. 85, no. 1, pp. 24--45, 2023. DOI: 10.1093/jrsssb/qkac004.
+\bibitem{romano2019} Y. Romano, E. Patterson, and E. J. Cand\`es, "Conformalized Quantile Regression," Advances in Neural Information Processing Systems (NeurIPS), vol. 32, 2019.
+\bibitem{farina2026} R. Farina, E. J. Tchetgen Tchetgen, and A. K. Kuchibhotla, "Doubly Robust and Efficient Calibration of Prediction Sets for Right-Censored Time-to-Event Outcomes," Biometrika, vol. 113, no. 3, asag036, 2026. DOI: 10.1093/biomet/asag036.
+\bibitem{dorn2025} J. Dorn, K. Guo, and N. Kallus, "Doubly-Valid/Doubly-Sharp Sensitivity Analysis for Causal Inference with Unmeasured Confounding," J. Am. Stat. Assoc., vol. 120, no. 549, pp. 331--342, 2025. DOI: 10.1080/01621459.2024.2335588.
+\bibitem{lundberg2017} S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," Advances in Neural Information Processing Systems (NeurIPS), 2017. arXiv:1705.07874.
+\bibitem{collins2024tripod} G. S. Collins, K. G. M. Moons, P. Dhiman, R. D. Riley, et al., "TRIPOD+AI statement: updated guidance for reporting clinical prediction models," BMJ, 2024. DOI: 10.1136/bmj-2023-078378.
+\bibitem{gorishniy2025tabm} Y. Gorishniy, A. Kotelnikov, and A. Babenko, "TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling," ICLR, 2025. arXiv:2410.24210.
+\bibitem{datasets_pub} Public Validation Cohorts: NCBI GEO GSE131179 (allograft biopsy RNA-seq, n=34), GSE230858 (urinary exosome miRNA, n=108), GSE275824 (microvascular inflammation biopsies, 22 recipients / 61 specimens); UAE Native CKD Cohort (S. Al-Shamsi et al., PLOS ONE, 2018, DOI: 10.1371/journal.pone.0199920, n=485); UCI Chronic Kidney Disease Dataset 336 (n=400).
+\end{thebibliography}
+\end{document}

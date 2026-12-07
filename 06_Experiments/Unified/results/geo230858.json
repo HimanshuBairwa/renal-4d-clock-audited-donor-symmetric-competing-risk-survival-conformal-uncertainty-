@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "geo230858",
+  "results": {
+    "accession": "GSE230858",
+    "analysis": "five-fold patient-title-grouped held-out TreeSHAP",
+    "class1_samples": 60,
+    "diagnosis_counts": {
+      "LTGS": 29,
+      "NP": 19,
+      "TCMR": 40,
+      "aABMR": 20
+    },
+    "endpoint": "pooled contemporaneous rejection phenotype vs study-specific comparator; not future risk",
+    "features_in_order": [
+      "let-7a-5p",
+      "let-7b-5p",
+      "let-7c",
+      "miR-29a-3p",
+      "miR-29b-3p",
+      "miR-29c-3p",
+      "miR-200a-3p",
+      "miR-200b-3p",
+      "miR-200c-3p"
+    ],
+    "file_sha256": "bd5557217cf89bb06190f98860cbbbbab364b01b9cb1b395323d4e72c808f22c",
+    "folds_or_perturbations": 5,
+    "group_names": [
+      "let7_RAS_family",
+      "miR29_ECM_family",
+      "miR200_ZEB_EMT_family"
+    ],
+    "grouping": "108 distinct Patient titles in 108-recipient discovery cohort; explicit RCC stem -> GSM join, no positional matching",
+    "input_features": 828,
+    "mapping_sha256": "1f55b4a584d4a30eff17eee7ee63688f1789403c0f2515a0cad6157a655584cb",
+    "max_raw_margin_additivity_error": 1.776356839e-15,
+    "mean_abs_signed_group_attributions": [
+      0.5186629435,
+      0.3210011797,
+      0.4672230152
+    ],
+    "mean_absolute_feature_attributions": [
+      0.4543209114,
+      0.138604268,
+      0.2335835416,
+      0.3076872095,
+      0.1059250556,
+      0.1009912435,
+      0.3909452148,
+      0.1994879101,
+      0.2403733554
+    ],
+    "median_within_vs_between_group_abs_spearman": [
+      0.223136542,
+      0.1367146409
+    ],
+    "metadata_sha256": "7cebe4dca4a5fff5d21b54132401d520d4a8ad79190902048c5b2bdc0ec7eb94",
+    "n_samples": 108,
+    "notes": "Prespecified nonoverlapping v1 annotations; group signed attributions before taking magnitude. Size-matched random label permutations are a comparator; fewer groups and ties can inflate apparent agreement. miRNA target-family annotations are not verified pathways active in these recipients.",
+    "oof_auc": 0.5888888889,
+    "panel": {
+      "let7_RAS_family": {
+        "MIMAT0000062": "let-7a-5p",
+        "MIMAT0000063": "let-7b-5p",
+        "MIMAT0000064": "let-7c"
+      },
+      "miR200_ZEB_EMT_family": {
+        "MIMAT0000318": "miR-200b-3p",
+        "MIMAT0000617": "miR-200c-3p",
+        "MIMAT0000682": "miR-200a-3p"
+      },
+      "miR29_ECM_family": {
+        "MIMAT0000086": "miR-29a-3p",
+        "MIMAT0000100": "miR-29b-3p",
+        "MIMAT0000681": "miR-29c-3p"
+      }
+    },
+    "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230858/suppl/GSE230858_processed_data.txt.gz",
+    "stability": {
+      "features": {
+        "jaccard": 0.38,
+        "k_including_cutoff_ties": 3,
+        "pairs": 10,
+        "tau": 0.3222222222,
+        "tau_defined": 10
+      },
+      "groups": {
+        "jaccard": 0.3,
+        "k_including_cutoff_ties": 1,
+        "pairs": 10,
+        "tau": -0.06666666667,
+        "tau_defined": 10
+      },
+      "random_groups": {
+        "jaccard": 0.53125,
+        "permutations": 64,
+        "tau": 0.3666666667
+      }
+    }
+  }
+}

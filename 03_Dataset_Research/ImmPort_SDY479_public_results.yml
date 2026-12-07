@@ -1,0 +1,235 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e5]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://www.immport.org/home
+        - img "ImmPort Logo" [ref=e7]
+        - text: ImmPort
+      - generic [ref=e8]:
+        - list [ref=e9]:
+          - listitem [ref=e10]:
+            - link [ref=e11] [cursor=pointer]:
+              - /url: "#"
+              - img "ImmPort Private Data Logo" [ref=e12]
+              - text: Upload
+          - listitem [ref=e13]:
+            - link [ref=e14] [cursor=pointer]:
+              - /url: /shared/home
+              - img "ImmPort Shared Data Logo" [ref=e15]
+              - text: Shared
+          - listitem [ref=e16]:
+            - link [ref=e17] [cursor=pointer]:
+              - /url: https://galaxy.immport.org
+              - img "ImmPort Analysis Logo" [ref=e18]
+              - text: Analysis
+          - listitem [ref=e19]:
+            - link [ref=e20] [cursor=pointer]:
+              - /url: https://www.immport.org/resources
+              - img "ImmPort Resources Logo" [ref=e21]
+              - text: Resources
+          - listitem [ref=e22]:
+            - link " Data Management and Sharing Plan" [ref=e23] [cursor=pointer]:
+              - /url: https://docs.immport.org/dmsp/
+              - generic [ref=e24]: 
+              - text: Data Management and Sharing Plan
+        - list [ref=e25]:
+          - generic [ref=e27]:
+            - textbox "Search Site" [ref=e28]:
+              - /placeholder: Search www.immport.org
+            - button "Search Site" [ref=e30] [cursor=pointer]:
+              - generic [ref=e31]: 
+          - listitem [ref=e32]:
+            - link " Documentation" [ref=e33] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e34]: 
+              - text: Documentation
+          - listitem [ref=e35]:
+            - link "About" [ref=e36] [cursor=pointer]:
+              - /url: "#"
+    - navigation [ref=e37]:
+      - link "Shared Data" [ref=e38] [cursor=pointer]:
+        - /url: https://www.immport.org/shared
+      - list [ref=e41]:
+        - listitem [ref=e42]:
+          - link "Data Catalogs" [ref=e43] [cursor=pointer]:
+            - /url: https://www.immport.org/shared/dataCatalogs
+        - listitem [ref=e44]:
+          - link "Data Model" [ref=e45] [cursor=pointer]:
+            - /url: https://www.immport.org/shared/dataModel
+        - listitem [ref=e46]:
+          - link "Help" [ref=e47] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e48]:
+          - link "Login" [ref=e49] [cursor=pointer]:
+            - /url: /shared/login
+    - generic [ref=e50]:
+      - generic [ref=e53]:
+        - alert [ref=e54]:
+          - button "Close" [ref=e55] [cursor=pointer]: ×
+          - generic [ref=e56]: 
+          - generic [ref=e57]:
+            - strong [ref=e58]: NIH Websites Are Changing
+            - text: •
+            - link "Get the Latest Updates and FAQs on the transition [nih.gov]" [ref=e59] [cursor=pointer]:
+              - /url: https://www.nih.gov/web-modernization
+            - text: • Per
+            - link [ref=e60] [cursor=pointer]:
+              - /url: https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/
+              - strong [ref=e61]:
+                - emphasis [ref=e62]: Executive Order 14434
+            - text: ", federal agencies are now using \"Super Intelligence\" (SI) in place of \"Artificial Intelligence\" (AI). You may see both terms across NIH content during this transition."
+        - text: 
+      - generic [ref=e64]:
+        - alert [ref=e65]:
+          - generic [aria-hidden] [ref=e66]: 
+          - generic [ref=e67]:
+            - strong [ref=e68]: "Notice:"
+            - text: You are using the new
+            - strong [ref=e69]: ImmPort Shared Data Download Browser.
+            - text: Files can now be downloaded without the Aspera Connect Client. Use
+            - strong [ref=e70]: "\"Provide feedback\""
+            - text: button to to share comments or report issues. The
+            - link "Legacy Data Browser (Aspera)" [ref=e71] [cursor=pointer]:
+              - /url: https://www.immport.org/browser?path=SDY479
+            - text: is still available but will be discontinued soon.
+            - link "Click here for deprecation details." [ref=e72] [cursor=pointer]:
+              - /url: https://docs.immport.org/download/legacy
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - generic [ref=e75]:
+              - generic [ref=e76]: 
+              - text: Data Download
+            - link "View detailed download instructions " [ref=e78] [cursor=pointer]:
+              - /url: https://docs.immport.org/download/
+              - text: View detailed download instructions
+              - generic [ref=e79]: 
+          - heading [level=4] [ref=e81]:
+            - 'link "SDY479: Urinary cell mRNA profiles of rejection (CTOT-04)" [ref=e82] [cursor=pointer]':
+              - /url: https://www.immport.org/shared/study/SDY479/summary
+          - generic [ref=e84]:
+            - tablist [ref=e87]:
+              - tab "Current" [selected] [ref=e88] [cursor=pointer]
+              - tab "Archives" [ref=e90] [cursor=pointer]
+            - generic [ref=e92]:
+              - tabpanel "Current" [ref=e94]:
+                - generic [ref=e95]:
+                  - navigation [ref=e97]:
+                    - list [ref=e98]:
+                      - listitem [ref=e388]:
+                        - generic [ref=e389]:
+                          - generic [ref=e390]: 
+                          - generic [ref=e391]: SDY479
+                      - listitem [ref=e392]
+                      - listitem [ref=e396]:
+                        - generic [ref=e397]: ResultFiles
+                  - generic [ref=e103]:
+                    - generic [aria-hidden] [ref=e104]: 
+                    - generic [ref=e105]:
+                      - text: Browse and download individual files below, or download the complete dataset as a single ZIP file.
+                      - generic [ref=e106] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=e107]: 
+                        - text: SDY479_DR58_ALL_DATA.zip (20.28 MB)
+                  - toolbar [ref=e109]:
+                    - generic [ref=e110]:
+                      - button "View Cart" [disabled]:
+                        - generic [aria-hidden]: 
+                      - button "Clear Selection" [disabled]:
+                        - generic [aria-hidden]: 
+                  - generic [ref=e112]:
+                    - table [ref=e114]:
+                      - rowgroup [ref=e115]:
+                        - row "File Download Icon Name Size DRS ID MD5 Last Modified" [ref=e116]:
+                          - columnheader [ref=e117]:
+                            - generic [ref=e120] [cursor=pointer]:
+                              - checkbox
+                          - columnheader "File Download Icon" [ref=e122]
+                          - columnheader "Name" [ref=e123] [cursor=pointer]
+                          - columnheader "Size" [ref=e132] [cursor=pointer]
+                          - columnheader "DRS ID" [ref=e141] [cursor=pointer]
+                          - columnheader "MD5" [ref=e150] [cursor=pointer]
+                          - columnheader "Last Modified" [ref=e159] [cursor=pointer]
+                        - row [ref=e168]:
+                          - columnheader [ref=e169]
+                          - columnheader [ref=e170]
+                          - columnheader [ref=e171]:
+                            - textbox "Search by name" [ref=e172]
+                          - columnheader [ref=e173]
+                          - columnheader [ref=e174]
+                          - columnheader [ref=e175]
+                          - columnheader [ref=e176]
+                      - rowgroup [ref=e177]:
+                        - row "HLA_result (2 files) 68.02 KB Dec 23, 2015" [ref=e399]:
+                          - cell [ref=e400]:
+                            - generic [ref=e403] [cursor=pointer]:
+                              - checkbox
+                          - cell [ref=e405]:
+                            - generic [aria-hidden] [ref=e406]: 
+                          - cell "HLA_result (2 files)" [ref=e407]:
+                            - link "HLA_result" [ref=e408] [cursor=pointer]:
+                              - /url: javascript:void(0)
+                            - text: (2 files)
+                          - cell "68.02 KB" [ref=e409]
+                          - cell [ref=e410]
+                          - cell [ref=e411]
+                          - cell "Dec 23, 2015" [ref=e412]
+                    - generic [ref=e329]:
+                      - generic [ref=e330] [cursor=pointer]: 1 - 1 of 1 items
+                      - button "First Page" [disabled]
+                      - button "Previous Page" [disabled]
+                      - button "1" [ref=e332] [cursor=pointer]
+                      - button "Next Page" [disabled]
+                      - button "Last Page" [disabled]
+                      - generic [ref=e334] [cursor=pointer]:
+                        - combobox "Rows per page" [ref=e335]: "50"
+                        - button "dropdown trigger" [ref=e336]
+              - generic:  
+    - contentinfo [ref=e342]:
+      - generic [ref=e343]:
+        - generic [ref=e344]:
+          - generic [ref=e345]:
+            - generic [ref=e346]: "Sponsored by:"
+            - link "National Institute of Allergy and Infectious Diseases (NIAID)" [ref=e347] [cursor=pointer]:
+              - /url: https://www.niaid.nih.gov/
+            - link "National Institutes of Health (NIH)" [ref=e348] [cursor=pointer]:
+              - /url: http://www.nih.gov/
+            - link "Health and Human Services (HHS)" [ref=e349] [cursor=pointer]:
+              - /url: http://www.hhs.gov/
+          - generic [ref=e351]:
+            - link "Nature Scientific Data’s Recommended Data Repository Cytometry & Immunology" [ref=e354] [cursor=pointer]:
+              - /url: https://www.nature.com/sdata/policies/repositories#cytometry
+            - link "PLOS ONE Recommended Data Repository" [ref=e357] [cursor=pointer]:
+              - /url: http://journals.plos.org/plosone/s/data-availability#loc-recommended-repositories
+            - generic [ref=e359]:
+              - link [ref=e362] [cursor=pointer]:
+                - /url: https://downloads.immport.org/2025-02-17-ImmPortRepository-CoreTrustSealRequirements2017-2019.pdf
+                - img "Core Trust Seal Logo" [ref=e363]
+              - link "Core Trustworthy Data Repository" [ref=e366] [cursor=pointer]:
+                - /url: https://downloads.immport.org/2025-02-17-ImmPortRepository-CoreTrustSealRequirements2017-2019.pdf
+            - list [ref=e370]:
+              - listitem [ref=e371]:
+                - generic [aria-hidden] [ref=e372]: 
+                - link "Facebook" [ref=e373] [cursor=pointer]:
+                  - /url: https://www.facebook.com/Immport
+              - listitem [ref=e374]:
+                - img "Twitter Logo" [ref=e375]
+                - link "Twitter" [ref=e376] [cursor=pointer]:
+                  - /url: https://twitter.com/#!/ImmPortDB
+        - generic [ref=e377]:
+          - generic [ref=e379]:
+            - link "Contact Us" [ref=e380] [cursor=pointer]:
+              - /url: mailto:ImmPort_Helpdesk@immport.org
+            - text: "|"
+            - link "Privacy Policy" [ref=e381] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/privacypolicy/
+            - text: "|"
+            - link "Disclaimer" [ref=e382] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/disclaimer/
+            - text: "|"
+            - link "Accessibility" [ref=e383] [cursor=pointer]:
+              - /url: https://docs.immport.org/home/accessibility/
+            - text: "|"
+            - link "HHS Vulnerability Disclosure" [ref=e384] [cursor=pointer]:
+              - /url: https://www.hhs.gov/vulnerability-disclosure-policy/index.html
+          - generic [ref=e385]: "Recommended Browsers: Chrome, Firefox, Safari v7+, Internet Explorer v11+"
+  - link "Provide feedback" [ref=e387] [cursor=pointer]:
+    - /url: "#"

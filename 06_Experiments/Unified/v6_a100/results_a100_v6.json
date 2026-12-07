@@ -1,0 +1,9 @@
+{
+  "schema": "pan-optn-v6",
+  "stage": "a100",
+  "status": "pending",
+  "cohorts": {},
+  "verification": {
+    "scope": "A100 EXECUTION PENDING: no CUDA training or GPU metrics have been observed"
+  }
+}

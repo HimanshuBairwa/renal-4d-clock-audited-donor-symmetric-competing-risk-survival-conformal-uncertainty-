@@ -1,0 +1,23 @@
+source_id,provider,record,access_depth,verified_fact,source_url,retrieved_on
+DS01,SRTR official overview,SAF,selected official page,US1987onward;quarterly SAS;domain linkage dictionary,https://srtr.hrsa.gov/requesting-data/about-srtr-standard-analysis-files-safs/,2026-11-14
+DS01P,Firecrawl original SRTR policy,Data requests,targeted direct quotes,DUA;security plan;fees1000/500/student200;programming125;IRB HRSA linkage,https://srtr.hrsa.gov/requesting-data/data-requests/,2026-11-14
+DS02,HRSA original page,OPTN data reports,original search excerpts,Reports and data request route;member portal,https://www.hrsa.gov/optn/data-calculators/data-reports,2026-11-14
+DS03,ImmPort original page,SDY557,selected page,280 subjects;2006-03-01;composite and6-24monthGFR,https://www.immport.org/shared/study/SDY557,2026-11-14
+DS03T,ClinicalTrials.gov API,NCT00308802,structured registry metadata,280 actual; nine listed locations across US and Canada; not US-only,https://clinicaltrials.gov/api/v2/studies/NCT00308802,2026-11-29
+DS05T,ClinicalTrials.gov API,NCT01289717,structured registry metadata,DAIT CTOT-08; 307 actual; US; distinct from Northwestern MKBS NCT01531257,https://clinicaltrials.gov/api/v2/studies/NCT01289717,2026-11-29
+DS04,ImmPort original page,SDY479,selected page,494 subjects;DR58;urinary-cell mRNA,https://www.immport.org/shared/study/SDY479,2026-11-14
+DS04T,ClinicalTrials.gov API,NCT00337220,structured registry metadata,492 actual;US;completed2010-12,https://clinicaltrials.gov/api/v2/studies/NCT00337220,2026-11-14
+DS05,ImmPort original page,SDY1402,selected page,307 subjects;300 planned denominator;24month design,https://www.immport.org/shared/study/SDY1402,2026-11-14
+DS06,NIH original page,EXORT,original table description,1989 proteins;pooled4groups;extrinsic contamination distinction,https://esbl.nhlbi.nih.gov/helixweb/Database/EXORT/,2026-11-14
+DS06A,NIH Figshare,32101606,repository search excerpt,2026 archive contains older EXORT web data,https://nhlbi.figshare.com/articles/dataset/ESBL_Urinary_Exosome_Proteins_Data/32101606,2026-11-14
+DS07,Frontiers original paper,Sigdel,methods and abstract excerpts,30 urine samples;Stanford2000-2009;EV vs whole urine,https://doi.org/10.3389/fmed.2014.00057,2026-11-14
+DS08,EuropePMC original OA XML,PMC12034883,partial full text,214 total patients = 178 training + 36 validation;EV mRNA;denominator clarified against original methods 2026-11-29,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12034883/fullTextXML,2026-11-14
+DS09,Frontiers original paper,Ren2021,original methods and results excerpts,76 TMA/C3G patients;complement sequencing functional studies,https://doi.org/10.3389/fmed.2021.775280,2026-11-14
+DS10,NCBI dbGaP,phs001667.v1.p1,structured study metadata,1404subjects including962recipients442donors;SNP array,https://www.ncbi.nlm.nih.gov/gap/advanced_search/?TERM=phs001667,2026-11-14
+DS10T,ClinicalTrials.gov API,NCT01714440,structured registry metadata,1552actual;US Canada;completed2017-01,https://clinicaltrials.gov/api/v2/studies/NCT01714440,2026-11-14
+DS10B,ClinicalTrials.gov API,NCT00270712,structured registry metadata,3175actual;US Canada;completion2018-12-31,https://clinicaltrials.gov/api/v2/studies/NCT00270712,2026-11-14
+DS11,ClinicalTrials.gov API,NCT03615235,structured registry metadata,5000estimated;completion2027estimated;IPD participant return narrative,https://clinicaltrials.gov/api/v2/studies/NCT03615235,2026-11-14
+DS12,NIDDK original page,FAVORIT,selected repository tables,4110randomization records;413variables;urine creatinine microalbumin,https://repository.niddk.nih.gov/study/17,2026-11-14
+DS13,NCBI GEO SOFT,GSE230858,series metadata,108discovery;TCMR40aABMR20NP19LTGS29,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230858&targ=self&form=text&view=full,2026-11-14
+DS14,BioStudies API,E-MTAB-16238,structured repository metadata,Six microarray files;release2025-12-04;official accession spelling,https://www.ebi.ac.uk/biostudies/api/v1/studies/E-MTAB-16238,2026-11-14
+DS15,Nature original article,PediatricEV2026,partial full text,Israel29recipients3controls;reasonable-request data,https://www.nature.com/articles/s41390-026-04866-z,2026-11-14

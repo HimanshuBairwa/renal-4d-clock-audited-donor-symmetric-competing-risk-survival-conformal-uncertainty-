@@ -1,0 +1,100 @@
+{
+  "composition": {
+    "zero_replace": 0.000001, "basis": 12, "ridge": 5.0, "anchor": [0.25, 0.60, 0.85],
+    "stability_penalty": 0.4, "max_velocity": 3.0, "scale_penalty": 4.0, "inner_folds": 3,
+    "pair_block": 256, "loco_model_block": 16, "cross_folds": 4, "spherical_power": [1.0, 0.25, 0, false],
+    "atlas_borrow": [0.0, 0.35], "retrieval_modes": ["hellinger", "aitchison", "bray"],
+    "retrieval_bandwidths": [0.75], "retrieval_neighbors": 10, "local_loco_scale": true,
+    "loco_scale_floor": 0.32,
+    "rank4_ridge": 0.05, "rank4_log_change_cap": 2.0, "point_tv_mix_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "point_paired_se_fraction": 0.35, "lag_regime_min_people": 8, "loco_scale_exponents": [0.5, 1.0],
+    "loco_paired_se_fraction": 0.5
+  },
+  "diagnosis": {
+    "features": 36, "stability_repeats": 12, "stability_fraction": 0.7, "elastic_c": 0.3,
+    "l1_ratio": 0.5, "log_shrinkage_c": 5.0, "variance_pooling": 0.5, "stack_penalty": 0.005,
+    "calibration_penalties": [0.05, 0.10], "small_development_people": 40, "oof_folds": 5,
+    "nested_folds": 3, "nested_stack_l2": [0.002, 0.02, 0.10], "skill_margins": [0.02, 0.008],
+    "kernel_ridge": 0.7, "pam_threshold": 1.0, "moderated_c": 2.0, "kernel_logistic_c": 5.0,
+    "double_nested_min_people": 36, "relative_zero_mass": 0.001, "skill_relative_window": 0.035,
+    "meta_slope_bounds": [0.2, 4.0], "paired_se_fraction": 0.5,
+    "blend_tau": 0.10, "blend_prior": [0.5, 0.25, 0.25], "blend_gain_folds": 4,
+    "blend_temp_bounds": [1.0, 2.5], "blend_temp_penalty": 0.08, "blend_flat_folds": 3,
+    "blend_calibration": "identity", "blend_balance_base": false,
+    "gates": {"auc_margin": 0.005, "brier_margin": 0.005, "log_loss_margin": 0.02,
+              "GSE131179": {"auc_floor": 0.9688, "brier_ceiling": 0.0791}}
+  },
+  "uci": {"canonical_sha256": "a5ea96369b8516d725e4f353ad9c6e7e25a1a7db227bc761f59d8e0dfab15797"},
+  "renal_4d": {
+    "evaluation": "retrospective", "torch_budget_cpu": 96, "memory_guard_gib": 1.5,
+    "memory_check_seconds": 20, "host_min_free_kib": 2097152, "host_safety_kib": 131072,
+    "microbatch_cpu": 64, "inner_repeats": 1, "diagnostic_repeats_cpu": 1,
+    "spline_knots": [0, 30, 90, 365, 1825], "gamma_aux": 0.15, "rank_aux": 0.0,
+    "selection_variants": ["sota_tabm", "physiology"],
+    "ablation_stages": {"A0": "wide_linear", "A1": "full", "A2": "physiology", "A3": "sota_tabm"},
+    "diagnostic_variants": ["masks_only", "values_only"], "trough_decay_days": 30.0,
+    "csc_alpha": 0.10, "csc_min_components": 30, "csc_tier_quantiles": [0.25, 0.75],
+    "bootstrap_draws": 3999, "bootstrap_seed_offset": 240, "renal_auc_margin": 0.005, "renal_brier_margin": 0.005,
+    "arm_priorities": {"ABL_RENAL_ONLY": [2.0, 1.6, 1.2, 0.0, 0.0, 0.0],
+                        "ABL_KIDNEY_FIRST": [2.0, 1.6, 1.2, 0.6, 0.6, 0.6], "ABL_BALANCED": null}
+  },
+  "survival": {
+    "band_grid": [0.0, 0.025, 0.05, 0.10, 0.20, 0.35, 0.50, 0.75, 1.0],
+    "lower_grid": [0.0, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 0.975, 1.0],
+    "asymmetry": [1.5, 0.5], "censor_floor": 0.05,
+    "rate_penalties": [0.03, 0.08], "star_horizon_days": 365, "score_block": 128,
+    "quantile_bands": true, "uae_secondary_alpha": 0.05, "uae_mondrian_quantile": 0.25, "mondrian_min_components": 8,
+    "uae_noninf_delta": 0.002, "uae_boot": 3999, "uae_boot_seed_offset": 240, "uae_auc_margin": 0.005
+  },
+  "registry": {
+    "era_breaks": [2017, 2024], "history_cap": 32, "min_scored_for_strata": 30,
+    "horizons": [365, 1825], "daily_knots": [0, 1, 30, 90, 180, 365, 730, 1095, 1825],
+    "aux_clock_rules": {}, "baseline_control_clock": null, "verified_crossmatch_clock": null,
+    "clinical_clock_sensitivity": false, "shapley_reference_rows": 512,
+    "inner_variants": ["shared_core", "full", "no_history", "no_dependence", "wide_linear", "wide_ple", "wide_periodic", "attention", "tabm", "balanced", "uncertainty", "horizon_brier", "horizon_rank", "physiology", "sota_tabm", "masks_only", "values_only"],
+    "selection_variants": ["wide_periodic", "full", "physiology", "tabm", "sota_tabm"],
+    "inner_repeats": 2,
+    "diagnostic_repeats_cpu": 1,
+    "selection_paired_se_fraction": 0.5,
+    "selection_targets": {
+      "kidney": {"metric": "hajek_brier", "horizon": 365, "weight": 5},
+      "living": {"metric": "hajek_brier", "horizon": 365, "weight": 4},
+      "recovery": {"metric": "binary_brier", "column": 1, "weight": 3}
+    },
+    "candidate_changes": {
+      "full": {"architecture":{"kind":"periodic","wide":true,"ple":true,"rezero":true,"smooth_clip":true,"time_basis":3},"task_sampling":0.45,"brier_aux":0.25,"crnll_aux":0.15,"warmup_cosine":true},
+      "no_history": {},
+      "no_dependence": {"hsic": 0.0, "dcor": 0.0},
+      "wide_linear": {"architecture":{"kind":"linear","wide":true,"time_basis":3},"hsic":0,"dcor":0},
+      "wide_ple": {"architecture":{"kind":"linear","wide":true,"ple":true,"time_basis":3},"task_sampling":0.45,"warmup_cosine":true},
+      "wide_periodic": {"architecture":{"kind":"periodic","wide":true,"ple":true,"rezero":true,"smooth_clip":true,"time_basis":3},"task_sampling":0.45,"brier_aux":0.20,"warmup_cosine":true},
+      "attention": {"architecture":{"kind":"periodic","wide":true,"ple":true,"rezero":true,"smooth_clip":true,"time_basis":3,"history":"attention"},"task_sampling":0.45,"brier_aux":0.25,"warmup_cosine":true},
+      "tabm": {"architecture":{"kind":"periodic","wide":true,"ple":true,"rezero":true,"smooth_clip":true,"time_basis":3,"members":4},"task_sampling":0.45,"brier_aux":0.25,"crnll_aux":0.15,"warmup_cosine":true},
+      "balanced": {"task_priorities": null},
+      "uncertainty": {"architecture":{"kind":"linear","wide":true,"ple":true,"rezero":true,"uncertainty":true,"time_basis":3},"task_sampling":0.45,"warmup_cosine":true},
+      "horizon_brier": {"architecture":{"kind":"linear","wide":true,"ple":true,"rezero":true,"time_basis":3},"task_sampling":0.45,"brier_aux":0.3,"warmup_cosine":true},
+      "horizon_rank": {"architecture":{"kind":"linear","wide":true,"ple":true,"rezero":true,"time_basis":3},"task_sampling":0.45,"brier_aux":0.3,"rank_aux":0.06,"warmup_cosine":true},
+      "physiology": {"architecture":{"kind":"periodic","wide":true,"ple":true,"rezero":true,"smooth_clip":true,"time_basis":3,"physiology":true},"task_sampling":0.45,"brier_aux":0.25,"crnll_aux":0.15,"warmup_cosine":true},
+      "sota_tabm": {"architecture":{"kind":"periodic","wide":true,"ple":true,"rezero":true,"smooth_clip":true,"time_basis":3,"physiology":true,"members":4,"history":"attention"},"task_sampling":0.45,"brier_aux":0.30,"crnll_aux":0.20,"rank_aux":0.06,"warmup_cosine":true},
+      "masks_only": {"feature_view": "masks"},
+      "values_only": {"feature_view": "values"},
+      "clock_sensitivity": {}
+    },
+    "lab_sigma_floor": 0.10, "lab_inner_epochs": 2, "inner_component_budget": 5000,
+    "cni": {"horizon_days": 365, "doubling_ratio": 2.0, "baseline_max_age_days": 365,
+            "incident_lookback_days": 365, "knots": [0, 30, 90, 180, 365], "reference_policy": "csa",
+            "gamma_grid": [1, 1.1, 1.25, 1.5, 2, 3, 5], "policy_risk_margins": [0.0, 0.01, 0.025], "policy_gamma": 2.0}
+  },
+  "torch": {
+    "feature_view": "combined",
+    "pilot_epochs": 4, "a100_epochs": 16, "batch": 768, "microbatch": 128, "hidden": 128, "hidden_a100": 256,
+    "cpu_batch": 128, "inner_steps": 96, "finalist_inner_steps": 220, "pilot_steps": 800, "transfer_steps": 240,
+    "warmup_steps": 32, "gate_lr": 0.004, "wide_l2": 0.02, "betas": [0.9, 0.95],
+    "ple_quantiles": [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0],
+    "feature_parity": true, "architecture": {"kind": "periodic", "frequencies": 4, "frequency_std": 0.15, "depth": 2, "attention_heads": 4},
+    "lr": 0.0012, "weight_decay": 0.01, "init_log_odds": -5.5,
+    "task_priorities": {"kidney": 2.0, "living": 1.6, "recovery": 1.2, "thoracic90": 0.6, "thoracic365": 0.6, "liver": 0.6},
+    "hsic": 0.01, "dcor": 0.01, "bandwidth": [2.0, 2.0], "distance_block": 128,
+    "pair": 0.15, "pair_lab": 0.075, "pair_cif": 0.075
+  }
+}

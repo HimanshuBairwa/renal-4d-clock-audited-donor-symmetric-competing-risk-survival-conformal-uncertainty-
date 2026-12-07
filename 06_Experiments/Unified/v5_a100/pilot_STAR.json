@@ -1,0 +1,201 @@
+{
+  "code_sha256": "ccb5b6878f698cd95acd0fe024c40b39f9117d03b2930d5da161c534fd081687",
+  "cohorts": {
+    "STAR": {
+      "metrics": {
+        "aipcw": {
+          "attainable_coverage_high": 0.9662113587347232,
+          "attainable_coverage_low": 0.689432063263839,
+          "effective_support": 1825.7274742336201,
+          "ipcw_coverage_supported": 0.9570029648570703,
+          "mean_lower_time": 1818.0342989910282,
+          "positive_fraction": 1.0,
+          "supported_known": 2012
+        },
+        "audit": {
+          "competing": 1062,
+          "eligible_people": 2782,
+          "events": 210,
+          "history_forms": 7588,
+          "loaded_forms": 33327,
+          "prior_positive_excluded_episodes": 85,
+          "same_day_competing_ties": 58,
+          "selected_people": 4000
+        },
+        "creatinine": {
+          "day365": {
+            "methods": {
+              "dcp_mondrian": {
+                "coverage": 0.8981481481481481,
+                "finite": 200,
+                "mean_finite_width": 2.102247646054878,
+                "mean_width": null
+              },
+              "dcp_pooled": {
+                "coverage": 0.9074074074074074,
+                "finite": 216,
+                "mean_finite_width": 2.0251838278900647,
+                "mean_width": 2.0251838278900647,
+                "paired_width_ci95": [
+                  -0.12419818567070132,
+                  0.8046005318651676
+                ],
+                "paired_width_delta": 0.22234320964909726
+              },
+              "fixed": {
+                "coverage": 0.9120370370370371,
+                "finite": 216,
+                "mean_finite_width": 1.8028406182409682,
+                "mean_width": 1.8028406182409682,
+                "paired_width_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "paired_width_delta": 0.0
+              },
+              "student": {
+                "coverage": 0.9074074074074074,
+                "finite": 216,
+                "mean_finite_width": 1.744931191297162,
+                "mean_width": 1.744931191297162,
+                "paired_width_ci95": [
+                  -0.15890662067271025,
+                  0.05460308968609928
+                ],
+                "paired_width_delta": -0.05790942694380604
+              }
+            },
+            "observations": 216,
+            "selected_powers": {
+              "power:0": 4,
+              "power:1": 1
+            }
+          },
+          "day730": {
+            "methods": {
+              "dcp_mondrian": {
+                "coverage": 0.9100719424460432,
+                "finite": 260,
+                "mean_finite_width": 79.5167784375944,
+                "mean_width": null
+              },
+              "dcp_pooled": {
+                "coverage": 0.8884892086330936,
+                "finite": 278,
+                "mean_finite_width": 253.12486237616875,
+                "mean_width": 253.12486237616875,
+                "paired_width_ci95": [
+                  0.06916103519648058,
+                  754.6206738726202
+                ],
+                "paired_width_delta": 251.63418887060118
+              },
+              "fixed": {
+                "coverage": 0.89568345323741,
+                "finite": 278,
+                "mean_finite_width": 1.490673505567691,
+                "mean_width": 1.490673505567691,
+                "paired_width_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "paired_width_delta": 0.0
+              },
+              "student": {
+                "coverage": 0.8633093525179856,
+                "finite": 278,
+                "mean_finite_width": 12.355548099226471,
+                "mean_width": 12.355548099226471,
+                "paired_width_ci95": [
+                  0.049325170403006095,
+                  32.4316384761942
+                ],
+                "paired_width_delta": 10.864874593658783
+              }
+            },
+            "observations": 278,
+            "selected_powers": {
+              "power:0": 2,
+              "power:1": 3
+            }
+          }
+        },
+        "proxy": {
+          "attainable_coverage_high": 0.9949676491732566,
+          "attainable_coverage_low": 0.9273903666427031,
+          "effective_support": 2584.6781562134965,
+          "ipcw_coverage_supported": 0.9947813397246335,
+          "mean_lower_time": 186.62795301246646,
+          "positive_fraction": 0.9543493889288281,
+          "supported_known": 2594
+        },
+        "raw": {
+          "attainable_coverage_high": 0.9672897196261683,
+          "attainable_coverage_low": 0.693745506829619,
+          "effective_support": 1838.633114605139,
+          "ipcw_coverage_supported": 0.9586872154437655,
+          "mean_lower_time": 1788.941101435525,
+          "positive_fraction": 1.0,
+          "supported_known": 2021
+        },
+        "risk_auc_supported": 0.6878351238048903,
+        "risk_brier_supported": 0.04056322937942053,
+        "risk_supported": 2010,
+        "selected_factors": {
+          "factor:3": 5
+        },
+        "selected_regularizers": {
+          "ridge:0.01": 5
+        },
+        "transfer_730": {
+          "EF_only_to_FEV_only": {
+            "estimated_shift": {
+              "coverage": 0.7833333333333333,
+              "finite": 60,
+              "mean_width": 1.4591924365601188
+            },
+            "mean_calibration_ess": 34.510326491992664,
+            "observations": 60,
+            "unweighted": {
+              "coverage": 0.8166666666666667,
+              "finite": 60,
+              "mean_width": 1.5136541811610313
+            }
+          },
+          "FEV_only_to_EF_only": {
+            "estimated_shift": {
+              "coverage": 0.9533333333333334,
+              "finite": 130,
+              "mean_width": null
+            },
+            "mean_calibration_ess": 18.199244170574776,
+            "observations": 150,
+            "unweighted": {
+              "coverage": 0.94,
+              "finite": 150,
+              "mean_width": 3.3139513482071434
+            }
+          }
+        }
+      },
+      "reason": null,
+      "source_sha256": "f178dc45c1c2088866c7826972a302c2572187c601e22e47cf5129d593f2bf20",
+      "status": "measured"
+    }
+  },
+  "kidpan": "NOT_SUPPLIED",
+  "schema": "v5.frontier.1",
+  "seed": 1729,
+  "track": "cpu_pilot",
+  "versions": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numba": "0.67.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "code_sha256": "ea97cf390746cb5368235523b2fc33acded8804d351c648ab8bcdf39cff4a187",
+  "cohorts": {
+    "GSE230858": {
+      "metrics": {
+        "auc_ensemble": 0.7597222222222222,
+        "auc_fold_mean": 0.7933333333333333,
+        "auc_nested": 0.745486111111111,
+        "auc_ridge_c5": 0.765625,
+        "candidate_auc_descriptive": {
+          "clr_rbf:0.5": 0.7666666666666666,
+          "clr_rbf:5": 0.7753472222222222,
+          "clr_rbf:50": 0.7739583333333333,
+          "clr_ridge:0.5": 0.7590277777777777,
+          "clr_ridge:5": 0.757986111111111,
+          "clr_ridge:50": 0.7555555555555556,
+          "log_cosine:0.5": 0.7715277777777777,
+          "log_cosine:5": 0.7708333333333333,
+          "log_cosine:50": 0.7746527777777777,
+          "log_rbf:0.5": 0.7770833333333333,
+          "log_rbf:5": 0.7725694444444444,
+          "log_rbf:50": 0.7774305555555555,
+          "log_ridge:0.5": 0.7652777777777778,
+          "log_ridge:5": 0.765625,
+          "log_ridge:50": 0.7684027777777778,
+          "log_shrink:0.5": 0.7513888888888889,
+          "log_shrink:5": 0.7725694444444444,
+          "log_shrink:50": 0.7697916666666667
+        },
+        "features": 828,
+        "ggn_jacobian_rank_mean": 86.4,
+        "interaction_joint_semiaxis_mean": 0.00011009038411917353,
+        "paired_auc_delta": -0.02013888888888904,
+        "paired_auc_delta_ci95": [
+          -0.056961739445284786,
+          0.019336962556288938
+        ],
+        "people": 108,
+        "positive": 60,
+        "selected_counts": {
+          "clr_rbf:0.5": 1,
+          "log_cosine:0.5": 1,
+          "log_rbf:0.5": 3
+        },
+        "specimens": 108
+      },
+      "reason": null,
+      "source_sha256": "d9ac918bf5a48540f07aeb3f8d45fa790fe85c3a0bec66ab52aa7b224f38ef19",
+      "status": "measured"
+    }
+  },
+  "kidpan": "NOT_SUPPLIED",
+  "schema": "v5.frontier.1",
+  "seed": 1729,
+  "track": "cpu_pilot",
+  "versions": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numba": "0.67.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}

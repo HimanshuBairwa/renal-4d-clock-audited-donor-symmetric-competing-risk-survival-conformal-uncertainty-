@@ -1,0 +1,37 @@
+{
+ "assets": {
+  "F1_architecture.png": "596a6eecafc17e76bb5b23a826b0114ee618d5915177009ff901728f352eb9c3",
+  "F1_architecture.svg": "8c3a44b721a40c60d38a60c32f9560bdee2302e5c00a336e306a4d6e9b79ebdd",
+  "F2_molecular_points.png": "de539ecade7ed55938a34084ee1db223dfa259897518ca600817de542e51ba98",
+  "F2_molecular_points.svg": "0a1a0006f17200496835b1b72be91f802e2e89867e4783bc69f858ad3e8dd47c",
+  "F3_molecular_changes.png": "5710b6bad2647d70ddf874a45da02b92304b784ce592df39c22bd777c1ffeabe",
+  "F3_molecular_changes.svg": "5aad4967bd364f428a71fbc8de38e950c5546faaa66edc93aeca5f2e56c4851c",
+  "F4_uae_forest.png": "b38f49f7b2929e37f03ebec2b7e34098a5dcdda65e02d52aec07f4d2ef51e1d6",
+  "F4_uae_forest.svg": "5df1e214db32c5b839b8b2f4d9d217ee60362293fbf05a6019cd0ef2ffeca8f7",
+  "F5_uae_bands.png": "93dc817837b3f245a445ab72d28443c260ce4c765f9d0aafbf0dc08b325d2c4a",
+  "F5_uae_bands.svg": "cc725bb5ba5cf49ff7f366f15c7c6bfd29d3e92fdc26e10e8b68fee647e0edc5",
+  "F6_uci_audit.png": "f77befedb22b14e83d0ed3c665f94fe20f1fd39c20f332be2a1b9c68f20c8783",
+  "F6_uci_audit.svg": "42d08ccc0435c31ce305c2dc50718ca67f1c7e5c51e9b47554e9c430d021ede9",
+  "F7_worker_isolation.png": "878b57c2106caf6c64511e7fe2a633e98886901ca9220f3504ff6b9dce97fc5d",
+  "F7_worker_isolation.svg": "e92c5e3608760cf8f9e399f40255cf55131713b11d09e13b308699002a914004",
+  "Renal4D_Dec8_Staging.html": "e930c4d5cbbd24b1cfaefb51cf5a00f10037fcf6e6fbfa1dce9bd4889aef9994",
+  "V8_1_GATES.md": "8a731723fc5c58d154d60625e178cdaf971917eaf5a1615ce15089be27c763c7",
+  "V8_1_METRICS.md": "a81f41c4db5619921b032c40040c34998862aa229635dfe66e5086e0bbf8c9cc",
+  "V8_1_METRICS.tex": "407cc29f7daeb6c8a4b03be9a01c8d6016eecd94d071b294f77b9910367b4536"
+ },
+ "bundle_sha256": "333a03dcd0586752e356c62b6d85455512d3c77e41eb386f6f183d9726b22212",
+ "figures": [
+  "F1_architecture",
+  "F2_molecular_points",
+  "F3_molecular_changes",
+  "F4_uae_forest",
+  "F5_uae_bands",
+  "F6_uci_audit",
+  "F7_worker_isolation"
+ ],
+ "gates_passed": 14,
+ "receipt_sha256": "511dae3f9e9014375f030a4b3eb2fd511a694e4c93ad9bb8927cdcfb1463e4f2",
+ "schema": "renal4d-v8.1-public-staging",
+ "scope": "public",
+ "wall_seconds": 13.103350499994121
+}

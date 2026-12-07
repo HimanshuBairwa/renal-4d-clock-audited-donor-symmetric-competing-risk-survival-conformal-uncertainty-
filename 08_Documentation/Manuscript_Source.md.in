@@ -1,0 +1,165 @@
+# Dual-Regime Continuous-Time Dynamics and Nullspace-Aware Partial Identification for Transplant Surveillance
+
+@abstract A transplant surveillance model can predict a later measurement without predicting graft failure, and a stable risk score need not identify the biological process that produced it. We tested these distinctions in separate datasets rather than assembling a synthetic multimodal cohort. For post-transplant urine profiles, we compared persistence with relaxation toward a destination-specific population composition. Rates for short and long gaps were selected without using the held-out recipient. A matched comparison varied the population anchor separately from the interpolation path. Across {{molecular_v2:clocks/phase_offset/ordered_pairs}} ordered urine transitions, shrinkage reduced mean total variation, but did not improve day-five to day-six total variation. The same procedure, refitted in gut and oral profiles from {{zenodo_microbiome:sites/Gut/outer_people}} and {{zenodo_microbiome:sites/Oral/outer_people}} eligible recipients respectively, improved on persistence in both specimen types. A linear observation model showed why an additional assay could narrow a pathway contrast without changing a specified risk prediction. In urinary transcript and microRNA panels, removing signed attribution cancellation did not consistently improve rank stability. In a separate thoracic registry, changing the precedence of same-day death and failure reassigned {{thoracic_sensitivity:test_ties_changed_by365}} held-out outcomes; the incremental Brier interval for initial HLA included zero. The release lacked a transplant date for the proposed earlier landmark. These results support destination-conditioned compositional forecasts and explicit tests of identifiability, not a validated predictor of kidney-graft failure or an assay-guided treatment policy.
+
+## Introduction
+
+At a surveillance visit, three apparently similar questions require different evidence: What will the next specimen look like? Will this graft fail within a year? Which pathway produced the signal in this specimen? An accurate answer to the first question supplies neither of the other two. For example, a profile can approach the typical composition at a later visit even if no outcome label is available. Conversely, a score based on shared complement products can remain stable when the initiating route changes.
+
+For graft prognosis the relevant clinical comparator is a validated system such as iBox, developed and tested in kidney recipients with defined graft-loss outcomes [@L05_Loupy2019,L06_Raynaud2026]. For contemporaneous rejection, Goutaudier, Aubert and colleagues evaluated urinary chemokines, including CXCL9; Aubert and colleagues evaluated the increment from plasma donor-derived cell-free DNA (dd-cfDNA) [@M05,M08]. Torres and colleagues directly compared blood and urinary markers in biopsy settings [@M06]. These are distinct designs. A diagnostic AUROC from a urine panel cannot be placed above or below a graft-survival score on a common leaderboard.
+
+Here we ask narrower questions for which the observations exist. Does a held-out recipient's last molecular profile improve on the typical profile at the target visit? Once that target is held fixed, does a geodesic improve on a straight line in composition space? In a separate design problem, does an assay distinguish latent states that produce the same current measurements? A thoracic stress test asks how much a one-year forecast changes when the registry cannot order two events within a day. Each answer is reported at its own unit of observation and on its own scale.
+
+## Related work
+
+Staged surveillance testing already has an empirical precedent. Singla and colleagues evaluated urine-first screening followed by blood testing in a distinct validation cohort; fewer second-stage tests came at a sensitivity cost [@P01]. Our assay calculation does not claim that staging is new. It asks what information a candidate measurement could add before its cost, sensitivity or clinical effect is known.
+
+The CTOT-04 studies distinguish useful fusion from merely having several modalities. Suhre and colleagues combined urine-supernatant metabolites with urinary-cell mRNA in matched collections [@REF_CTOT04_2013,P04]. A subsequent study showed that many metabolite associations weakened after accounting for graft function [@P05]. Tinel and colleagues used multi-omic factor analysis across blood, urine and allograft tissue to recover shared immune variation [@P03]. A factor associated with complement is neither a route-specific reference assay nor a verified cause of rejection.
+
+Negative studies matter for the observation model. Gramkow and colleagues did not distinguish rejection groups using the urinary split-product ratios examined; the ratios also tracked albumin. Abu Jawdeh and colleagues found that the measured blood and urinary split products did not distinguish antibody-mediated rejection as proposed [@M01,M02]. C4d can follow classical or lectin activation; C3 and the terminal C5b-9 complex are shared across routes [@BIO01_ComplementReview2023,BIO02_C4d2009]. A fitted contribution from one of these signals is not proof of an initiating pathway. A urinary extracellular vesicle (uEV) preparation is also not interchangeable with unfractionated urine or a urinary-cell pellet [@L19_UEVPosition2021,M20].
+
+## Mathematical methods
+
+### Forecasting a relative composition
+
+Let $p$ be a nonnegative composition of unit sum and $x=\sqrt p$ its componentwise square root. On the unit sphere the Fisher--Rao distance is twice the root-vector angle. For training profiles at destination day $d$, the Euclidean anchor $a_E$ is their arithmetic mean. The spherical anchor is $a_S=u^2$, where $u$ is their normalized sum of roots. Squaring is componentwise. This extrinsic mean minimizes squared chordal distance in root space subject to unit norm; it is not asserted to minimize squared angular distance. With $\alpha=\arccos(x^\top u)$ and a gap $\Delta$ in nominal days, the predictor is
+
+@eq \widehat p(\Delta)=\left[\frac{\sin((1-f)\alpha)}{\sin\alpha}x+\frac{\sin(f\alpha)}{\sin\alpha}u\right]^2,\qquad f=1-\exp(-\theta_r\Delta).
+
+The coincident-anchor limit leaves the profile unchanged. The short regime uses gaps of at most three days; all other gaps use the long regime. The whole requested gap determines the rate. At a fixed anchor the forecast is continuous within each stratum but need not be continuous across the three-day cutoff; this is a gap-stratified forecast, not one continuous relaxation trajectory. The pooled model uses one rate. A stretched alternative would replace the exponent with $-(\theta\Delta)^\beta$; this study implemented the split-rate model, not an estimated stretch exponent. Neither model estimates diffusion noise. The dense grid includes exact persistence and half-lives of 365, 90, 30, 14, 7, 4.6, 2.5, 1.5 and 1 nominal day. In each outer leave-one-person-out (LOPO) fold an inner LOPO search minimizes recipient-mean squared Hellinger loss, separately within each available lag regime. Both people are excluded from the inner destination anchor. An empty inner regime uses the pooled training rate; when a destination is absent from training, the source is retained.
+
+Two matched arithmetic forecasts use $(1-f)p+fa_E$ and $(1-f)p+fa_S$ with the dual-regime rate. Their difference isolates anchor choice. Comparing the second with the spherical predictor isolates path choice. Population-only anchors and last observation carried forward (LOCF) are distinct comparators. Centered log-ratio (CLR) memory averages log profiles observed through the origin, weighting older observations by $2^{-\mathrm{age}/h}$, then exponentiates and closes the vector. We compare $h=7$ days with a relative-intensity floor of $10^{-10}$ and $h=1.5$ days with a floor of $10^{-6}$. A joint inner selector also chooses among the last profile and the two memories together with a pooled relaxation rate. Because both the floor and the half-life change, this is not a single-factor memory ablation.
+
+@eq \mathrm{TV}(p,q)=\tfrac12\sum_j|p_j-q_j|,\qquad H(p,q)=\lVert\sqrt p-\sqrt q\rVert_2/\sqrt2.
+
+For reporting, losses (not their squares) are averaged over eligible transitions within each recipient and then across recipients. Paired percentile intervals resample recipients with replacement 10,000 times using the same out-of-fold predictions for both methods. These intervals condition on fitted models, schedules and observed targets. They do not repeat model development or control simultaneous coverage across contrasts. A named day-five to day-six analysis is not itself a rate-tuning stratum.
+
+### A scalar clinical comparator
+
+For serum creatinine, the target is a concentration, not a composition. Let $z$ be the last available value and $h$ the interval in years between that measurement and the query, including the age of the last laboratory measurement. A histogram gradient-boosted regressor fits $(z_{\mathrm{next}}-z)/h$ under absolute loss with sample weight $h$. The forecast is $\max(0,z+h\widehat g)$, where the covariates are prior physiology, reporting history and the requested horizon. The comparisons are persistence, fixed one-year half-life relaxation to a development median, and a rate selected by grouped development folds. For a fixed query the realized date of the future specimen is not an input. A separate observed-gap experiment supplies the date of a visit that actually occurred; it cannot tell whether or when a future visit will occur.
+
+### What can be identified from shared assays?
+
+Suppose an assay response satisfies $|Hz-y|\leq\delta$ with component bounds $l\leq z\leq u$. For a contrast $c$, its identified set is the interval between two linear programs on the same feasible polytope $\mathcal P$. In a noiseless interior, a direction in the nullspace of $H$ can change $c^\top z$ without changing the data whenever the contrast has a component in that direction. Box constraints can restrict the size of the change. A risk function can nevertheless be constant along the whole feasible set.
+
+@eq I_c(y)=\left[\min_{z\in\mathcal P}c^\top z,\ \max_{z\in\mathcal P}c^\top z\right],\qquad \mathcal P=\{z:l\le z\le u,\ -\delta\le Hz-y\le\delta\}.
+
+A monotone transform of a scalar affine score preserves the ordering of its extrema. For threshold trees, we intersect leaf regions with the polytope, respecting strict right branches; a finite forest requires joint leaf feasibility. For a nonlinear score with a verified global Lipschitz constant, a feasible witness and a cell radius enclose the possible score on that cell. Branch-and-bound gives an outer interval and an attained inner range, not an exact generic nonlinear solver. Without a valid certificate, the code does not claim such a bound.
+
+To evaluate an additional assay one needs a response law and a distribution, not just a set. In the design example $C+L=1$, $C+L+A=1.4$ and $T=0.2$ within a unit box. We put equal weight on 201 feasible values of $C$ and quantize each idealized response into bins of width 0.1. Under squared probability loss, the expected reduction in Brier loss from observing $Y_{\rm new}$ is $\mathrm{Var}(\mathrm E[p(z)\mid Y_{\rm new}])$ when the specified Bernoulli probability law is correct. In parallel, we compute the expected decrease in continuous LP width. An equal-weight utility combines normalized risk gain and identification gain; neither quantity measures the benefit of changing a patient's treatment.
+
+### Competing events and explanations
+
+Reported failure or retransplant and death are competing first events. For the thoracic models, cause-specific rates are constant in each of four intervals ending at 90, 180, 270 and 365 days. Penalized Poisson fits use exposure through the actual event or censor time; imputation, clipping and scaling use development data. With interval widths $w_k$ in years, total rate $\lambda_k=\lambda_{F,k}+\lambda_{D,k}$, and event-free probability $S_{k-1}$ at interval entry, failure incidence is
+
+@eq F_F(365)=\sum_k S_{k-1}\bigl(1-e^{-\lambda_k w_k}\bigr)\frac{\lambda_{F,k}}{\lambda_k},\qquad S_k=S_{k-1}e^{-\lambda_k w_k}.
+
+The contribution is zero at zero total rate. The integrated failure, death and survival probabilities sum to one before calibration. Development-only out-of-fold predictions fit the calibrator for the failure probability, not a second independent calibrator for death. Evaluation uses inverse probability of censoring weights (IPCW) from development follow-up and includes a training Aalen--Johansen constant comparator. Calibration-in-the-large (CITL) is a logit offset with unit slope. An alternative same-day ordering is evaluated with the primary predictions frozen.
+
+Native TreeSHAP decomposes the fitted tree margin, not a causal effect [@L27_SHAP2017]. For a feature group $G$ we compare $\mathrm E|\sum_{j\in G}\phi_j|$ with $\mathrm E\sum_{j\in G}|\phi_j|$. The former allows cancellation within a specimen, the latter counts magnitude irrespective of direction. Neither is a newly fitted grouped-coalition Shapley game. Kendall tau-b and top-set Jaccard (including cutoff ties) compare rank vectors. The same 64 size-preserving feature-label permutations provide a reference for each statistic. In the native-CKD analysis, exact finite-background marginal Shapley values instead explain the final calibrated, monotone survival function at each horizon: coalitions replace missing features with values from a training reference sample. This is the time-indexed explanation question posed by SurvSHAP(t) (<https://doi.org/10.1016/j.knosys.2022.110234>), not an execution of that package. Correlated features may then form combinations not seen in nature.
+
+## Experimental setup
+
+### Molecular cohorts and clocks
+
+The Yozgat urine supplement provided {{molecular_v2:clocks/phase_offset/audit/n_sample_columns}} specimen columns and {{molecular_v2:clocks/phase_offset/audit/n_features}} mass-spectrometry features. Each column was normalized within specimen; replicate columns for a person and nominal slot were averaged. The phase-offset clock places weeks within month phases; the week-index sensitivity does not add the month offset and collapses aliases at equal nominal weeks. The latter excludes one ambiguous day-in-month column. Neither clock recovers specimen calendar dates. The target slot is known to the forecast, but later specimens from the held-out person are not. The separate day-five smoothing analysis uses day six and answers a reconstruction question. No person-to-twelve-month creatinine class key was inferred from the volume sheet, sample order or participant labels.
+
+For the external renal-transplant microbiome analysis, sample IDs in the main Zenodo metadata were matched exactly to the transposed species-matrix headers before any filtering. Gut and oral were processed and fitted separately; the two enrolled cohorts were pooled within each site. Invalid time, nonrecipient stages and zero-mass specimens were ineligible. Ambiguous IDs or duplicate recipient-days were not averaged. After closing each valid abundance vector we required at least two distinct observed numeric days per person and specimen type. The deposited Pre and Healthy groups have no numeric day; assigning Pre to day zero would invent a gap. We did not transfer fitted urine weights, pool people across studies, read the MAG payload or reinterpret the microbiome as serum metabolomics.
+
+### Clinical and attribution cohorts
+
+The thoracic follow-up and additional HLA tables were joined only within a verified release by transplant episode; multiple grafts of a recipient stay on the same side of the split. The original landmark is 365 days after the first available alive/functioning follow-up, not 365 days after transplant. A form requires nonmissing status and validation dates; its availability is the latest of those and any measured date. An alive/functioning history must be available by the cutoff. Undated or discordant nonfunction is censored at the last previously supported functioning observation. We used the first of five patient-grouped splits as the outer clinical holdout and three grouped development folds for calibration. Initial HLA is undated and assessed only as if available; retyping is not a training feature.
+
+GSE230858 contains {{geo_v2:accessions/GSE230858/n_samples}} uEV miRNA specimens, not that number of miRNA predictors. We used the same nine preselected miRNAs and the same five recipient-grouped folds across six pipelines for contemporaneous rejection versus study comparators. Unscaled, standardized and robust-scaled variants of elastic-net logistic regression and HistGB were fitted within each training fold. A paired, class-stratified recipient bootstrap compares scales within each model. In GSE142667, 57 urinary-cell specimens represent 53 reported recipients without a verified repeat-specimen crosswalk. Twelve positive-weight refits explaining the same specimens test sensitivity of the fitted attribution function; there is no patient-held-out AUROC. In the Al-Shamsi native-CKD cohort, independent horizon fits for incident CKD are calibrated and then projected to nondecreasing cumulative risk. The final survival explanations use six baseline features and a training background of twelve people.
+
+## Results
+
+### Population shrinkage explains more than the urine interpolation path
+
+Under the primary clock, {{molecular_v2:clocks/phase_offset/outer_people}} recipients contributed {{molecular_v2:clocks/phase_offset/ordered_pairs}} ordered transitions. Both lag strata selected the same 1.5-day half-life in every outer fold. On the alternative clock the short rate remained unchanged and the long stratum selected a 2.5-day half-life. The primary clock had {{molecular_v2:clocks/phase_offset/pairs_without_training_day_anchor}} held-out pairs without a training destination anchor; these pairs were retained under the specified fallback. The nested selector did not reproduce an apparent optimum chosen specifically for the day-five to day-six test cell. Its TV difference there was {{molecular_v2:clocks/phase_offset/benchmarks/5D_1W->6D_1W/metrics/FR_OU_dual_regime/TV/delta_vs_LOCF}}, compared with {{molecular:benchmarks/5D_1W->6D_1W/metrics/FR_OU/TV/delta_vs_LOCF}} in the frozen coarse-grid analysis. The revised interval includes zero. Hellinger and TV need not favor the same choice on a particular transition.
+
+@table urine
+
+@figure molecular_v2 | Urine forecast differences relative to persistence. The vertical reference is no difference; lower TV is better.
+
+@table methods
+
+Shortening CLR memory and raising its floor reduced early error compared with the original CLR configuration, but neither standalone memory beat persistence on day five to six. At the later week-ten to week-twelve transition the seven-day memory had mean TV {{molecular_v2:clocks/phase_offset/benchmarks/10W_3M->12W_3M/metrics/CLR_EW7/TV/mean}}, against {{molecular_v2:clocks/phase_offset/benchmarks/10W_3M->12W_3M/metrics/LOCF/TV/mean}} for persistence. The pooled joint selector retained the last profile in all outer urine folds on both clocks. Two-sided reconstruction is different: among {{molecular:benchmarks/day5_retrospective/persons}} complete triplets the spherical midpoint had TV {{molecular:benchmarks/day5_retrospective/metrics/FR_midpoint/TV/mean}}, but it had access to the future day-six specimen.
+
+### External compositional replication, with no evidence on the shortest gaps
+
+Exact metadata alignment covered {{zenodo_microbiome:sites/Gut/audit/header_matches}} gut and {{zenodo_microbiome:sites/Oral/audit/header_matches}} oral profiles. Numeric-day and repeated-observation eligibility left {{zenodo_microbiome:sites/Gut/audit/eligible_specimens}} gut specimens from {{zenodo_microbiome:sites/Gut/outer_people}} people and {{zenodo_microbiome:sites/Oral/audit/eligible_specimens}} oral specimens from {{zenodo_microbiome:sites/Oral/outer_people}} people. These people need not be distinct across specimen types; we do not add the two denominators. In both sites the all-ordered TV interval favored shrinkage over LOCF. No observed gap met the short-regime cutoff, so the pooled fallback was used for that stratum. The external data cannot replicate a difference between short and long rates.
+
+@table sites
+
+@figure zenodo_microbiome | Paired TV differences for adjacent visits and all ordered numeric-day visits, separately for renal-transplant gut and oral compositions.
+
+@table geometry
+
+The spherical population anchor had lower all-ordered TV than the Euclidean anchor in all three specimen types. Changing only the interpolation path gave a different answer. In urine, spherical interpolation had slightly higher TV than arithmetic interpolation toward the same spherical anchor; in gut and oral profiles the sign reversed. Thus a destination-conditioned target replicated more broadly than a preference for a specific path. This is replication of a forecasting procedure, not external validation of a frozen model or of a renal outcome.
+
+### An assay can identify a contrast without changing an identified score
+
+In the shared-assay example the feasible width of $C-L$ was {{polytope:prior_width}}. A row-space logistic score was constant at {{polytope:invariant_logistic_bounds/0}} across feasible states; a contrast-sensitive score spanned {{polytope:ambiguous_logistic_bounds/0}} to {{polytope:ambiguous_logistic_bounds/1}}. Classical- and lectin-sensitive designs tied under the symmetric prior. An alternative-sensitive measurement did not reduce this particular contrast's ambiguity once the baseline observations were known. That is not an empirical finding against using Bb in a different assay panel.
+
+@table assays
+
+In the real thoracic proxy stress, exact copies of creatinine could receive different shares of tree credit even though they contained the same measurement. Across bootstrap fits the first duplicate's share of absolute TreeSHAP ranged from {{thoracic:proxies/treeSHAP_duplicate1_absolute_share_range/0}} to {{thoracic:proxies/treeSHAP_duplicate1_absolute_share_range/1}}. With a rounded near-copy, the weak logistic fit showed unstable coefficients in the original basis despite small changes in predicted probabilities. Such instability is a property of the prediction model and feature representation, not biochemical validation of the idealized assay example.
+
+### Thoracic physiology: predictable concentrations, less certain endpoints
+
+@table labs
+
+Residual HistGB improved over persistence at both fixed horizons for visits with a measured target. The selected scalar relaxation also improved on persistence; the strong fixed reversion need not do so. The observed-query task conditions on a visit that took place and should not be interpreted as a prospective scheduling policy.
+
+@table cif
+
+The held-out clinical set contained {{thoracic:outer_test_episodes}} episodes from {{thoracic:outer_test_people}} people. Under death-first ordering there were {{thoracic_sensitivity:test_verified_primary_failure}} failures. The paired Brier difference for adding initial HLA to clock and physiology was {{thoracic_sensitivity:paired_Brier_deltas/initial_HLA_minus_clock_physiology/episode_mean}} (patient-cluster interval {{thoracic_sensitivity:paired_Brier_deltas/initial_HLA_minus_clock_physiology/patient_cluster_2000_CI/0}} to {{thoracic_sensitivity:paired_Brier_deltas/initial_HLA_minus_clock_physiology/patient_cluster_2000_CI/1}}). This does not establish incremental HLA value or equivalence. Conditional on historical retyping, the largest feasible model-movement ranking selected {{thoracic:retyping/budget/0.1/n_selected}} episodes in its first budget tier and captured a fraction {{thoracic:retyping/budget/0.1/capture_fraction_of_total_abs}} of total absolute model movement. It did not measure a benefit to patients.
+
+@figure thoracic_sensitivity | Reassigning same-day failure and death changes observed risk in bins defined by primary predictions; the predictions themselves are unchanged.
+
+Failure-first ordering changed {{thoracic_sensitivity:test_ties_changed_by365}} held-out labels. There were then {{thoracic_sensitivity:test_failure_if_failure_first}} failures, and physiology CITL moved from {{thoracic_sensitivity:calibration_sensitivity/physiology/death_first_primary/citl_offset}} to {{thoracic_sensitivity:calibration_sensitivity/physiology/failure_first_same_frozen_predictions/citl_offset}}. The TX+90 audit found no date for the transplant initiating each thoracic episode in the supplied episode-linked tables. RETXDATE can mark a later outcome; using it as the origin would condition eligibility on the event of interest. The earlier-landmark event count, tie rate, HLA difference and power are not estimable, not zero.
+
+@figure thoracic_tx90 | Source gate for the proposed transplant-date landmark. The otherwise executable analysis requires a verified same-episode origin.
+
+### Explanation stability depends on the fitted function and the grouping statistic
+
+@table groups
+
+@figure geo_v2 | Stability over held-out folds in GSE230858 and same-specimen perturbations in GSE142667. These two panels have different replication units.
+
+Removing signed cancellation raised the miRNA group tau, but the magnitude statistic still fell below its size-matched permutation reference. In urinary-cell RNA, within-group absolute expression correlation was high (median {{geo_v2:accessions/GSE142667/median_within_vs_between_group_abs_spearman/0}}), yet magnitude aggregation did not rescue group rank agreement. Expression correlation is not agreement of fitted attribution ranks. With only three or four groups, a single swap changes tau appreciably; neither weak stability nor the permutation comparison identifies an inactive biological pathway.
+
+@table scale
+
+For the diagnostic miRNA panel the tree AUROC was unchanged by either scaler. Scaling improved the finite-budget elastic-net fits relative to their unscaled counterpart; the largest point estimate was {{geo_v2:accessions/GSE230858/oof_model_comparison/Standard_ElasticNet/oof_auc}}. This is not independently validated model selection. In a fold-by-fold optimizer check, SAGA reached 5,000 iterations in three of five unscaled fits and in neither scaled arm. The scale comparison therefore includes numerical conditioning as well as the effect of scaling on the penalty. It is not proof that the panel improves clinical diagnosis or reproduces a published classifier.
+
+@table uae
+
+Before monotone projection, the HistGB horizon probabilities decreased at least once in {{uae:monotonic_projection_needed_person_count/HistGB}} of {{uae:analyzed}} people and the elastic-net probabilities did so in {{uae:monotonic_projection_needed_person_count/ElasticNet}}. A tree attribution on the raw margin and a Shapley value on the projected survival curve explain different functions. Agreement on a global feature ranking does not guarantee agreement for a person or a different horizon. This cohort did not provide a competing-death label.
+
+## Discussion
+
+The most informative urine comparator was not persistence alone. Against LOCF the aggregate gain was substantial, but holding the training anchor and rate fixed removed the apparent TV advantage of a geodesic path. The opposite path contrast in gut and oral specimens rules out a simple conclusion that straight-line interpolation is preferable everywhere. A target visit can carry population information even when the individual's immediate future remains difficult to predict. A biological half-life cannot be inferred from a rate chosen to minimize prediction error on nominal visit labels.
+
+The complement example points to a different failure mode: measurement equivalence. A precisely calibrated score on shared products could be unable to distinguish classical from lectin activity even with infinitely many observations of the same kind. More stable SHAP values would not fix that problem. Conversely, an assay could resolve a route contrast while leaving a particular predicted risk unchanged. Clinical assay ordering would require validated specificity, handling and storage controls, cost, harms and an explicit decision target, not just the width of a mathematical interval.
+
+The thoracic example shows why a genuine increase in event count would not by itself demonstrate adequate power. Changing within-day ordering materially altered the outcome definition without supplying additional independent observations. For a new landmark, first establish the risk set and adjudicate timing; then estimate precision for a clinically relevant increment. A first-available-form clock, an actual transplant clock and the date of retransplant cannot substitute for one another.
+
+## Limitations and data sufficiency
+
+The rate grid and scope of the urine ablations were refined after the earlier analysis. Nested selection prevents reuse of an outer person's data in a fit, not the optimism of choosing a research question after inspecting the cohort. Measurements are compositions: closure discards absolute concentration, zeros need not mean absence, and a change in one component changes the shares of others. No study here identifies continuous individual kinetics between visits. The microbiome analysis requires repeated observed numeric days; it selects for followed recipients and lacks numeric Pre observations. The disjoint serum metadata contain {{zenodo_views:audited_members/metabolomics_sample_metadata.xlsx/metadata_rows}} sample IDs but no verified person/day mapping. No serum trajectories or urine EV trajectories were inferred from it.
+
+The clinical holdout is person-separated but not a prospective, center-held-out kidney cohort. Registry follow-up can be informative; the IPCW estimator assumes adequate censoring support and independent censoring under its model. Missing report dates exclude observations; initial HLA availability at the cutoff is unverified. The rare-event Brier interval concerns the tested model and endpoint, not whether HLA has biological importance. Small attribution panels, correlated predictors, conditional bootstrap intervals and multiple exploratory contrasts limit generalization. We did not infer functional miRNA targets, match disjoint cohorts, invent outcomes, or fit a kidney-graft clinical model.
+
+A renal clinical validation would require authorized transplant-episode origins, usable pre-landmark specimen and availability times, matched renal outcomes, an adjudication rule for failure versus death, and adequate independent follow-up. For pathway claims the same recipients would additionally need orthogonal activation-specific assays. A second center or later era should be reserved before model development; a staged-test evaluation needs verification across the screening spectrum. The thoracic time-origin question specifically requires a thoracic episode-to-transplant-date table and dictionary. A kidney table would not repair it.
+
+## Conclusion
+
+Shrinkage toward a visit-specific population composition improved pooled forecasts in urine, gut and oral data. The comparison that isolates the interpolation path did not have a common sign, and no external short-gap regime was observed. These results establish improved held-out composition accuracy for the tested comparisons. Clinical usefulness was not evaluated. The assay bounds quantify what can be identified under a stated measurement model; they do not establish an assay-guided treatment policy.
+
+## Data and reproducibility
+
+Urine profiles: Yozgat and colleagues, original study <https://doi.org/10.1080/0886022X.2023.2300736> and CC BY 4.0 supplement <https://doi.org/10.6084/m9.figshare.24988658.v1>. Gut and oral profiles: Li and colleagues, CC BY 4.0 release <https://doi.org/10.5281/zenodo.22580950>. Public gene-expression series: <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230858> and <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE142667>. Native CKD: Al-Shamsi and colleagues, <https://doi.org/10.1371/journal.pone.0199920.s002>. Restricted STAR files are not redistributed. The archive was read in place; only aggregate results and figures were persisted. [KIDPAN NOT SUPPLIED IN THIS SESSION]
+
+The local Unified runner records package versions, source digests, model selection counts, aggregate metrics and paired intervals. Its check mode rereads inputs and compares regenerated bytes without overwriting a different result. Each result table links to its source JSON in the Markdown edition; numerical entries in both editions preserve the stored tokens, whose printed precision is not statistical precision. Same-environment replay is a check of computation, not independent clinical validation.

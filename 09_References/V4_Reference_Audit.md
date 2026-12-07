@@ -1,0 +1,13 @@
+# V4 reference and claim audit — 30 November 2026
+
+| Source checked | Use here | Claim it does not support |
+|---|---|---|
+| [Candès, Lei & Ren, JRSS B 85, 24–45 (2023)](https://doi.org/10.1093/jrsssb/qkac004); [authors' abstract](https://arxiv.org/abs/2103.09763) | Individualized lower time predictions and the distinction between exogenous Type-I censoring and estimated conditional censoring. | Exact finite-sample validity for our unguarded estimated-weight registry arm. |
+| [Romano, Patterson & Candès, NeurIPS (2019)](https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html) | Calibrate a pair of conditional quantile estimates; use patient maxima for the grouped extension. | A theorem that CQR always shortens the interval. |
+| [Ojo et al., NEJM 349, 931–940 (2003)](https://doi.org/10.1056/NEJMoa021744); [HRSA OPTN](https://www.hrsa.gov/optn) | Clinical motivation for renal dysfunction after transplantation of a nonrenal organ; registry source. | Proof of the cause of a given recorded event, adjudicated onset, or verified heart/lung labels in the supplied fields. |
+| [Amari (2016)](https://doi.org/10.1007/978-4-431-55978-8); [Villani (2009)](https://doi.org/10.1007/978-3-540-71050-9) | Power geometry and the distinction between discrete ground-cost transport and transport over a taxonomic tree. | Identification of a physiological geodesic or anatomical mechanism. |
+| [Fisher (1922)](https://doi.org/10.1098/rsta.1922.0009); [Boyd & Vandenberghe (2004)](https://doi.org/10.1017/CBO9780511804441) | Information curvature, positive definite quadratic forms and support functions. The paper provides its own derivation and attainable witnesses. | Equality between an arbitrary finite model family and all points of the local quadratic ellipsoid. |
+
+The weighted conformal reference [Tibshirani et al. (2019)](https://proceedings.neurips.cc/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html) was checked in the official proceedings. Estimated and clipped domain weights are not the exact likelihood-ratio setting. The official [HRSA Data Reports page](https://www.hrsa.gov/optn/data-calculators/data-reports) confirms the OPTN request route; no request was submitted. Amari's DOI/title/year were independently checked against Crossref.
+
+New DOI records were checked by title and authors in Crossref; CQR was checked in the official proceedings. The historical OPTN request-data URL redirected to the official HRSA landing page, not to a study-specific codebook. The earlier Amari record is retained rather than duplicated. Clinical and statistical review and independent validation remain separate from bibliographic verification.

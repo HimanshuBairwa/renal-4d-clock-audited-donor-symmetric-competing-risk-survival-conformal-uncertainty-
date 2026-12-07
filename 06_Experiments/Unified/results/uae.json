@@ -1,0 +1,428 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "uae",
+  "results": {
+    "analyzed": 485,
+    "cohort": "Al-Shamsi native incident CKD stages 3-5, never linked to transplant data",
+    "events_at_zero_excluded": 0,
+    "features": [
+      "AgeBaseline",
+      "Gender",
+      "HistoryDiabetes",
+      "eGFRBaseline",
+      "sBPBaseline",
+      "BMIBaseline"
+    ],
+    "horizon_stability": {
+      "ElasticNet": {
+        "global": {
+          "jaccard": 0.5,
+          "k_including_cutoff_ties": 3,
+          "pairs": 3,
+          "tau": 0.7333333333,
+          "tau_defined": 3
+        },
+        "mean_person_horizon_jaccard": 0.758556701,
+        "mean_person_horizon_tau": 0.7254524628
+      },
+      "HistGB": {
+        "global": {
+          "jaccard": 1.0,
+          "k_including_cutoff_ties": 3,
+          "pairs": 3,
+          "tau": 0.7333333333,
+          "tau_defined": 3
+        },
+        "mean_person_horizon_jaccard": 0.6776632302,
+        "mean_person_horizon_tau": 0.6051012021
+      }
+    },
+    "horizons": {
+      "24": {
+        "ENet_vs_HistGB_global": {
+          "jaccard": 0.5,
+          "tau": 0.6
+        },
+        "HistGB_raw_TreeSHAP_vs_final_survival_SHAP": {
+          "jaccard": 1.0,
+          "tau": 0.8666666667
+        },
+        "across_outer_folds": {
+          "ElasticNet": {
+            "jaccard": 0.8,
+            "k_including_cutoff_ties": 3,
+            "pairs": 10,
+            "tau": 0.8133333333,
+            "tau_defined": 10
+          },
+          "HistGB": {
+            "jaccard": 0.65,
+            "k_including_cutoff_ties": 3,
+            "pairs": 10,
+            "tau": 0.76,
+            "tau_defined": 10
+          }
+        },
+        "mean_abs_survival_SHAP": {
+          "ElasticNet": {
+            "AgeBaseline": 0.001462107504,
+            "BMIBaseline": 0.009251348201,
+            "Gender": 0.0180957239,
+            "HistoryDiabetes": 0.02187839446,
+            "eGFRBaseline": 0.03899683839,
+            "sBPBaseline": 0.006567841814
+          },
+          "HistGB": {
+            "AgeBaseline": 0.003712351073,
+            "BMIBaseline": 0.007461052703,
+            "Gender": 0.00782267029,
+            "HistoryDiabetes": 0.009704484043,
+            "eGFRBaseline": 0.03265222142,
+            "sBPBaseline": 0.0149326713
+          }
+        },
+        "mean_same_person_cross_method": {
+          "defined_tau": 485,
+          "jaccard": 0.6107216495,
+          "tau": 0.5062832426
+        },
+        "models": {
+          "ElasticNet": {
+            "ap_ipcw": 0.3396239275,
+            "auc_ipcw": 0.9185485226,
+            "brier_ipcw": 0.0261767569,
+            "citl_offset": -0.06644707976,
+            "ece_10_fixed_weighted": 0.01031419006,
+            "events": 16,
+            "joint_intercept": -0.1089995146,
+            "mean_pred": 0.03687080774,
+            "n": 485,
+            "n_known": 478,
+            "reliability_bins": [
+              [
+                0,
+                430,
+                0.0121801977,
+                0.01155475838
+              ],
+              [
+                1,
+                23,
+                0.1381417654,
+                0.086472567
+              ],
+              [
+                2,
+                13,
+                0.2524813362,
+                0.382545672
+              ]
+            ],
+            "slope": 0.977924581,
+            "weighted_observed": 0.03319185711
+          },
+          "HistGB": {
+            "ap_ipcw": 0.2023828078,
+            "auc_ipcw": 0.8573753796,
+            "brier_ipcw": 0.02935063302,
+            "citl_offset": 0.02699716591,
+            "ece_10_fixed_weighted": 0.004570563076,
+            "events": 16,
+            "joint_intercept": 0.2388401404,
+            "mean_pred": 0.03402263162,
+            "n": 485,
+            "n_known": 478,
+            "reliability_bins": [
+              [
+                0,
+                438,
+                0.0181907649,
+                0.01815301429
+              ],
+              [
+                1,
+                27,
+                0.1398672996,
+                0.1835031613
+              ]
+            ],
+            "slope": 1.08005604,
+            "weighted_observed": 0.03319185711
+          }
+        }
+      },
+      "48": {
+        "ENet_vs_HistGB_global": {
+          "jaccard": 0.5,
+          "tau": 0.6
+        },
+        "HistGB_raw_TreeSHAP_vs_final_survival_SHAP": {
+          "jaccard": 1.0,
+          "tau": 1.0
+        },
+        "across_outer_folds": {
+          "ElasticNet": {
+            "jaccard": 0.7,
+            "k_including_cutoff_ties": 3,
+            "pairs": 10,
+            "tau": 0.84,
+            "tau_defined": 10
+          },
+          "HistGB": {
+            "jaccard": 1.0,
+            "k_including_cutoff_ties": 3,
+            "pairs": 10,
+            "tau": 0.8133333333,
+            "tau_defined": 10
+          }
+        },
+        "mean_abs_survival_SHAP": {
+          "ElasticNet": {
+            "AgeBaseline": 0.003764955742,
+            "BMIBaseline": 0.01238150789,
+            "Gender": 0.01021725683,
+            "HistoryDiabetes": 0.03577040863,
+            "eGFRBaseline": 0.05655139716,
+            "sBPBaseline": 0.008850961535
+          },
+          "HistGB": {
+            "AgeBaseline": 0.00673485412,
+            "BMIBaseline": 0.009846198756,
+            "Gender": 0.004469853317,
+            "HistoryDiabetes": 0.01937625054,
+            "eGFRBaseline": 0.04565964097,
+            "sBPBaseline": 0.01426222239
+          }
+        },
+        "mean_same_person_cross_method": {
+          "defined_tau": 485,
+          "jaccard": 0.6334020619,
+          "tau": 0.5381443299
+        },
+        "models": {
+          "ElasticNet": {
+            "ap_ipcw": 0.3558883872,
+            "auc_ipcw": 0.8819990861,
+            "brier_ipcw": 0.04066638434,
+            "citl_offset": -0.06239488994,
+            "ece_10_fixed_weighted": 0.02055446083,
+            "events": 25,
+            "joint_intercept": -0.2220727076,
+            "mean_pred": 0.05772613688,
+            "n": 485,
+            "n_known": 459,
+            "reliability_bins": [
+              [
+                0,
+                376,
+                0.0157608357,
+                0.02067739177
+              ],
+              [
+                1,
+                45,
+                0.1372668271,
+                0.0856052986
+              ],
+              [
+                2,
+                17,
+                0.244670125,
+                0.1142396666
+              ]
+            ],
+            "slope": 0.9101613187,
+            "weighted_observed": 0.0524130269
+          },
+          "HistGB": {
+            "ap_ipcw": 0.2670994183,
+            "auc_ipcw": 0.8845492237,
+            "brier_ipcw": 0.04331984194,
+            "citl_offset": -0.03988506906,
+            "ece_10_fixed_weighted": 0.01422496317,
+            "events": 25,
+            "joint_intercept": 0.6491801476,
+            "mean_pred": 0.05707722254,
+            "n": 485,
+            "n_known": 459,
+            "reliability_bins": [
+              [
+                0,
+                385,
+                0.02833828329,
+                0.02270386956
+              ],
+              [
+                1,
+                49,
+                0.141890669,
+                0.1369502397
+              ],
+              [
+                2,
+                17,
+                0.2438912541,
+                0.4008812859
+              ]
+            ],
+            "slope": 1.313627553,
+            "weighted_observed": 0.0524130269
+          }
+        }
+      },
+      "60": {
+        "ENet_vs_HistGB_global": {
+          "jaccard": 1.0,
+          "tau": 0.7333333333
+        },
+        "HistGB_raw_TreeSHAP_vs_final_survival_SHAP": {
+          "jaccard": 1.0,
+          "tau": 0.8666666667
+        },
+        "across_outer_folds": {
+          "ElasticNet": {
+            "jaccard": 0.6,
+            "k_including_cutoff_ties": 3,
+            "pairs": 10,
+            "tau": 0.6533333333,
+            "tau_defined": 10
+          },
+          "HistGB": {
+            "jaccard": 0.65,
+            "k_including_cutoff_ties": 3,
+            "pairs": 10,
+            "tau": 0.7866666667,
+            "tau_defined": 10
+          }
+        },
+        "mean_abs_survival_SHAP": {
+          "ElasticNet": {
+            "AgeBaseline": 0.003864390689,
+            "BMIBaseline": 0.008847271601,
+            "Gender": 0.01002762847,
+            "HistoryDiabetes": 0.041075438,
+            "eGFRBaseline": 0.07873063165,
+            "sBPBaseline": 0.01608694876
+          },
+          "HistGB": {
+            "AgeBaseline": 0.009810657141,
+            "BMIBaseline": 0.01191604449,
+            "Gender": 0.004724401828,
+            "HistoryDiabetes": 0.02394716128,
+            "eGFRBaseline": 0.07075435385,
+            "sBPBaseline": 0.01601353167
+          }
+        },
+        "mean_same_person_cross_method": {
+          "defined_tau": 485,
+          "jaccard": 0.6432989691,
+          "tau": 0.5202749141
+        },
+        "models": {
+          "ElasticNet": {
+            "ap_ipcw": 0.4190506133,
+            "auc_ipcw": 0.8904280234,
+            "brier_ipcw": 0.05261570651,
+            "citl_offset": -0.04862585618,
+            "ece_10_fixed_weighted": 0.02876895863,
+            "events": 34,
+            "joint_intercept": -0.1604495232,
+            "mean_pred": 0.07828402352,
+            "n": 485,
+            "n_known": 444,
+            "reliability_bins": [
+              [
+                0,
+                344,
+                0.0175517595,
+                0.01369381543
+              ],
+              [
+                1,
+                47,
+                0.1442281481,
+                0.2246860092
+              ],
+              [
+                2,
+                20,
+                0.2515799742,
+                0.09474620027
+              ],
+              [
+                3,
+                11,
+                0.3524094576,
+                0.2658291696
+              ]
+            ],
+            "slope": 0.9262091288,
+            "weighted_observed": 0.0722694859
+          },
+          "HistGB": {
+            "ap_ipcw": 0.2955252935,
+            "auc_ipcw": 0.8776920072,
+            "brier_ipcw": 0.05672228742,
+            "citl_offset": -0.04956826687,
+            "ece_10_fixed_weighted": 0.02328750188,
+            "events": 34,
+            "joint_intercept": 0.2678152273,
+            "mean_pred": 0.0785737355,
+            "n": 485,
+            "n_known": 444,
+            "reliability_bins": [
+              [
+                0,
+                336,
+                0.0273553702,
+                0.01429992463
+              ],
+              [
+                1,
+                53,
+                0.1408332493,
+                0.1974714484
+              ],
+              [
+                2,
+                28,
+                0.2442132805,
+                0.2702990216
+              ],
+              [
+                3,
+                20,
+                0.3426703326,
+                0.384544789
+              ]
+            ],
+            "slope": 1.174999205,
+            "weighted_observed": 0.0722694859
+          }
+        }
+      }
+    },
+    "input_people": 491,
+    "max_final_survival_SHAP_additivity_error": 4.440892099e-16,
+    "max_raw_TreeSHAP_additivity_error": 5.662137426e-15,
+    "method": "Group-held-out five folds; three inner folds for IPCW Platt calibration. Six prespecified baseline features. EventCKD35 or censor only; death cause not released. Cumulative-max projected risk across horizons; metrics after projection. Actual SHAP TreeExplainer raw margin plus exact time-indexed survival Shapley on 12 outer-training reference patients (64 coalitions per person). Marginal feature substitution can be off-manifold; ranks not causal. No external validation.",
+    "monotonic_projection_needed_person_count": {
+      "ElasticNet": 101,
+      "HistGB": 249
+    },
+    "sha256": "cdc0e0092934f73d1ab692a6f83b379c64943b4e0e76f8198d12aabdb1b76c58",
+    "source": "https://doi.org/10.1371/journal.pone.0199920.s002",
+    "zero_time_excluded": 6
+  }
+}

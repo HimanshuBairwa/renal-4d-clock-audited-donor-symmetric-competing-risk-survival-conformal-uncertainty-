@@ -1,0 +1,76 @@
+{
+  "schema": "renal4d-v8.1-retrospective",
+  "date": "2026-12-05",
+  "seed": 1729,
+  "evaluation": "retrospective_on_reused_partitions",
+  "parent_protocol_sha256": "c32f01f8275380262ea53cc231e75f388e8dfb193d4fda00a1cf87da47bcf627",
+  "parent_code_sha256": "a6a96da2dbaa0374d179d07f6af837f7d70dd0fdd031b94a414f741da4c1609a",
+  "parent_receipt_sha256": "fc094af347098bdff5a930692ae198d2f4d2fa30edc5536f8dfc1a5106d8be29",
+  "no_production_selection_after_lock": true,
+  "selection_source": "public_development_folds_only",
+  "retrospective": {"GSE131179": false, "GSE230858": false, "UAE": false},
+  "cohort_recipes": {
+    "GSE131179": "lean3_temp_fpkm",
+    "GSE230858": "bal8_mix20",
+    "GSE275824": "protected_native_array",
+    "UAE": "clinical_hinge_RateFit",
+    "UCI_CKD": "canonical_frozen"
+  },
+  "public_overrides": {
+    "recipe_signatures": ["identity_lean3", "bal8_mix20", "lean3_temp_fpkm", "clinical_hinge_RateFit",
+                          "protected_native_array", "rank_mondrian_lower"],
+    "minimize_temperature_sensitivity": true,
+    "minimize_continuous_diagnostics": true
+  },
+  "candidate_recipes": {
+    "GSE230858": {
+      "anchor": "identity_lean3",
+      "candidate": "bal8_mix20",
+      "balance_weight": 0.2,
+      "pairs": 8,
+      "min_positive_fraction": 0.1,
+      "balance_C": 2.0,
+      "relative_pseudomass": 0.001,
+      "fallback": "identity_lean3_if_not_admitted"
+    },
+    "GSE131179": {
+      "anchor": "protected",
+      "candidate": "lean3_temp_fpkm",
+      "prior": [0.5, 0.25, 0.25],
+      "gain_folds": 4,
+      "tau": 0.1,
+      "temp_folds": 3,
+      "temp_bounds": [1.0, 2.5],
+      "temp_penalty": 0.08,
+      "support_fallback": "fixed_prior_if_gain_unsupported;identity_if_temperature_unsupported",
+      "gate_auc_floor": 0.9688,
+      "gate_brier_ceiling": 0.0791
+    },
+    "GSE275824": {
+      "primary": "protected_native_array",
+      "lean3_identity": "development_only"
+    },
+    "UAE": {
+      "risk_candidate": "clinical_hinge_RateFit",
+      "control": "v6_matched_Ridge",
+      "hinges": [45.0, 60.0, 75.0, 90.0],
+      "hinge_scale": 15.0,
+      "interactions": ["AgeCenteredScaled*eGFRCenteredScaled", "sBPCenteredScaled*Diabetes"],
+      "event_l2": 0.03,
+      "censor_l2": 0.08,
+      "legacy_auc_low_ci": -0.005,
+      "legacy_brier_high_ci": 0.002,
+      "bootstrap_draws": 3999,
+      "bootstrap_seed": 1969,
+      "lower_alpha": 0.1,
+      "min_cal_components_per_tier": 9,
+      "tier_survival_mass_quantile": 0.25
+    },
+    "UCI_CKD": {
+      "primary": "canonical_frozen_replay",
+      "analysis": "non_promoting_feature_group_and_label_set_audit",
+      "audit_plan": {"outer_folds": 2, "inner_folds": 3, "mask_probability": 0.3, "alpha": 0.1,
+                     "seed": 1729, "eval_mask_multiplier": 2.0}
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "environment": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "shap": "0.51.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "experiment": "geo_coalition_v3",
+  "results": {
+    "interpretation": "Exact marginal Shapley over a finite 8-row reference background. Same fitted raw margin, same background, same partition across fits for each permutation. Atomic values recomputed from each shuffled quotient lattice; not re-labeled old group scores. Different background semantics from frozen tree-path-dependent v2. Monte Carlo upper tail is a size-preserving label-randomization diagnostic, not evidence of pathway activation.",
+    "seed": 27181,
+    "series": {
+      "GSE142667": {
+        "accession": "GSE142667",
+        "coalitions_per_partition": 16,
+        "diagnosis_counts": {
+          "Antibody Mediated Rejection": 8,
+          "No Rejection": 27,
+          "T- cell mediated rejection": 22
+        },
+        "features": [
+          "C1QA",
+          "C1QB",
+          "C1QC",
+          "CFH",
+          "CFI",
+          "C3",
+          "CD3E",
+          "GZMB",
+          "PRF1",
+          "CXCL9",
+          "CXCL10",
+          "STAT1"
+        ],
+        "features_per_file_minmax": [
+          60448,
+          60466
+        ],
+        "file_sha256": "88266c233c808eac2bfc8a27bae807380d2b0f73c495f29a5e067f5f6d205fc6",
+        "games": {
+          "coalition": {
+            "defined_permutations": 64,
+            "group_importances": {
+              "C1q_recognition_transcripts": 0.5890228997,
+              "complement_regulation_and_common": 0.4487590829,
+              "cytotoxic_T_context": 0.8024982065,
+              "interferon_chemokines": 0.5897856723
+            },
+            "observed": {
+              "jaccard": 0.2727272727,
+              "k_including_cutoff_ties": 1,
+              "pairs": 66,
+              "tau": -0.0101010101,
+              "tau_defined": 66
+            },
+            "permutation_mean_jaccard": 0.4569128788,
+            "permutation_mean_tau": 0.2863794192,
+            "permutation_tau_q025_q975": [
+              0.09381313131,
+              0.5098484848
+            ],
+            "upper_tail_MC_p": 1.0
+          },
+          "magnitude": {
+            "defined_permutations": 64,
+            "group_importances": {
+              "C1q_recognition_transcripts": 0.6422118958,
+              "complement_regulation_and_common": 0.6625257749,
+              "cytotoxic_T_context": 0.8487025913,
+              "interferon_chemokines": 0.6469183962
+            },
+            "observed": {
+              "jaccard": 0.2272727273,
+              "k_including_cutoff_ties": 1,
+              "pairs": 66,
+              "tau": -0.04545454545,
+              "tau_defined": 66
+            },
+            "permutation_mean_jaccard": 0.4434185606,
+            "permutation_mean_tau": 0.2720170455,
+            "permutation_tau_q025_q975": [
+              0.02462121212,
+              0.4963383838
+            ],
+            "upper_tail_MC_p": 1.0
+          },
+          "signed": {
+            "defined_permutations": 64,
+            "group_importances": {
+              "C1q_recognition_transcripts": 0.5909571344,
+              "complement_regulation_and_common": 0.4494837928,
+              "cytotoxic_T_context": 0.8017909811,
+              "interferon_chemokines": 0.591092047
+            },
+            "observed": {
+              "jaccard": 0.2727272727,
+              "k_including_cutoff_ties": 1,
+              "pairs": 66,
+              "tau": -0.0101010101,
+              "tau_defined": 66
+            },
+            "permutation_mean_jaccard": 0.4580965909,
+            "permutation_mean_tau": 0.2872474747,
+            "permutation_tau_q025_q975": [
+              0.09595959596,
+              0.4991161616
+            ],
+            "upper_tail_MC_p": 1.0
+          }
+        },
+        "grouping": "57 specimens from 53 recipients; published matrix lacks verified recipient crosswalk. Descriptive positive-weight perturbations only: NO patient CV or performance claim.",
+        "groups": 4,
+        "matched_permutations": 64,
+        "max_raw_margin_efficiency_residual": 1.33226763e-15,
+        "metadata_sha256": "b6b316f0f1923fd61c01b1c0cbfade9292b75160e7ebcdc2507500e1a56c72c6",
+        "n_samples": 57,
+        "oof_performance": null,
+        "panel": {
+          "C1q_recognition_transcripts": {
+            "ENSG00000159189": "C1QC",
+            "ENSG00000173369": "C1QB",
+            "ENSG00000173372": "C1QA"
+          },
+          "complement_regulation_and_common": {
+            "ENSG00000000971": "CFH",
+            "ENSG00000125730": "C3",
+            "ENSG00000205403": "CFI"
+          },
+          "cytotoxic_T_context": {
+            "ENSG00000100453": "GZMB",
+            "ENSG00000180644": "PRF1",
+            "ENSG00000198851": "CD3E"
+          },
+          "interferon_chemokines": {
+            "ENSG00000115415": "STAT1",
+            "ENSG00000138755": "CXCL9",
+            "ENSG00000169245": "CXCL10"
+          }
+        },
+        "rashomon": null,
+        "resampling": "Descriptive same-specimen perturbations only: 57 specimens from 53 recipients, no verified repeat crosswalk. No patient-level performance or inference.",
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE142nnn/GSE142667/suppl/GSE142667_RAW.tar"
+      },
+      "GSE230858": {
+        "accession": "GSE230858",
+        "coalitions_per_partition": 8,
+        "diagnosis_counts": {
+          "LTGS": 29,
+          "NP": 19,
+          "TCMR": 40,
+          "aABMR": 20
+        },
+        "features": [
+          "let-7a-5p",
+          "let-7b-5p",
+          "let-7c",
+          "miR-29a-3p",
+          "miR-29b-3p",
+          "miR-29c-3p",
+          "miR-200a-3p",
+          "miR-200b-3p",
+          "miR-200c-3p"
+        ],
+        "file_sha256": "bd5557217cf89bb06190f98860cbbbbab364b01b9cb1b395323d4e72c808f22c",
+        "games": {
+          "coalition": {
+            "defined_permutations": 64,
+            "group_importances": {
+              "let7_RAS_family": 0.6120739772,
+              "miR200_ZEB_EMT_family": 0.542134512,
+              "miR29_ECM_family": 0.3275853965
+            },
+            "observed": {
+              "jaccard": 0.4,
+              "k_including_cutoff_ties": 1,
+              "pairs": 10,
+              "tau": 0.3333333333,
+              "tau_defined": 10
+            },
+            "permutation_mean_jaccard": 0.4625,
+            "permutation_mean_tau": 0.2875,
+            "permutation_tau_q025_q975": [
+              -0.2,
+              0.7333333333
+            ],
+            "upper_tail_MC_p": 0.5846153846
+          },
+          "magnitude": {
+            "defined_permutations": 64,
+            "group_importances": {
+              "let7_RAS_family": 0.9235614834,
+              "miR200_ZEB_EMT_family": 0.8877768361,
+              "miR29_ECM_family": 0.5070418268
+            },
+            "observed": {
+              "jaccard": 0.4,
+              "k_including_cutoff_ties": 1,
+              "pairs": 10,
+              "tau": 0.3333333333,
+              "tau_defined": 10
+            },
+            "permutation_mean_jaccard": 0.503125,
+            "permutation_mean_tau": 0.30625,
+            "permutation_tau_q025_q975": [
+              -0.2,
+              0.8466666667
+            ],
+            "upper_tail_MC_p": 0.6
+          },
+          "signed": {
+            "defined_permutations": 64,
+            "group_importances": {
+              "let7_RAS_family": 0.6110272922,
+              "miR200_ZEB_EMT_family": 0.5438917759,
+              "miR29_ECM_family": 0.3267431864
+            },
+            "observed": {
+              "jaccard": 0.6,
+              "k_including_cutoff_ties": 1,
+              "pairs": 10,
+              "tau": 0.4666666667,
+              "tau_defined": 10
+            },
+            "permutation_mean_jaccard": 0.465625,
+            "permutation_mean_tau": 0.2895833333,
+            "permutation_tau_q025_q975": [
+              -0.2,
+              0.7333333333
+            ],
+            "upper_tail_MC_p": 0.3538461538
+          }
+        },
+        "grouping": "108 distinct Patient titles in 108-recipient discovery cohort; explicit RCC stem -> GSM join, no positional matching",
+        "groups": 3,
+        "input_features": 828,
+        "mapping_sha256": "1f55b4a584d4a30eff17eee7ee63688f1789403c0f2515a0cad6157a655584cb",
+        "matched_permutations": 64,
+        "max_raw_margin_efficiency_residual": 6.661338148e-16,
+        "metadata_sha256": "7cebe4dca4a5fff5d21b54132401d520d4a8ad79190902048c5b2bdc0ec7eb94",
+        "n_samples": 108,
+        "oof_performance": {
+          "auc": 0.5888888889,
+          "ci95": [
+            0.478125,
+            0.6961805556
+          ]
+        },
+        "panel": {
+          "let7_RAS_family": {
+            "MIMAT0000062": "let-7a-5p",
+            "MIMAT0000063": "let-7b-5p",
+            "MIMAT0000064": "let-7c"
+          },
+          "miR200_ZEB_EMT_family": {
+            "MIMAT0000318": "miR-200b-3p",
+            "MIMAT0000617": "miR-200c-3p",
+            "MIMAT0000682": "miR-200a-3p"
+          },
+          "miR29_ECM_family": {
+            "MIMAT0000086": "miR-29a-3p",
+            "MIMAT0000100": "miR-29b-3p",
+            "MIMAT0000681": "miR-29c-3p"
+          }
+        },
+        "rashomon": {
+          "candidate_count": 22,
+          "candidate_inclusion_fold_counts": {
+            "EN_C0.1_l10.0": 3,
+            "EN_C0.5_l10.0": 4,
+            "EN_C0.5_l10.5": 3,
+            "EN_C0.5_l11.0": 2,
+            "EN_C2.0_l10.0": 3,
+            "EN_C2.0_l10.5": 3,
+            "EN_C2.0_l11.0": 3,
+            "EN_C8.0_l10.0": 3,
+            "EN_C8.0_l10.5": 3,
+            "EN_C8.0_l11.0": 3,
+            "GB_3_0.2": 2,
+            "RF_2_seed0": 3,
+            "RF_2_seed2": 2,
+            "RF_4_seed0": 1,
+            "RF_4_seed1": 2,
+            "RF_4_seed2": 3
+          },
+          "candidate_names": [
+            "EN_C0.1_l10.0",
+            "EN_C0.1_l10.5",
+            "EN_C0.1_l11.0",
+            "EN_C0.5_l10.0",
+            "EN_C0.5_l10.5",
+            "EN_C0.5_l11.0",
+            "EN_C2.0_l10.0",
+            "EN_C2.0_l10.5",
+            "EN_C2.0_l11.0",
+            "EN_C8.0_l10.0",
+            "EN_C8.0_l10.5",
+            "EN_C8.0_l11.0",
+            "GB_3_0.2",
+            "GB_3_2.0",
+            "GB_7_0.2",
+            "GB_7_2.0",
+            "RF_2_seed0",
+            "RF_2_seed1",
+            "RF_2_seed2",
+            "RF_4_seed0",
+            "RF_4_seed1",
+            "RF_4_seed2"
+          ],
+          "certificate_minus_attained_max_width": {
+            "ci95": [
+              0.08136622876,
+              0.1110216363
+            ],
+            "mean": 0.09544615054,
+            "n": 108
+          },
+          "development_cv": [
+            {
+              "best_inner_oof_auc": 0.764254386,
+              "minimum_selected_inner_auc": 0.7549342105,
+              "selected_count": 4
+            },
+            {
+              "best_inner_oof_auc": 0.6361111111,
+              "minimum_selected_inner_auc": 0.6194444444,
+              "selected_count": 12
+            },
+            {
+              "best_inner_oof_auc": 0.6813966176,
+              "minimum_selected_inner_auc": 0.6650300055,
+              "selected_count": 4
+            },
+            {
+              "best_inner_oof_auc": 0.6908033827,
+              "minimum_selected_inner_auc": 0.6791754757,
+              "selected_count": 9
+            },
+            {
+              "best_inner_oof_auc": 0.6462418301,
+              "minimum_selected_inner_auc": 0.6274509804,
+              "selected_count": 14
+            }
+          ],
+          "epsilon_AUROC": 0.02,
+          "feature_widths": {
+            "let-7a-5p": {
+              "ci95": [
+                0.05029706262,
+                0.06742651767
+              ],
+              "mean": 0.05837393978,
+              "n": 108
+            },
+            "let-7b-5p": {
+              "ci95": [
+                0.02734548589,
+                0.03518194915
+              ],
+              "mean": 0.03119510387,
+              "n": 108
+            },
+            "let-7c": {
+              "ci95": [
+                0.04051540348,
+                0.05214140222
+              ],
+              "mean": 0.0460628932,
+              "n": 108
+            },
+            "miR-200a-3p": {
+              "ci95": [
+                0.06057788424,
+                0.08364012542
+              ],
+              "mean": 0.07155148414,
+              "n": 108
+            },
+            "miR-200b-3p": {
+              "ci95": [
+                0.05086710044,
+                0.07002027991
+              ],
+              "mean": 0.05992130874,
+              "n": 108
+            },
+            "miR-200c-3p": {
+              "ci95": [
+                0.0512294589,
+                0.06939050914
+              ],
+              "mean": 0.05988803305,
+              "n": 108
+            },
+            "miR-29a-3p": {
+              "ci95": [
+                0.02385289949,
+                0.03645147224
+              ],
+              "mean": 0.02964482302,
+              "n": 108
+            },
+            "miR-29b-3p": {
+              "ci95": [
+                0.04661724483,
+                0.06524658054
+              ],
+              "mean": 0.05545227561,
+              "n": 108
+            },
+            "miR-29c-3p": {
+              "ci95": [
+                0.02603358691,
+                0.0349942863
+              ],
+              "mean": 0.03042447875,
+              "n": 108
+            }
+          },
+          "group_widths": {
+            "let7_RAS_family": {
+              "ci95": [
+                0.07318387938,
+                0.09244419265
+              ],
+              "mean": 0.08251656324,
+              "n": 108
+            },
+            "miR200_ZEB_EMT_family": {
+              "ci95": [
+                0.1020566058,
+                0.1314218957
+              ],
+              "mean": 0.1164228708,
+              "n": 108
+            },
+            "miR29_ECM_family": {
+              "ci95": [
+                0.06795531766,
+                0.09008766997
+              ],
+              "mean": 0.07866448379,
+              "n": 108
+            }
+          },
+          "heldout_inner_winner": {
+            "auc": 0.6479166667,
+            "ci95": [
+              0.5409722222,
+              0.7503472222
+            ]
+          },
+          "heldout_uniform_ensemble": {
+            "auc": 0.6409722222,
+            "ci95": [
+              0.5315972222,
+              0.7441059028
+            ]
+          },
+          "largest_feature_width": {
+            "ci95": [
+              0.1166760515,
+              0.1407697197
+            ],
+            "mean": 0.1285393047,
+            "n": 108
+          },
+          "largest_group_minus_prediction_width": {
+            "ci95": [
+              -0.02550496346,
+              0.001415358909
+            ],
+            "mean": -0.01204545217,
+            "n": 108
+          },
+          "largest_group_width": {
+            "ci95": [
+              0.1331363554,
+              0.1600453202
+            ],
+            "mean": 0.1462565477,
+            "n": 108
+          },
+          "max_positive_certificate_violation": 2.775557562e-17,
+          "maximum_efficiency_residual": 2.220446049e-16,
+          "people": 108,
+          "prediction_width": {
+            "ci95": [
+              0.1430583337,
+              0.1740824657
+            ],
+            "mean": 0.1583019998,
+            "n": 108
+          },
+          "rashomon_ratio_mean_max_group_width_over_mean_prediction_width": 0.9239084018,
+          "ratio_bootstraps_defined": 10000,
+          "ratio_paired_ci95": [
+            0.8449856408,
+            1.008329872
+          ],
+          "scope": "Ranges across a finite inner-CV performance-equivalent candidate set, not all equally valid models or uncertainty in an individual causal effect. Same outer-training 8-row background, probabilities in every game. The ratio is a ratio of recipient means, not a proportion of candidates.",
+          "selected_size_fold_counts": {
+            "12": 1,
+            "14": 1,
+            "4": 2,
+            "9": 1
+          },
+          "separable_certificate_max_group_width": {
+            "ci95": [
+              0.2210375658,
+              0.2632523902
+            ],
+            "mean": 0.2417026982,
+            "n": 108
+          }
+        },
+        "resampling": "Five recipient-grouped folds.",
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE230nnn/GSE230858/suppl/GSE230858_processed_data.txt.gz"
+      }
+    }
+  }
+}

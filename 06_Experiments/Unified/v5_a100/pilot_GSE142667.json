@@ -1,0 +1,26 @@
+{
+  "code_sha256": "ea97cf390746cb5368235523b2fc33acded8804d351c648ab8bcdf39cff4a187",
+  "cohorts": {
+    "GSE142667": {
+      "metrics": {},
+      "reason": "missing_recipient_map",
+      "source_sha256": null,
+      "status": "blocked"
+    }
+  },
+  "kidpan": "NOT_SUPPLIED",
+  "schema": "v5.frontier.1",
+  "seed": 1729,
+  "track": "cpu_pilot",
+  "versions": {
+    "defusedxml": "0.7.1",
+    "matplotlib": "3.11.2",
+    "numba": "0.67.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "pytest": "9.1.1",
+    "python": "3.11.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}
